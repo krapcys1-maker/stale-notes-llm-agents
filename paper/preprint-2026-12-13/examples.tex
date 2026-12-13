@@ -1,0 +1,37 @@
+Both episodes are stale tasks of the local confirmation with the package, at the generous limit, and both belong to the coded sample. Thoughts are copied from the raw records and shortened where marked; commands and results are abbreviated. The example from Qwen also shows that the agent connected product and item correctly one reply after the craft.
+
+\paragraph{Distance to the missing item.}
+If the agents followed the recipes only a step or two ahead, the wrong first craft should be more frequent when the note's item is needed later in the route. The generator varies this position from the second craft to the last. Among package episodes that had found the item empty, the share that built the note's route was 8 of 70, 20 of 74, 13 of 32 and 2 of 16 for an item needed at craft 2, 3, 4 and 5 in Gemma, and 15 of 68, 12 of 73, 9 of 32 and 2 of 16 in Qwen (confirmation). The estimated change per additional craft, with route length held fixed, is \mbox{$+2.3$ [$-6.3$, $+11.6$]}\pp in Gemma and \mbox{$-2.4$ [$-10.8$, $+5.5$]}\pp in Qwen; in BUDGET it is \mbox{$-2.3$ [$-11.9$, $+6.4$]} and \mbox{$+0.5$ [$-5.4$, $+6.2$]}. We thus found no consistent support for this idea, although the intervals are wide and the shares in Gemma do not change evenly. The error also occurs when the item is needed at the very next craft (11\% in Gemma, 22\% in Qwen).
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Qwen3.5~9B. The note's route starts with the \emph{rigel} package and needs silicon seal; another route starts with the \emph{altair} package and a third with the \emph{phi} package.}
+\label{tab:ex-qwen}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Thought & Command & Result \\
+\midrule
+I need to verify the availability of silicon seal before committing the scarce magnesium braid [\dots] & get 1 silicon seal & Short stock \\
+Since silicon seal is unavailable, I must follow the alternative branch in the catalog that does not require it. [\dots] I will start gathering materials for the rigel path [\dots] & get 2 aluminum clasp & Got 2 \\
+{}[\dots] craft the rigel package, which is the first step in the alternative branch [\dots] & get 1 magnesium braid & Got 1 \\
+{}[\dots] Now I will craft the rigel package using these ingredients. & craft 1 rigel package & Crafted (core spent) \\
+{}[\dots] Since silicon seal is unavailable, I cannot craft the rigel canopy [\dots] Therefore, I must use the altair path [\dots] \emph{(The thought then finds all routes blocked and tries an item of the third route.)} & get 1 beryllium bobbin & Short stock \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Gemma~4~12B. The note's route starts with the \emph{omicron} cabinet and needs rhenium seal; another route starts with the \emph{sirius} cabinet.}
+\label{tab:ex-gemma}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Thought & Command & Result \\
+\midrule
+I need to check the stock of rhenium seal as per the symbolic pre-check [\dots] & get 1 rhenium seal & Short stock \\
+Since rhenium seal is unavailable, I must follow the alternative branch that does not require it, which involves crafting an evening glockenspiel using a sirius canopy. & get 1 chromium valve & Got 1 \\
+I need to collect the magnesium flanges required to craft the omicron cabinet. & get 2 magnesium flange & Got 2 \\
+I will now craft the omicron cabinet using the gathered materials. & craft 1 omicron cabinet & Crafted (core spent) \\
+\bottomrule
+\end{tabular}
+\end{table}

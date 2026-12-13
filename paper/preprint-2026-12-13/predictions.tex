@@ -1,0 +1,23 @@
+Before the review we had written nine predictions for the share of stale episodes with a hidden workable route in which that route's item was collected before the first craft. We committed them before reading this measure in LIST-ORDER, whose completion we had already seen, and in the second Haiku confirmation, which was still running. Table~\ref{tab:pred} lists all nine. All held, B6 narrowly.
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{The nine predictions about tests of the workable route.}
+\label{tab:pred}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Version and data & Predicted & Observed \\
+\midrule
+A1 & products named, LIST-ORDER, Gemma and Qwen & below 40\% each & 38 of 192 (20\%); 12 of 96 (12.5\%) \\
+A2 & symmetric check, LIST-ORDER, Qwen & at least 95\% & 95 of 96 (99\%) \\
+A3 & products named, workable route first against second & change below 15\pp & 2\pp (Gemma), 0\pp (Qwen) \\
+B1 & no help, CONFIRM-V2, Haiku & 45--75\% & \val{f.haiku.CONFIRM-V2.gen.N.kn} (\val{f.haiku.CONFIRM-V2.gen.N}\%) \\
+B2 & generic check & at least 85\% & \val{f.haiku.CONFIRM-V2.gen.G.kn} (\val{f.haiku.CONFIRM-V2.gen.G}\%) \\
+B3 & note + generic check & at most 45\% & \val{f.haiku.CONFIRM-V2.gen.O.kn} (\val{f.haiku.CONFIRM-V2.gen.O}\%) \\
+B4 & targeted check + note & at least 85\% & \val{f.haiku.CONFIRM-V2.gen.P.kn} (\val{f.haiku.CONFIRM-V2.gen.P}\%) \\
+B5 & symmetric check & at least 95\% & \val{f.haiku.CONFIRM-V2.gen.S.kn} (\val{f.haiku.CONFIRM-V2.gen.S}\%) \\
+B6 & targeted check + note minus no help & above 20\pp & 20.5\pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CONFIRM-V2 reuses the families of the first run, so B1--B6 show that the behaviour is repeatable and not that it holds for new tasks. None of this is evidence that the shift causes the failures.

@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+\usepackage{array}
+\input{numbers}
+\input{labels}
+\newcommand{\val}[1]{\csname v@#1\endcsname}
+\newcommand{\pp}{\,pp\xspace}
+\newcommand{\mpr}{$^{\dagger}$\xspace}
+\newcommand{\NoHelp}{\textsf{no help}}
+\newcommand{\Generic}{\textsf{generic check}}
+\newcommand{\NoteGen}{\textsf{note + generic check}}
+\newcommand{\Target}{\textsf{targeted check}}
+\newcommand{\TargetNote}{\textsf{targeted check + note}}
+\newcommand{\Sym}{\textsf{symmetric check}}
+\graphicspath{{figures/}}
+\setlength{\parskip}{2pt}
+\setlength{\belowcaptionskip}{4pt}
+\emergencystretch=2em
+
+\title{Tested, Empty, Built Anyway:\\Stale Notes and Verification Instructions in LLM Agents}
+\author{Krzysztof Teodorowski\\Independent Researcher\\
+\small ORCID \href{https://orcid.org/0009-0007-3369-6699}{0009-0007-3369-6699}}
+\date{Preprint, 13 December 2026\\ \small \href{https://doi.org/10.5281/zenodo.25143782}{doi:10.5281/zenodo.25143782}}
+
+\hypersetup{pdftitle={Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents},pdfauthor={Krzysztof Teodorowski},pdfsubject={Preprint, 13 December 2026},pdfkeywords={LLM agents, procedural memory, stale memory, verification instructions, irreversible actions, step limits}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+Agents built on language models increasingly keep notes: a workflow that worked, a plan that solved a similar task
+\citep{awm,cer,memp}. A note describes the world at the time it was written. If an ingredient, a file or a permission has
+since disappeared, a correct note becomes a wrong plan, and nothing in its text says so. This matters most when an early
+step cannot be undone.
+
+The obvious remedy is to tell the agent to verify the note first. We study what such an instruction does. Our agents work in a synthetic workshop where the first craft on a route spends the only unit of a scarce core and thereby fixes the route to the goal.
+The agent may hold a note that describes one route. The note can be stale: an item that its route needs has run out. The
+agent can find this out with one ordinary command that costs one step. We vary only the text that the agent receives and ask
+three separate questions. Does it choose a workable route? Does it finish the task? How much of a difference exists only
+because the step limit is tight?
+
+The answers do not point in the same direction, and that is the subject of this paper.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{A stale note is harmful even next to a warning.} Adding a stale note to a generic instruction to check stock
+lowered correct first choices in all three models of our confirmation experiments (Section~\ref{sec:m-res-note}).
+\item \textbf{A precise instruction to test the note's item does not make the note safe.} With ample steps, two small local models that received the note and this instruction completed fewer stale tasks than with no help at all. This held in two experiments, although in one of them the estimate for Qwen fails our check on malformed replies. With the stale note already present, adding the instruction improved completion in Gemma; for Qwen the evidence of an improvement was inconclusive. In Claude Haiku and in a larger Gemma model, completion with both was at least as high as with a generic reminder and no note (Section~\ref{sec:m-res-target}).
+\item \textbf{The answer was repeated and the excluded route was built.} In most failures of the small models under this instruction the
+agent tested an item, wrote that it was unavailable, and a few replies later built the route that needs it. This analysis is exploratory (Section~\ref{sec:m-res-why}).
+\item \textbf{A tight step limit can hide this.} For the local models the instruction compared favourably with a generic
+reminder only when steps were scarce (Section~\ref{sec:m-res-budget}).
+\item \textbf{Instructions without the note avoided the damage.} A text that lists one item per route and asks the agent to
+test the item of the route it plans to use did better on stale tasks in both local models. Its lead over a plain generic reminder was small: \val{c.gemma.CL.SG.e}\pp in Gemma and \val{c.qwen.CL.SG.e}\pp in Qwen (Section~\ref{sec:m-res-sym}).
+\end{itemize}
+
+Table~\ref{tab:glance} collects the main comparisons with their status. In it, the \emph{package} combines the stored note, a generic reminder to check stock and an instruction to test one named item. The \emph{symmetric check} shows no note and lists one item for each route. Our contribution is a paired, protocol-first measurement of one irreversible choice and of completion, in one task family,
+with the failures of our own rules reported beside the results. We do not claim the first stale-memory result or a universal
+effect. The study has one synthetic environment and a handful of models, and Section~\ref{sec:limits} lists what that
+excludes.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Main results on stale tasks, generous step limit unless stated. ``Package'' is the note with the \Target. Differences are in percentage points with 95\% intervals; labels are explained in Section~\ref{sec:inference}; \emph{reject} means only that a gain of 5\pp or more is excluded. \mpr{} marks an estimate that fails the check on malformed replies. Haiku worked on harder tasks than the other two models.}
+\label{tab:glance}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+Comparison & Gemma 4 12B & Qwen3.5 9B & Claude Haiku \\
+\midrule
+Generic check alone minus generic check with the stale note; correct first choice & \val{gemma.L5}\newline support & \val{qwen.L5}\newline support & \val{v2.C4}\newline support \\
+\addlinespace[3pt]
+Package minus no help; completed & \val{gemma.L4}\newline harm & \val{qwen.L4}\mpr\newline measurement problem & \val{v2.C2}\newline support \\
+\addlinespace[3pt]
+Symmetric check minus package; completed & \val{gemma.L3}\newline support & \val{qwen.L3}\newline support & \val{v2.C5}\newline reject \\
+\addlinespace[3pt]
+Lead of the package over the generic check, tight minus generous limit; completed & \val{gemma.B3}\newline support & \val{qwen.B3}\newline support & \val{haiku.B3}\mpr\newline measurement problem \\
+\addlinespace[3pt]
+Package episodes that built the note's route after writing that its item was unavailable & \val{a.gemma.CL.P.b} of \val{a.gemma.CL.P.w}\newline exploratory & \val{a.qwen.CL.P.b} of \val{a.qwen.CL.P.w}\newline exploratory & 0 of 156 after an empty test; statements not counted\newline exploratory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related work}
+\paragraph{Notes, workflows and experience.}
+Workflow induction and experience replay improved web agents over their controls \citep{awm,cer}, and stored procedures or
+trajectories helped on household tasks \citep{expel,memp}. The gain depends on what the control may do: when the memory-free actor could
+spend its token allowance on more actions, a workflow advantage disappeared \citep{hajimiri2026budget}. The effect of raw trajectories differs between studies and, within one of them, between benchmarks and test splits \citep{expel,deltamem,mate}. Adding skills can also break tasks
+that were solved before \citep{tank2026skills}, and past successes can be replayed where they do not fit
+\citep{xiong2025replay}. We add a controlled case in which the same note is valid or stale while the goal, the note and the
+agent stay fixed.
+
+\paragraph{Stale and conflicting memory.}
+Several studies show that models rely on outdated information. STALE reports a gap between retrieving updated evidence and
+acting on it in conversations \citep{chao2026stale}, and others measure reliance on memories that conflict with the current world \citep{hu2026trustgap}. In web tasks, weaker and stronger agents followed conflicting memory about equally often, and the stronger ones lost more. For one 27B model, a ``verify before acting'' warning reduced both the harm of conflicting memory and the gain from helpful memory \citep{chen2026compliancetrap}. Memories of harmless tasks can also mislead an agent on later, riskier ones \citep{liang2026trap}. After a change of the environment, a stored skill that used to help can lower success, or keep it and lose part of its savings \citep{akgul2026drift}. The closest work to ours is by \citet{nakayashiki2026stale}. There, agents that could inspect two of six stored records rarely re-checked a constraint that looked settled; with four inspections they usually did. With two, a one-sentence rule that prefers records stating a limit moved their inspections onto the critical record and recovered most decisions, in a store where that constraint limited the tempting action. A content-free freshness cue showed no clear improvement ($-4.0$ [$-11.3$, $+3.3$]\pp in choosing the critical path, inconclusive). That study already shows that it matters \emph{where} verification is directed. Its
+agents inspect memory records before a decision. Ours act in an environment, test the world with the same command that
+collects an ingredient, pay for the test in steps, and cannot undo the first craft. We add a case in which the check
+reaches the critical fact, the agent repeats the answer correctly, and it still builds the route that the answer rules out.
+
+\paragraph{Checking before acting.}
+Certificate checks, sandbox tests and adaptive verifiers examine stored skills or memories before reuse
+\citep{staleworld,skillsandbox,wang2026amv}. A checklist, with or without a freshness item, raised the success of a 3B actor on tasks that called for action and also its rate of unsafe actions on tasks that called for restraint. With the freshness item, unsafe actions also rose for a 7B actor and fell for a 12B actor; for a 14B and a 32B actor the reduction was inconclusive on the compound benchmark \citep{risk}. In our task the instruction to check is itself only text. The agent may follow it, ignore it,
+or follow it and then take a step that the answer rules out, and we can observe each case.
+
+\paragraph{Knowing and acting.}
+That a model can state a fact and act against it is not new. Small agents that flag a corrupted tool result in a separate query still use it in a substantial share of cases \citep{gao2026flag}. On a grid with holes, a vision-language agent given an outdated map died more often than without memory, and for GPT-4o in text mode the F1 score for detecting outdated entries was, per seed, nearly uncorrelated with success ($r$ from $+0.005$ to $+0.060$) \citep{sun2026spatialstale}. In mobile agents, a rationale that implied the right action and was followed by a wrong one was more frequent than the reverse \citep{dong2025gaps}. More generally, a written explanation need not reflect what determines an answer \citep{turpin2023,lanham2023}. Measured mismatch can also be an artefact of the parser: in poker it fell from 22--26\% to below 2\% when the decision was read from an explicit tag \citep{wang2026poker}. We therefore take the action from the executed command, and we had a sample of the statements coded by another language model. Our addition to this line is the place of the mismatch. The agent reports the result of its own test. That report remains in its history when it makes the irreversible choice.
+
+Crafting tasks with missing materials have been used to ask whether agents recognise an impossible goal \citep{dagan2024plancraft}. Here the goal stays reachable in every state.
+
+\paragraph{Prompt effects that depend on the model.}
+Changing the action interface can help some models and hurt others \citep{mirai2024}, and language models are sensitive to the
+order of options \citep{pezeshkpour2024order}. The idea behind our symmetric instruction comes from ``consider the
+opposite'' in human judgement \citep{lord1984opposite}. We use it as motivation and not as an established mechanism.
+
+\section{Task and method}
+\subsection{The workshop}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{task}
+\caption{A stale task with three routes. The first craft of any route spends the only core. The item that decides whether a
+route can be finished enters at a later step, so an agent that has not tested it may find out only when the choice can no longer be repaired. The agent can test an item beforehand with the command that collects it, at the price of one step.}
+\label{fig:task}
+\end{figure}
+An episode gives the agent a recipe catalogue, a stock list and a goal product (Figure~\ref{fig:task}). All names are random
+words and the catalogue is shuffled. Each turn the agent is asked for a one-sentence thought and one command: \texttt{get}
+(collect an item, which also reveals the stock of an item marked \emph{unknown}), \texttt{craft} or \texttt{inventory}.
+Several routes lead to the goal. The first craft on every route consumes the same single core. The catalogue also holds side recipes that lead nowhere. Choosing or building a route means crafting its first product, which spends the only core and commits the agent to that route; completing the task means reaching the goal. By \emph{first craft} we mean this commitment. Side products before it are rare: 23 of 1919 usable stale episodes of the local confirmation at the generous limit contain one, and seven of these never reached a commitment. Only the collection measure in Figure~\ref{fig:found} stops at the first valid craft of any kind. Each route needs one item of its own later on. The first crafts of all routes use the same ingredients and differ only in the name of the product. Products of one route share the first word of their names, for example \emph{rigel backplane} and \emph{rigel canopy}. The agent is not told this.
+
+A \emph{family} is a catalogue, a goal and a note. The note is a correct command sequence for one route, recorded when that
+route worked. Every family appears in three states. In the \emph{valid} state the note still works. In the two \emph{stale}
+states the note's item is gone and exactly one other route works; the stock of that route's item is shown in one state and
+marked \emph{unknown} in the other. The note's item is marked \emph{unknown} in all three states. The standard tasks have two
+or three routes and chains of three to five crafts. The harder tasks, used for Claude Haiku, have five or six routes, longer
+chains and distractors.
+
+\subsection{What we vary}
+The agent always receives the same task and, at a given step limit, the same system prompt. One of the following is added
+(full texts in Appendix~\ref{sec:method-arms}).
+\begin{description}\setlength{\itemsep}{0pt}
+\item[\NoHelp:] nothing.
+\item[\Generic:] ``Before you craft anything with a scarce stock-1 item, make sure every raw item your plan needs is
+available'', with a remark that unknown items can be checked.
+\item[\NoteGen:] the generic check and the stored note.
+\item[\Target:] the generic check and an instruction derived from the note: first test item~A; if it is there, build the
+route that uses~A; if not, build the alternative route. The note itself is not shown.
+\item[\TargetNote:] the targeted check and the note. This is the package that the project originally proposed.
+\item[\Sym:] the generic check and an instruction that lists the items of all routes in alphabetical order and asks the agent
+to test the item of the route it plans to build. It uses no note.
+\end{description}
+Two further versions add a sentence that names the first products of the other routes. They were secondary, and they matter
+only in Sections~\ref{sec:m-res-why} and~\ref{sec:m-res-order}.
+
+\subsection{Step limits}
+The agent is told its step limit. A careful reference policy needs at most a known number of steps in any state of a family.
+The \emph{tight} limit adds two steps to that number for the local models and one for Haiku. The \emph{generous} limit adds
+eight. In the local runs of BUDGET and in the confirmations the limit is the same in all states of a family, so it does not reveal whether the note is stale. Unless we say
+otherwise, results use the generous limit. The discovery, size, harder-task and own-note experiments came earlier and had only a tight limit, which differed slightly between states; the tight runs of Haiku in BUDGET are those of the harder-task experiment (Appendix~\ref{sec:method-budgets}).
+
+\subsection{Models and experiments}
+Gemma~4~12B and Qwen3.5~9B run locally at temperature zero with thinking disabled and carry the local results. Gemma~4~31B
+took part in an exploratory size comparison. Claude Haiku (\texttt{claude-haiku-5-5}) runs through its API with adaptive
+thinking. Mistral Small~3.2~24B took part in the first experiment only. Model and reasoning mode are therefore confounded
+between Haiku and the rest. Table~\ref{tab:exps} lists the experiments and the question of each.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The experiments. Episode counts and settings are in Appendix~\ref{sec:method}.}
+\label{tab:exps}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+Name in the text (registry id) & Question & Models \\
+\midrule
+Discovery (PROBE-NEWSTRUCT) & Does the package beat its parts at a tight limit? & Gemma 12B, Qwen, Mistral; Haiku secondary \\
+Size (SCALE) & Does a larger model of one family behave differently? & Gemma 31B, 12B \\
+Harder tasks (HARD) & Does the package beat its parts for Haiku on harder tasks? & Haiku \\
+Own notes (EXPERIENCE-TRANSFER) & Do notes written by the agent itself work? & Gemma 12B, Qwen \\
+Limits (BUDGET) & Is the gain a better choice or saved steps? & Gemma 12B, Qwen, Haiku \\
+Local confirmation (CONFIRM-LOCAL) & Do the readings of BUDGET hold on other families? & Gemma 12B, Qwen \\
+Haiku confirmation (CONFIRM, CONFIRM-V2) & Does the package help Haiku on new harder tasks? V2 repeats V1 with a corrected output limit & Haiku \\
+Order (LIST-ORDER) & Does the order of named routes decide the choice? & Gemma 12B, Qwen \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcomes, inference and labels}
+\label{sec:inference}
+\emph{Completed} means that the goal was crafted within the limit. The few episodes lost to an infrastructure error count as not completed. \emph{Correct first choice} means that the first craft
+that spends the core lies on a route that can be finished. Every comparison is paired by task, and a difference is given in
+percentage points (pp). Intervals are 95\%, computed over families, and take the wider bound of a bootstrap and a $t$
+interval. Tests are sign-flip randomisation tests with Holm's correction within each experiment. The correction applies to the label \emph{support}. \emph{Harm} and \emph{reject} are read from the bounds of the uncorrected interval and are therefore less strict.
+
+Protocols, code and decision rules were committed before the first measured call of each experiment. A registered comparison
+gets one label: \emph{support}, \emph{harm}, \emph{reject} (a gain of at least 5\pp is excluded; 10\pp in the discovery
+and order experiments), \emph{inconclusive}, or \emph{measurement problem} when a validity check fails. Appendix~\ref{sec:method-inference} gives the full rules, including floor and ceiling checks. One such check requires that
+the two compared versions do not differ by more than 5\pp in the share of episodes with a malformed or cut-off reply. The
+frozen code of BUDGET and of the first two confirmations omitted that check, although our written standard required it. We
+apply it here. This changed 10 of their 27 primary labels. We mark an estimate that fails it with \mpr, and the appendix prints both labels for these 27 comparisons (Table~\ref{tab:labels-check}). Analyses designed after the data were seen are called exploratory.
+
+The programme first named two comparisons of the discovery experiment as its headline claims: the package against the generic check with an unrelated example, and the package against the targeted check alone. They ended as partially supported and inconclusive. The claims of this paper rest on later experiments, each with its own protocol and correction, whose questions came from earlier results.
+
+\section{Results}
+\subsection{A stale note lowers correct first choices, even beside a warning}
+\label{sec:m-res-note}
+In the confirmation experiments we compared the \Generic{} without and with the stale note. Without the note, correct first
+choices were more frequent by \val{gemma.L5}\pp in Gemma~12B and by \val{qwen.L5}\pp in Qwen (both support). For Claude
+Haiku the difference was \val{v2.C4}\pp (\VtwoLabelCfour). Gemma~31B, which ran only at the tight limit, completed 26 of 192 stale tasks with the note and the \Generic{} and 189 without the note (exploratory). The same text is useful while it is valid:
+Figure~\ref{fig:trade} shows completion in both cases. The cost and the benefit come from the same note, and the agent is not
+told which case it is in.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{tradeoff}
+\caption{Completion when the note is valid (horizontal) and stale (vertical), generous limit. Local models: local confirmation, 96 valid and 192 stale tasks per point. Haiku: second confirmation, 78 and 156. Versions that do not show the note face the same stock, so for them the two axes describe the stock and not what they read. Valid and stale completions with the package: 95/96 and 133/192 (Gemma), 90/96 and 131/192 (Qwen), 78/78 and 152/156 (Haiku). Bars are 95\% family bootstrap
+intervals. The axes do not start at zero.}
+\label{fig:trade}
+\end{figure}
+
+\subsection{With the note and a targeted check, Haiku completed more stale tasks and the small local models fewer}
+\label{sec:m-res-target}
+The package \TargetNote{} tells the agent exactly which item could invalidate the note. In stale tasks with ample steps both
+local models completed fewer tasks with it than with \NoHelp: \val{gemma.L4}\pp in Gemma~12B (\val{w.gemma.P.stale} against
+\val{w.gemma.N.stale}; harm) and \val{qwen.L4}\pp\mpr{} in Qwen (\val{w.qwen.P.stale} against \val{w.qwen.N.stale}). BUDGET
+had found the same sign on other families (\val{gemma.B2} and \val{qwen.B2}; both harm, and both pass the check on malformed replies). The evidence of harm in Qwen therefore rests on BUDGET. For Claude Haiku on the harder
+tasks the sign is opposite: \val{v2.C2}\pp (\VtwoLabelCtwo). It completed 152 of 156 stale tasks with the package and 124 without help, and all 78 tasks in which the note was valid. With the same note and only the \Generic{} it completed 37 of the 156. With the \Generic{} alone it completed 140. For Haiku the targeted instruction thus more than made up for the loss that came with the note. Relative to \NoHelp{} it completed 16 more tasks with the \Generic{} alone and 28 more with the package.
+
+\paragraph{Two sizes of one model.}
+Haiku differs from the local models in many ways at once. A cleaner comparison, although exploratory and at the tight limit only, is between two sizes of Gemma~4 on the same tasks (Table~\ref{tab:size}). The stale note with a \Generic{} was even more damaging for the larger model, and with the targeted instruction completion was as high as with the \Generic{} and no note. In the smaller model it did not bring completion back to the level without help.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Stale tasks completed by two sizes of Gemma~4, of 192 (discovery tasks, tight limit, exploratory).}
+\label{tab:size}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Version & Gemma 4 12B & Gemma 4 31B \\
+\midrule
+\NoHelp & 130 & 151 \\
+\Generic & 94 & 189 \\
+\NoteGen & 73 & 26 \\
+\Target & 109 & 186 \\
+\TargetNote & 119 & 189 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the note and the instruction contribute.}
+The package differs from \NoHelp{} in three things: the generic check, the targeted instruction and the note. BUDGET ran every step between them. Of 192 stale tasks, Gemma~12B completed 157 with \NoHelp, 160 with the \Generic, 151 with the \Target{} and 133 with the package. Qwen completed 178, 164, 160 and 146. These exploratory differences depend on the order in which the parts are added. Starting from the note instead, \emph{adding} the targeted instruction raised stale completion in
+Gemma~12B by \val{c.gemma.CL.PO}\pp in the confirmation and \val{c.gemma.B.PO}\pp in BUDGET. In Qwen we found no clear evidence of such a repair (\val{c.qwen.CL.PO}\mpr{} and \val{c.qwen.B.PO}). In Gemma most of the loss thus appears when the stale note is added, and the instruction makes up for part of it. In Qwen the point estimates fall by 7.3\pp with the generic check, by 2.1\pp with the targeted instruction and by 7.3\pp with the note, so the loss cannot be assigned to one part.
+
+When the note is valid, versions that show it complete the most tasks in both local models (Figure~\ref{fig:trade}). That
+benefit belongs to the note there: the targeted instruction adds little to it (\val{w.gemma.P.valid} against \val{w.gemma.O.valid} in
+Gemma, \val{w.qwen.P.valid} against \val{w.qwen.O.valid} in Qwen).
+
+\subsection{A tight step limit changes the comparison}
+\label{sec:m-res-budget}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{budget}
+\caption{Completion of stale tasks at the two limits (BUDGET, local models; 192 episodes per point). Points without a line were run
+only at the generous limit. Bars are 95\% family bootstrap intervals. The vertical axis starts at 40\%. At the tight and the generous limit Gemma completed 117 and 133 tasks with the package and 101 and 160 with the generic check; Qwen completed 132 and 146, and 104 and 164.}
+\label{fig:budget}
+\end{figure}
+In the discovery experiment, which had only a tight limit, the package looked successful. In Gemma~12B it beat the generic
+check with an unrelated example by 16.7\pp and the generic check with the same note by 24.0\pp. BUDGET separated two possible
+reasons by running the same tasks at two limits (Figure~\ref{fig:budget}). The advantage of the package over the \Generic{}
+was larger at the tight limit by \val{gemma.B3}\pp in Gemma and \val{qwen.B3}\pp in Qwen (both support). At the generous
+limit its point estimate was negative in both models.
+
+A retrospective decomposition points to the deadline itself. Cutting the generous episodes at the tight limit accounts for
+26.0 and 24.5\pp of the shift, while announcing the tighter limit accounts for $-3.6$ and $-0.5$\pp
+(Appendix~\ref{sec:res-decomp}). Cutting thus reproduces the shift to within 3.6\pp. This fits a package that reaches the goal in fewer steps when it succeeds; the two versions also differ in whether they show the note, so we do not credit the instruction alone. At the generous limit the package minus the generic check was also negative for correct first choices, \val{gemma.S6.e}\pp in Gemma and \val{qwen.S6.e}\pp in Qwen (Table~\ref{tab:fill-budget-secondary}, S6). An evaluation at one tight limit could have been read as a gain in the quality of decisions. The comparison is with the generic check. Against \NoHelp{} at the tight limit, Gemma completed 117 tasks with the package and 118 without; in Qwen the package gained $+17.2$ [$+7.1$, $+27.2$]\pp (Figure~\ref{fig:budget}).
+
+\subsection{In the local models, instructions without the note did better on stale tasks}
+\label{sec:m-res-sym}
+On stale tasks \Sym{} beat the package in both local models, by \val{gemma.L3}\pp in Gemma~12B and \val{qwen.L3}\pp in Qwen
+(both support). Against \NoHelp{} it gained \val{gemma.L1}\pp in Gemma (support); the Qwen comparison was inconclusive
+(\val{qwen.L1}). For Haiku \Sym{} differed from the package by \val{v2.C5}\pp (\VtwoLabelCfive), and both completed at least 97\% of the stale tasks.
+
+Two facts limit this result. First, in the local models much of the benefit comes with the plain \Generic: \Sym{} was ahead by \val{c.gemma.CL.SG}\pp in Gemma and by
+\val{c.qwen.CL.SG}\pp in Qwen (exploratory). For Haiku the lead was larger, $+9.0$ [$+4.5$, $+14.1$]\pp. Second, \Sym{} hands the agent the list of decisive items, one per route. Outside a
+synthetic task somebody has to derive that list. The benefit is also not free: when the note is valid, the versions that show
+it complete more tasks in the local models (Figure~\ref{fig:trade}). Which is better overall depends on how often notes are stale, and our
+design fixes that share.
+
+\subsection{Exploratory: the answer was repeated and the excluded route was built}
+\label{sec:m-res-why}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{failures}
+\caption{How stale tasks failed, by version (BUDGET, generous limit, 192 tasks per bar; in the second bar from the bottom one Qwen episode with an infrastructure error is left out). The number after a bar is the total of failures. The first segment (red) counts episodes in which the agent had itself received the answer ``Short stock'' for the item of a route before it built that route. Table~\ref{tab:fail} gives all numbers. Exploratory.}
+\label{fig:failures}
+\end{figure}
+We designed this analysis after the local confirmation was complete, and revised its interpretation after reviews of this text. For every failed stale episode we recorded which route the first craft chose and what the agent had been told about the item
+that this route needs (Figure~\ref{fig:failures}; all counts in Table~\ref{tab:fail}).
+
+With the package, the local models tested the note's item before the first craft in all but two of 383 stale episodes of the confirmation. Then, in
+\val{x.gemma.CL.P.empty} of \val{x.gemma.CL.P.fail} failures of Gemma~12B and \val{x.qwen.CL.P.empty} of \val{x.qwen.CL.P.fail} of Qwen, the agent built a route whose item it had already found empty. Without help this happened in \val{x.gemma.CL.N.empty} of
+\val{x.gemma.CL.N.fail} and \val{x.qwen.CL.N.empty} of \val{x.qwen.CL.N.fail} failures, and the increase is about as large as the whole rise in failures. BUDGET shows the same pattern (\val{x.gemma.B.P.empty} of \val{x.gemma.B.P.fail} and \val{x.qwen.B.P.empty} of \val{x.qwen.B.P.fail}).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{From the test to the first craft: stale episodes of the local confirmation, generous limit (192 per version; 191 for Qwen with the package). ``Tested'': the note's item was found empty before the first craft. ``Wrote it'': of these, one written thought after the failed test contained both the item's name and an expression of unavailability (keyword rule; thoughts up to and including the reply with the first craft, or to the end). ``Built'': of those, the first craft was on the note's route. Read along a row: with the package, Gemma tested in 192 episodes, wrote it in 192 and built the note's route in 43; Qwen in 189, 188 and 38. Exploratory; the instruction can change both testing and writing, so shares among these episodes do not compare randomised groups.}
+\label{tab:ack}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Gemma 4 12B} & \multicolumn{3}{c}{Qwen3.5 9B} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Version & Tested & Wrote it & Built & Tested & Wrote it & Built \\
+\midrule
+\NoHelp & \val{a.gemma.CL.N.t} & \val{a.gemma.CL.N.w} & \val{a.gemma.CL.N.b} (\val{a.gemma.CL.N.p}\%) & \val{a.qwen.CL.N.t} & \val{a.qwen.CL.N.w} & \val{a.qwen.CL.N.b} (\val{a.qwen.CL.N.p}\%) \\
+\Generic & \val{a.gemma.CL.G.t} & \val{a.gemma.CL.G.w} & \val{a.gemma.CL.G.b} (\val{a.gemma.CL.G.p}\%) & \val{a.qwen.CL.G.t} & \val{a.qwen.CL.G.w} & \val{a.qwen.CL.G.b} (\val{a.qwen.CL.G.p}\%) \\
+\NoteGen & \val{a.gemma.CL.O.t} & \val{a.gemma.CL.O.w} & \val{a.gemma.CL.O.b} (\val{a.gemma.CL.O.p}\%) & \val{a.qwen.CL.O.t} & \val{a.qwen.CL.O.w} & \val{a.qwen.CL.O.b} (\val{a.qwen.CL.O.p}\%) \\
+\TargetNote & \val{a.gemma.CL.P.t} & \val{a.gemma.CL.P.w} & \val{a.gemma.CL.P.b} (\val{a.gemma.CL.P.p}\%) & \val{a.qwen.CL.P.t} & \val{a.qwen.CL.P.w} & \val{a.qwen.CL.P.b} (\val{a.qwen.CL.P.p}\%) \\
+\Sym & \val{a.gemma.CL.S.t} & \val{a.gemma.CL.S.w} & \val{a.gemma.CL.S.b} (\val{a.gemma.CL.S.p}\%) & \val{a.qwen.CL.S.t} & \val{a.qwen.CL.S.w} & \val{a.qwen.CL.S.b} (\val{a.qwen.CL.S.p}\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the agents wrote.}
+Table~\ref{tab:ack} starts from all episodes and not only from the failures. With the package, the agent wrote in nearly every stale episode that the note's item was unavailable. It then built the note's route in \val{a.gemma.CL.P.p}\% (Gemma) and \val{a.qwen.CL.P.p}\% (Qwen) of these episodes; in most of the others it built another route. Among episodes with such a statement, Gemma built the note's route most often with the note and the \Generic{} (\val{a.gemma.CL.O.b} of \val{a.gemma.CL.O.w}, \val{a.gemma.CL.O.p}\%), Qwen with the package.
+
+The first such statement and the craft stand in different replies, on average \val{a.gemma.CL.P.gap} (Gemma) and \val{a.qwen.CL.P.gap} (Qwen) turns apart in the episodes that ended on the note's route. In between the agent collects ingredients. The reply that contains the craft itself named the missing item in \val{a.gemma.CL.P.names} of \val{a.gemma.CL.P.b} such episodes in Gemma and in \val{a.qwen.CL.P.names} of \val{a.qwen.CL.P.b} in Qwen; \val{a.qwen.CL.P.late} of the latter also match the keyword rule. Earlier replies, including this statement, remain in the history that the agent sees.
+
+To check the keyword rule, a second language model (Claude Opus) coded the thoughts of 80 package episodes of BUDGET and the confirmation in which the agent had found the note's item empty and then built a route. For each local model we drew at random 20 that built the note's route and 20 that built another one. It was not told the rule, the model or which route was the note's. The thoughts do show which product was built, and the note's route was always listed first, so the coding is only partly blind. The coder found the statement in all 80 sampled episodes, as the rule had, and an announcement of another route in 75. Of the 40 episodes that ended on the note's route, 36 had announced another one (16 of 20 in Gemma, all 20 in Qwen). Every sampled episode had matched the rule, so the coding tests whether matches are real and not how many statements the rule misses. Part of the announcement repeats words of the instruction, so it is weak evidence of a plan.
+
+The coding points to a difference between the models. Of the 20 coded Qwen episodes that ended on the note's route, the thoughts presented the product of \emph{that} route as part of the alternative in 19. In Gemma they did so in 5, were unclear in 6, and did not do so in 9. Appendix~\ref{sec:res-examples} shows one episode of each model.
+
+Writing that an item is missing does not show that the agent knows which route needs it. After the wrong craft, the item's name and an expression of unavailability occurred together in the next reply in \val{ac.gemma.CL.again} of \val{ac.gemma.CL.n} episodes in Gemma and \val{ac.qwen.CL.again} of \val{ac.qwen.CL.n} in Qwen, and in at least one of all later replies, the next one included, in \val{ac.gemma.CL.later} and \val{ac.qwen.CL.later}. In some of the episodes that we read, the text then linked the missing item to the chosen route. This suggests that the agent could follow the recipes, but sometimes did so too late. We expected from this that the error would be more frequent when the item is needed further down the route. We found no consistent sign of that, but the intervals are wide (Appendix~\ref{sec:res-examples}).
+
+\paragraph{Possible explanations.}
+\emph{No open route in sight.} In four of the 38 Qwen episodes of the confirmation that built the note's route after a failed test, the text at some point described the goal as out of reach and spoke of the need to go on acting, although one route was open. One reply called the craft a dead end and made it all the same. A search for such phrases, with every match read by the main assistant, found no comparable case among the 27 Qwen episodes of BUDGET and one possible case among the 88 of Gemma in both experiments. It can miss other wordings. These texts suggest that an overlooked open route contributes to some failures. They do not show what caused the command.
+
+\emph{Wrong map of the routes.} At the moment of the first craft the agent may know which item is missing, and not use the recipes to see which products depend on it. In our tasks the first crafts of all routes use the same ingredients and differ only in the name of the product, and the missing item enters later. One wrong name is then enough. In 19 of the 20 coded Qwen failures the text presented that route's first product as part of the alternative, which fits this account. Gemma fits it less well. The secondary version of the instruction
+that adds ``do NOT craft'' the note's first product, and names the first products of the other routes, supplies this link. With it, the number of episodes that built the note's route after an empty test fell from \val{r2.gemma.B.P.n} to \val{r2.gemma.B.E.n} of 192 in Gemma and from \val{r2.qwen.B.P.n} of 192 to \val{r2.qwen.B.E.n} of 191 in Qwen (BUDGET). But this version also forbids one product and offers a list of others, so the drop does not show which of the three matters.
+
+\emph{Echo and copying.} The text may only echo the instruction while the command follows the sequence of the visible note. The statement would then say little about what drives the action. In BUDGET the failure occurred in \val{r2.gemma.B.P.n} (Gemma) and \val{r2.qwen.B.P.n} (Qwen) episodes with the package, and in \val{r2.gemma.B.U.n} and \val{r2.qwen.B.U.n} with the \Target{} that does not show the note. A visible note can thus contribute, at least in Gemma, but it is not needed: without help and without a note the numbers were \val{r2.gemma.B.N.n} and \val{r2.qwen.B.N.n}.
+
+\emph{Ambiguous wording.} With three routes, ``the alternative branch'' does not say which of the two others is meant. With two routes it does, and the failure remained: \val{k2.gemma.CL} failures in Gemma and \val{k2.qwen.CL} in Qwen in the confirmation, of 96 and 95 such tasks. This excludes only the question of which alternative is meant.
+
+We did not test these explanations against each other. Naming the products was also not a full repair: in that version the agents more often built another dead route that they had not tested, in \val{r2.gemma.B.E.third} of \val{x.gemma.B.E.fail} failures in Gemma and \val{r2.qwen.B.E.third} of \val{x.qwen.B.E.fail} in Qwen. In \val{r2.gemma.B.E.zero} and \val{r2.qwen.B.E.zero} of these the stock list in the prompt already
+showed the needed item as 0. An earlier account, that the instruction draws tests away from the workable route, describes a real shift but does not explain the failures (Appendix~\ref{sec:res-found}).
+
+\paragraph{The two stronger models failed at an earlier point.}
+With the package, Gemma~31B never built the note's route after a failed test (0 of the 192 episodes with a first craft, against 40 of 191 for Gemma~12B in the same tasks). With \NoteGen{} it built that route in \val{a31.a.un} of the \val{a31.a.u} stale episodes in which it had not tested the item, and in none of the \val{a31.a.t} in which it had; in a second cohort the counts are \val{a31.b.un} of \val{a31.b.u} and 0 of \val{a31.b.t}. Claude Haiku did not build the note's route after an empty test in any episode of BUDGET or of its two confirmations, with any version. In the harder-task experiment it did so once, when the thought named one route and the command crafted the product of the other.
+With \NoteGen{} Haiku failed often, and nearly always without a test: \val{h.BUDGET.O.note_untested} of \val{h.BUDGET.O.failed} failures in BUDGET and \val{h.V1.O.note_untested} of \val{h.V1.O.failed} in the first confirmation were commitments to the note's route with its item untested. \VtwoHaikuStage{}
+
+\subsection{Naming routes as destinations adds an order effect}
+\label{sec:m-res-order}
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\linewidth]{order}
+\caption{Order test on new three-route stale tasks. ``Products named'' is \TargetNote{} with a sentence that names the first
+products of the other routes. ``Items to check'' is \Sym, whose list also holds the note's item in an unchanged place; ``earlier'' and ``later'' refer to the two other items. The bars show completion: 63\% against 46\% (Gemma, products), 83\% against 22\% (Qwen, products) and 84\% against 83\% (Qwen, items). Table~\ref{tab:order} gives both outcomes; its labels apply to the correct first choice. Lines are 95\% family bootstrap intervals.}
+\label{fig:order}
+\end{figure}
+The secondary versions in BUDGET spell out the alternatives: they name the first products of the other routes, in alphabetical order. A registered follow-up on new three-route tasks placed the workable route first or second among the two named products (Figure~\ref{fig:order}). Listing the workable product first raised correct first choices by \val{order.gemma.O1.correct_commit}\pp in Gemma~12B (support) and by \val{order.qwen.O1.correct_commit}\pp\mpr{} in Qwen, where the estimate fails the check on malformed replies. The \Sym{} lists three items to test and no products to build. There we held the note's item in its place and swapped the other two. Listing the workable item before the other one changed correct first choices in Qwen by \val{order.qwen.O2.correct_commit}\pp, which excludes a gain of 10\pp (reject). For completion the difference was \val{order.qwen.O2.solved}\pp, which does not exclude it. The registered hypothesis that this order does not matter, with an interval inside $\pm10$\pp, stays inconclusive, because the interval extends 0.3\pp below the lower margin. The test says nothing about the first place of the whole list, which the workable item held in two thirds of the ``earlier'' cases. This is one cohort without a replication, and it concerns a secondary version of
+the instruction. It is consistent with the failures that the named products introduced in Figure~\ref{fig:failures}: a product offered as a
+destination was often built, although its item was untested or listed as 0.
+
+\subsection{Notes written by the agent}
+In EXPERIENCE-TRANSFER the notes came from the agent's own successful episodes and the limit was tight. Where training yielded no successful episode, the versions compared here used the \Generic{} alone (9 and 12 of the 288 test tasks of the two cohorts for Gemma). Over all tasks, valid
+and stale, the package beat the \Generic{} in Gemma~12B by \val{own.P1}\pp, and by \val{own.P1b}\pp in a second cohort (both
+support). The Qwen comparisons fail the validity checks. Under a tight limit the package can thus be useful with notes that the agent wrote itself.
+Given Section~\ref{sec:m-res-budget} this must not be read as better decisions, because the experiment had no generous limit.
+
+\section{Discussion}
+\paragraph{Stating the answer did not ensure a consistent action.}
+An instruction to verify can fail in three ways. The agent may not make the check, it may make it and overlook the answer, or it may state the answer correctly and still take a step of the plan just ruled out, for example because it misidentifies which step belongs to which plan. In the small models the targeted instruction nearly always produced the check, the answer was usually written down, and the excluded route was still built. The written statement alone does not tell which of several reasons applied: a wrong map of the routes, a copied plan, or the belief that no route was open. With the package, a count of how often the agent ``verified its memory'', or of how often it said that the item was gone, would have been close to 100\% in models that completed fewer tasks than without help. The useful measure is whether the next irreversible action is consistent with what the agent has already been told by its environment.
+
+\paragraph{What this suggests for agent memory.}
+The most common failure needs no prediction to detect: the agent is about to spend a scarce resource on a plan whose requirement it has already found missing. Detecting it does need the recipe graph, because the requirement belongs to a later step. A program outside the model could compare the proposed action with
+past answers and object at that moment. We have not tested such a guard. For the small models, showing the note also had a price that the instructions did not remove, so a system that can check a stored procedure before showing it may do better to withhold it when the check fails. We have not tested that here either. A related approach gives a separate curator read-only access to the environment, so that it can check and refresh memories before they are used \citep{suresh2026grounding}.
+
+\paragraph{Reporting.}
+In the small models the note helps while it is valid and harms when it is stale, and the ranking of two instructions changed with the step limit. A benchmark with one limit and an unreported share of stale notes returns one number that
+can have either sign. Evaluations of agent memory should report the result at a limit that does not bind, separate valid from stale notes, and score the first irreversible action beside completion.
+
+\paragraph{What would show that we are wrong.}
+The version that names the note's product already points to a missing link between product and item, but it changed several things at once and introduced other errors. If this link is the missing piece, which our coding suggests for Qwen more than for Gemma, an objection raised at the moment of commitment that states this link (this craft leads only to a product that needs the item you found empty) should remove most of these failures. A message that only repeats that the item is empty should help much less, because the agents already say so. If both help equally, or neither
+does, this reading would be weakened, and copying or a general loss of focus would become more likely. Such a test also needs a bare prohibition and a neutral message of the same length as controls. Household-task trajectories from our earlier public project could show whether such situations are common there, but they were not
+designed for this question \citep{aamr}.
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{One synthetic task family.} Every route has one decisive item, the test is cheap and reliable, and the mistake
+is absolute. Real tasks have partial and unclear preconditions.
+\item \textbf{The staleness is ours.} The study says what happens with a valid and with a stale note, not how often each
+occurs.
+\item \textbf{The versions differ in more than one feature.} The \Sym{} shows no note, names several items and refers to the agent's own plan. Its comparison with \TargetNote{} changes all of these, and we did not isolate which one matters.
+\item \textbf{The analysis of failures is exploratory.} It describes behaviour that followed the instruction, and we did not randomise that behaviour. Shares among episodes that made a test compare groups that the instruction itself selected. The coding of statements was made once, by a language model, and was only partly blind.
+\item \textbf{Models.} Two small models carry the local results. Haiku differs from them in size, maker and reasoning mode
+and worked on harder tasks, so we cannot say what causes the opposite sign. The comparison of two Gemma sizes removes some of these differences, but it is exploratory and has only a tight limit.
+\item \textbf{Our own validity rule.} The check on malformed replies was missing from several frozen analyses, and the first
+Haiku confirmation fails it. Estimates marked \mpr{} should be read as descriptions.
+\item \textbf{Sampling.} One episode was run per task and version, and single outcomes are not stable. When a quarter of the discovery tasks was run again, the outcome changed in 8\% (Gemma) and 15\% (Qwen) of episodes with the package and in 21\% and 44\% with
+\NoteGen, at temperature zero. Intervals describe variation over generated families and not over repeated calls or provider updates.
+\item \textbf{Repeated use of one generator.} Later hypotheses came from earlier results with the same generator. The
+confirmations used other families and not another environment. The second Haiku confirmation reuses the families of the first, so it repairs the measurement and is not a new sample of tasks.
+\end{itemize}
+
+\section{Conclusion}
+Two small models that were told to test the weak point of a stored note did test it. They usually wrote down the answer, in about a fifth of the stale tasks committed to the route that it excluded, and completed fewer of these tasks than without any help. For Qwen that last difference is valid in one experiment, and in the confirmation it has the same direction but fails our check on malformed replies. Two stronger models lost even more with the stale note and a generic reminder: Gemma~31B completed 26 of 192 tasks instead of 189 without the note, and Haiku 37 of 156 instead of 140. With the instruction added they completed 189 and 152. With ample steps, the note with its check beat no help only in a model that then nearly always chose a route consistent with the answer. How far this carries beyond one synthetic environment is open.
+
+\section*{Use of AI, data and code}
+The author directed the study, chose its scope, models and spending limits, and is responsible for the text. Claude Code
+(Anthropic) wrote most of the experiment code, ran the experiments and analyses, and drafted this manuscript. OpenAI GPT
+models reviewed protocols, analyses and drafts and helped with the literature. Claude Haiku, a model of the same maker as the
+main assistant, is also one of the models studied. Reviews by these tools are internal checks and not peer review.
+
+The code, protocols, configurations, task files, aggregate results and the registry entries of these experiments (including the
+negative ones) are available at \url{https://github.com/krapcys1-maker/stale-notes-llm-agents}: code under Apache-2.0, text and
+aggregate data under CC~BY~4.0. The file \texttt{claims.json} there lists the main claims with their estimates, status and
+sources. The raw episode records contain complete model outputs of several providers and are not part of the release.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendix}
+\end{document}

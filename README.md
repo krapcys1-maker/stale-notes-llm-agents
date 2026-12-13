@@ -1,8 +1,9 @@
 # Stale notes and verification instructions in LLM agents
 
 Code, frozen protocols, task files, analysis scripts and aggregate results of the preprint
-**Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents** (Krzysztof Teodorowski, 2026).
-The text of the preprint will be added here when it is posted.
+**Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents** (Krzysztof Teodorowski, 2026; not peer reviewed).
+
+Preprint: [doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782) · [PDF](paper/preprint-2026-12-13/preprint.pdf) · [text in Markdown](PAPER.md)
 
 ## The question
 
@@ -23,6 +24,8 @@ The evidence comes from one synthetic task family and a handful of models.
 
 | Path | Contents |
 |---|---|
+| `paper/preprint-2026-12-13/` | the preprint: PDF, LaTeX sources, figures and their data |
+| `PAPER.md` | the text of the preprint in Markdown, generated from the same sources |
 | `scomp/envs/` | generators and simulator of the workshop |
 | `scomp/memory/` | the note and instruction mechanism (standard library only) |
 | `scomp/runners/` | one runner per experiment (`verify`, `freeze`, `run`, `episodes`) |

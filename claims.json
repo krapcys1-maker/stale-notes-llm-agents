@@ -3,6 +3,7 @@
  "author": "Krzysztof Teodorowski",
  "orcid": "0009-0007-3369-6699",
  "year": 2026,
+ "doi": "10.5281/zenodo.25143782",
  "repository": "https://github.com/krapcys1-maker/stale-notes-llm-agents",
  "peer_reviewed": false,
  "about_this_file": "Main claims of the preprint in machine-readable form. Every estimate was read from the file named in 'source' at the path in 'keys'.",
