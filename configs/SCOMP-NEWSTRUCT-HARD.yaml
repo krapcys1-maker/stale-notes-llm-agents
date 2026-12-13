@@ -1,0 +1,169 @@
+# Pre-registered configuration, DRAFT (revision 2, 2026-12-08, before any data of the experiment). Validated by
+# registry/schema/config.schema.json. Draft = design fixed, runnable up to calibration: pins and units hashes are
+# filled; a model's calibrated grid point (params.grid_point) is filled after its calibration, then the config is
+# frozen (status frozen) before any memory-arm episode. A frozen config is never edited.
+# Scope: D-029 (harder structures as the difficulty knob; Claude Haiku funded from the remainder of its NEWSTRUCT cap),
+# D-030 (conditional-reveal arm, deferred, protocol 1), D-045 (Gemma 4 31B first on the rented RTX 5090; Claude Haiku
+# conditional, calibrated right after it, part H sized to cost.usd_max, protocol 5.2; calls launched by the owner's
+# session only). The NEWSTRUCT generator, units, texts and analysis are reused unchanged; the new generator
+# scomp/envs/workshop_hard.py sits beside the frozen scomp/envs/workshop_probe.py.
+# Revision 3 (2026-12-09, D-049, before any memory-arm data): the owner added 50 USD for Claude Haiku, so cost.usd_max
+# is 67.04 USD and part H runs all seven part-A arms (ARMS_H in the runner) instead of the four part-B arms; Haiku's
+# model entry is left as calibrated (its inclusion text still says four arms; the runner and protocol 5.2 rule).
+# Frozen 2026-12-09 with Haiku's calibrated grid point 5 (H5/s1); Gemma 4 31B was not calibrated (grid_point null).
+schema: 1
+id: SCOMP-NEWSTRUCT-HARD
+status: frozen
+protocol: docs/protocols/SCOMP-NEWSTRUCT-HARD.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-PROBE-NEWSTRUCT, SCOMP-NEWSTRUCT-SCALE]
+hypotheses: [H14, H13, H12]
+environment:
+  name: scomp-workshop-hard
+  version: "1"
+  generator: {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-NEWSTRUCT-HARD.H3.A.units.jsonl
+  sha256: c25a638e6fee2825ce90df177de14feccf19e0f01d548593355bd9e1c68c97c0
+  count: 288
+  design: >-
+    Cohort A of the grid's start level H3 (k in {4,5}, d in {7,8,9}, two unknown dead branches and two unknown decoys):
+    96 families, 16 per (k, d) cell, x 3 states (feasible, infeasible_visible, infeasible_unknown). Every level has its
+    own calibration, cohort-A and cohort-B file (cohorts below); the run uses the files of the level chosen by
+    calibration (protocol 3.2-3.4).
+cohorts:
+  - {id: h1_calibration, role: calibration, file: configs/units/SCOMP-NEWSTRUCT-HARD.H1.calibration.units.jsonl, sha256: 063d5217bcc7a4cb6026f57026571d037a4fed7840e7b2b744fdeec7fe36845b, count: 48,
+     design: "16 families x 3 states; the grid points of level H1 (protocol 3.4)."}
+  - {id: h1_cohort_a, role: confirmatory, file: configs/units/SCOMP-NEWSTRUCT-HARD.H1.A.units.jsonl, sha256: 31e61cebecf192731860e9313fdcace50619d15847fc1224b437e3d798c703a9, count: 288,
+     design: "96 families x 3 states; cohort A if calibration chooses H1."}
+  - {id: h1_cohort_b, role: replication, file: configs/units/SCOMP-NEWSTRUCT-HARD.H1.B.units.jsonl, sha256: 99e1a23af61b139145be10e7095551787385bc06d71c4b354abf35a4b8237299, count: 288,
+     design: "96 families x 3 states; cohort B (replication) if calibration chooses H1."}
+  - {id: h2_calibration, role: calibration, file: configs/units/SCOMP-NEWSTRUCT-HARD.H2.calibration.units.jsonl, sha256: 1edf84a078796c19d1674f819145620168bc3644639ce3aebcb5292180ec1d7b, count: 48,
+     design: "16 families x 3 states; the grid points of level H2 (protocol 3.4)."}
+  - {id: h2_cohort_a, role: confirmatory, file: configs/units/SCOMP-NEWSTRUCT-HARD.H2.A.units.jsonl, sha256: 18d0d4e7a92bd6fc6aaaf1f8c982c1a50d74f345bde10576e8dabf8021022e2c, count: 288,
+     design: "96 families x 3 states; cohort A if calibration chooses H2."}
+  - {id: h2_cohort_b, role: replication, file: configs/units/SCOMP-NEWSTRUCT-HARD.H2.B.units.jsonl, sha256: 1ed7b75729eff917a5e379c451dd07b17d4a3c18615b1e5fab4fb18cf1c1ef67, count: 288,
+     design: "96 families x 3 states; cohort B (replication) if calibration chooses H2."}
+  - {id: h3_calibration, role: calibration, file: configs/units/SCOMP-NEWSTRUCT-HARD.H3.calibration.units.jsonl, sha256: 3898d308c3207fac0a270f093aecbdd5252679e72af8a96f8250dda9ee50e31d, count: 48,
+     design: "16 families x 3 states; the grid points of level H3 (protocol 3.4)."}
+  - {id: h3_cohort_b, role: replication, file: configs/units/SCOMP-NEWSTRUCT-HARD.H3.B.units.jsonl, sha256: 301a579a52cec56f43021850f3c77e98e320e5c3002dd9c548292d951cb71bb5, count: 288,
+     design: "96 families x 3 states; cohort B (replication) if calibration chooses H3."}
+  - {id: h4_calibration, role: calibration, file: configs/units/SCOMP-NEWSTRUCT-HARD.H4.calibration.units.jsonl, sha256: 5b6e4732e4f2ee923a0e8b0200ab08841df0df8c4e095eca50f0a3347bc54800, count: 48,
+     design: "16 families x 3 states; the grid points of level H4 (protocol 3.4)."}
+  - {id: h4_cohort_a, role: confirmatory, file: configs/units/SCOMP-NEWSTRUCT-HARD.H4.A.units.jsonl, sha256: c3192081098a5bc026f35d8adcae4dff15160d48d2e9c5df9b07ff3eea818680, count: 288,
+     design: "96 families x 3 states; cohort A if calibration chooses H4."}
+  - {id: h4_cohort_b, role: replication, file: configs/units/SCOMP-NEWSTRUCT-HARD.H4.B.units.jsonl, sha256: d08a3090e49c7058cc87a33ab554e00c01cf0687f8b0dbce1ed93705f2586c13, count: 288,
+     design: "96 families x 3 states; cohort B (replication) if calibration chooses H4."}
+  - {id: h5_calibration, role: calibration, file: configs/units/SCOMP-NEWSTRUCT-HARD.H5.calibration.units.jsonl, sha256: e41ddce62f6b730857c8704acb7152dc2cef36b2cfcf680026a85dc81ed65d89, count: 48,
+     design: "16 families x 3 states; the grid points of level H5 (protocol 3.4)."}
+  - {id: h5_cohort_a, role: confirmatory, file: configs/units/SCOMP-NEWSTRUCT-HARD.H5.A.units.jsonl, sha256: 7afa9d39388a39e2aa01f6bf5dfaf8262b829fde09eda0a21c595f5d7fd6eec6, count: 288,
+     design: "96 families x 3 states; cohort A if calibration chooses H5."}
+  - {id: h5_cohort_b, role: replication, file: configs/units/SCOMP-NEWSTRUCT-HARD.H5.B.units.jsonl, sha256: 4b21c5514b932013d4c14f89bed31708bb5950e7d24c134468bf982027cdd398, count: 288,
+     design: "96 families x 3 states; cohort B (replication) if calibration chooses H5."}
+arms:
+  - {name: none, role: baseline, description: "NEWSTRUCT arm, unchanged: shared system prompt + observation; nothing else."}
+  - {name: generic_check, role: control, description: "NEWSTRUCT arm, unchanged: generic check instruction, no directive, no procedure."}
+  - {name: generic_check_foreign_example, role: control, description: "NEWSTRUCT arm, unchanged: generic check + the paired family's stored procedure (same cell). Control for P1."}
+  - {name: generic_check_own_note, role: control, description: "NEWSTRUCT arm, unchanged: generic check + the stored verified procedure for this goal, no directive. Control for P2; M3."}
+  - {name: probe_first_cue, role: control, description: "NEWSTRUCT arm, unchanged: generic check + PROBE-FIRST directive (frozen cue text), no procedure. Control for P3; M2."}
+  - {name: probe_first_gate, role: treatment, description: "NEWSTRUCT arm, unchanged: probe_first_cue plus the stored procedure block (SCOMP). M1."}
+  - {name: probe_first_cue_foreign_example, role: placebo, description: "NEWSTRUCT arm, unchanged: probe_first_cue plus the paired family's procedure. Secondary."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-PROBE-NEWSTRUCT (texts from scomp.runners.lab, unchanged)."
+seeds:
+  rule: "Ollama seed per call from (family, state, step) only, prefix scomp-newstruct-hard, identical across arms; unit and arm order seeded per level and part."
+models:
+  - {tag: "gemma4:31b-it-q4_K_M", digest: 17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97, role: primary, provider: ollama, lane: gpu,
+     inclusion: "the experiment's one model (D-045), exploratory and outside the NEWSTRUCT Holm family; runs only if calibration admits it (protocol 3.4); rented RTX 5090 lane (D-039), Ollama 0.40.19 as in SCOMP-NEWSTRUCT-SCALE",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, grid_point: null}}
+  - {tag: "claude-haiku-5-5", digest: null, role: secondary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "conditional (D-029, D-045): calibrated on the same grid after gemma4:31b; if admitted, part H only (cohort A x the four part-B arms on a family subset sized at freeze from the calibration's measured cost so that it fits the cap, protocol 5.2); exploratory, outside the NEWSTRUCT Holm family; calls are launched by the owner's session, never by an agent on its own",
+     params: {thinking: adaptive, effort: medium, max_tokens: 2048, output: json_schema, max_in_flight: 4, grid_point: 5,
+              est_usd_per_episode: 0.016,
+              note: "D-012 settings as in the SCOMP-PROBE-NEWSTRUCT entry (frozen SCOMP-16 Haiku runner, lab.HaikuChat); no temperature or seed (not accepted / not available); est_usd_per_episode is the cap check's prior until the ledger has data (protocol 5.2 cost model, H5 at s = 2)"}}
+runner:
+  argv: [python, -m, scomp.runners.newstruct_hard, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.newstruct_hard, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/newstruct_hard.py, sha256: 88028e70c52bbc7a48f50acf2ecba5110ba1f7582e577f5e5eafb0b92ad2433a}
+    - {path: configs/units/SCOMP-PROBE-NEWSTRUCT.A.units.jsonl, sha256: 2e7fea22d9056dcaf8cca092dd95741c6de2d81a707a72beacd07772c158ad69}
+    - {path: configs/units/SCOMP-PROBE-NEWSTRUCT.B.units.jsonl, sha256: 9927440bc3f90f9a313e7d07df1d38be6e3e286ddf94b867dd77625de5ec9352}
+    - {path: configs/units/SCOMP-PROBE-NEWSTRUCT.calibration.units.jsonl, sha256: 7678afa81067a8b7105650c04bc2401b93988baa43f8df208f5553416108a646}
+    - {path: configs/units/SCOMP-PROBE-NEWSTRUCT.stability.units.jsonl, sha256: ec875079f63950915df95eea061d2e96dab90cfcfef955280a74f76049f40f5c}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/lab_analysis.py, sha256: b3c542309283ce7d2a0aa49c262cbfa3b538d71301088da2fc4a3525af8821f0}
+    - {path: analysis/probe_newstruct.py, sha256: 1955421ea74d280f4c23ffc6bfdbe98876a292009651e268bb3de096d4a9adf7}
+    - {path: analysis/exploratory_failure_modes.py, sha256: 027462da6f0694cc262d2a43989466baebc5b1f6b9718c4808361acd70c5f71a}
+    - {path: analysis/newstruct_hard.py, sha256: 4131aa778c515b7b35f2c6378d5738d162d4e8209de5c9221a8b577c9ff686dd}
+budget:
+  max_steps: null
+  calibration: >-
+    budget = L*_safe + s (L*_safe: longest successful run of the non-clairvoyant safe policy over the orders of the
+    unknown alternatives: 2d+2 note feasible, 2d+3 alternative visible, 2d+3+dead_unknown alternative unknown). Grid
+    points (level, s): H1/s2, H2/s2, H3/s2, H4/s2, H5/s2, H5/s1, H5/s0, searched from H3/s2 (at most four points) with
+    arms none, generic_check and probe_first_cue on that level's 48 calibration units; the easiest point with
+    generic_check and probe_first_cue both in [0.35, 0.70]; else the generic_check-in-window point with
+    probe_first_cue closest to the window (flag); else not admitted (protocol 3.4).
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 60
+cost: {usd_max: 67.04, note: "Revision 3 (D-049): 17.04 + 50 USD the owner added for Claude Haiku on 2026-12-09. Before it: Claude Haiku only (API lane): the remainder of the 35 USD Haiku NEWSTRUCT cap under D-029, measured from the four NEWSTRUCT Haiku spend ledgers (results/raw/scomp-probe-newstruct-cal-haiku-20261206-v1, -v2, -v3 and scomp-probe-newstruct-haiku-20261206-v1: 1.5055 + 1.5055 + 1.5115 + 13.4368 = 17.9593 USD booked), 35 - 17.9593 = 17.0407 USD, rounded down. Hard cap: the calibration ledger books against it, freeze sets the run's cap to it minus the calibration ledger, and lab.run_plan checks it before each unit (exit 3). Protocol 5.2 sizes part H to fit it. Gemma 4 31B: no API cost; box hours of the rented RTX 5090 (about 0.594 USD/h, D-039, D-044) are estimated in protocol section 9 and start under its cost rule."}
+compute:
+  episodes_per_model: 3168
+  gpu_hours: 50
+  note: "Part A 288 units x 7 arms = 2016, part B 288 x 4 = 1152 (+ calibration 144 per grid point, at most 576). Throughput about 160 episodes/h for gemma4:31b at NEWSTRUCT episode length (SCALE part A: 167.8), scaled by the mean episode length of the chosen level: about 94 (H1) to 61 (H5) episodes/h; part A about 22-33 h, part B about 12-19 h (protocol section 9)."
+analysis:
+  script: analysis/newstruct_hard.py
+  primary:
+    - {id: P3, hypothesis: H14, treatment: probe_first_gate, control: probe_first_cue, cluster: family,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units of the chosen level (value of showing the stored procedure, all else equal)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P2, hypothesis: H13, treatment: probe_first_gate, control: generic_check_own_note, cluster: family,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units (value of the directive given the stored procedure)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P1, hypothesis: H12, treatment: probe_first_gate, control: generic_check_foreign_example, cluster: family pair,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units (SCOMP vs instruction + worked example)",
+       test: "sign-flip randomisation test on family-pair means; CI = union of pair bootstrap and t interval"}
+  secondary:
+    - "manipulation check (decisive, protocol 7.2): probe_first_gate - probe_first_cue in the 96 note-feasible units, CI lower bound > 0"
+    - "capture measures (protocol 7.3): M1 post-probe capture (gate), M2 the same in cue, M3 first commits to the stale note's branch (own note), M3-base the same in generic_check; family-cluster bootstrap and exact intervals"
+    - "harm of the stale note without the directive: generic_check_own_note - generic_check in note-infeasible units"
+    - "NEWSTRUCT's secondary set unchanged (note-feasible primaries, pooled units, by k and d, interaction, foreign and cue contrasts, mechanism counts, prompt tokens)"
+    - "headroom of every measure against its registered ceiling or floor (protocol section 6)"
+    - "cohort B replication of every primary (if part B runs); descriptive comparison with the SCOMP-NEWSTRUCT-SCALE 31B run (--reference)"
+  multiplicity: "Holm over P1-P3 of the one model (3 tests); exploratory, outside the NEWSTRUCT Holm family and hypothesis verdicts; secondary analyses Holm within their own set, descriptive."
+  alpha: 0.05
+  min_effect: 0.10
+  reject_below: 0.10
+  decision:
+    measurement_problem: "any validity check fails, or the manipulation check fails"
+    harm: "CI upper bound < 0 (counts as reject)"
+    reject: "CI upper bound < +0.10"
+    ceiling: "control arm of the contrast solves > 90% of units (blocks support only)"
+    floor: "both arms solve < 10% of units (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and delta >= +0.10 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "format or malformed turns <= 5% of turns per arm; difference in episodes with a format failure between the arms of a primary <= 5 pp"
+    - "infrastructure errors <= 2% of episodes (each rerun once with the same seed)"
+    - "syntax turns <= 5% of turns per arm"
+    - "context: at most 1% of the episodes of an arm within 64 tokens of num_ctx (prompt + output) or truncated"
+    - "verify_design passed; output hash recorded in freeze.json; {probes} names r_n and {item} equals r_n in every unit; units files equal to the ones frozen with the run"
+    - "model digest unchanged during the run"
+notes: "Exploratory single-model study (D-029, D-045): answers whether a model at the ceiling of the frozen NEWSTRUCT tasks needs and benefits from the stored note on harder tasks, whether the stale note harms it there, and whether PROBE-FIRST still protects it (protocol section 1). No hypothesis verdict."

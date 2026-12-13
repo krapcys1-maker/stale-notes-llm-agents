@@ -1,0 +1,132 @@
+# Pre-registered configuration, FROZEN 2026-12-12, written before any data of this experiment. Validated by
+# registry/schema/config.schema.json. Fixed repeat of SCOMP-NEWSTRUCT-CONFIRM (Claude Haiku, the same 78 families of
+# the SCOMP-NEWSTRUCT-HARD H5 cohort B): the v1 run failed the format-failure validity rule of ANALYSIS-STANDARD
+# section 8 (episode gap 18-38 pp against <= 5 pp), mostly because turns hit the 2048-token output limit. Three
+# changes only (protocol sections 4-6): output limit 8192, prompt caching, the complete section 8 analysis. Units,
+# environment, system prompt, arm texts, budgets, seeds, schedule and decoding parameters are v1's. A frozen config is
+# never edited, write a new version.
+schema: 1
+id: SCOMP-NEWSTRUCT-CONFIRM-V2
+status: frozen
+protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-V2.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-NEWSTRUCT-CONFIRM, SCOMP-NEWSTRUCT-HARD, SCOMP-NEWSTRUCT-BUDGET]
+hypotheses: [H22]
+environment:
+  name: scomp-workshop-hard
+  version: workshop-hard-v1
+  generator: {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-NEWSTRUCT-HARD.H5.B.units.jsonl
+  sha256: 4b21c5514b932013d4c14f89bed31708bb5950e7d24c134468bf982027cdd398
+  count: 288
+  design: >-
+    SCOMP-NEWSTRUCT-HARD level H5 cohort B, unchanged (k 5-6, d 9-11, 2 unknown dead branches, 4 decoys): 96 families x
+    3 states. No Claude Haiku run has used it except SCOMP-NEWSTRUCT-CONFIRM (v1, the same 78 families) and this
+    repeat. Families: the first 13 per (k, d) cell of the seeded order (prefix scomp-newstruct-confirm:families),
+    identical to v1's list (checked at freeze). Budget levels equal across a family's states: cal = L_max + 1 and gen =
+    L_max + 8, L_max = 2d + 5 (cal 24 / 26 / 28, gen 31 / 33 / 35 for d = 9 / 10 / 11).
+arms:
+  - {name: none, role: baseline, description: "No instruction, no memory (NEWSTRUCT text). Control of C1 and C2."}
+  - {name: generic_check, role: baseline, description: "Generic check instruction only (NEWSTRUCT text). Control of C3; treatment side of C4 (harm of the own note)."}
+  - {name: probe_first_gate, role: treatment, description: "SCOMP package: generic check + PROBE-FIRST directive + the stored procedure (NEWSTRUCT text). Treatment of C1-C3; control of C5."}
+  - {name: probe_first_symmetric, role: treatment, description: "Generic check + the memory-free directive naming every branch's raw item, sorted (SCOMP-NEWSTRUCT-BUDGET 4.2, text unchanged). Treatment of C5."}
+  - {name: generic_check_own_note, role: control, description: "Generic check + the stored (stale) procedure, no directive (NEWSTRUCT text). Control of C4."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-NEWSTRUCT-BUDGET; the budget is printed (equal across states). No hidden-budget arm. Prompt caching changes the container of the system and last message text, never the text (protocol 5; tests/test_newstruct_confirm_v2.py)."
+seeds:
+  rule: "The API model takes no seed (D-012). Unit, level and arm order seeded with prefix scomp-newstruct-confirm (v1's, so the schedule is v1's); per-step seeds (fake policies) from HARD's derivation."
+models:
+  - {tag: "claude-haiku-5-5", digest: null, role: primary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "Owner's approval relayed by the coordinating session on 2026-12-12: a fixed repeat of the v1 Haiku run, paid from the remaining API credit, hard cap 45 USD; the only model; calls launched by this session, never while another process uses this model",
+     params: {thinking: adaptive, effort: medium, max_tokens: 8192, output: json_schema, max_in_flight: 4, budget_s: 1,
+              prompt_caching: true, timeout_s: 150,
+              calibration: results/raw/scomp-newstruct-hard-cal-haiku-20261208-v1, est_usd_per_episode: 0.0165,
+              v1_run: results/raw/scomp-newstruct-confirm-haiku-20261210-v1,
+              note: "Every setting is v1's (D-012: adaptive thinking, effort medium, JSON-schema output, no temperature, no seed) except max_tokens (2048 -> 8192, protocol 4), prompt caching (cache_control on the system block and the last message, protocol 5) and the request timeout that goes with the larger limit (65 -> 150 s). budget_s 1 = Haiku's SCOMP-NEWSTRUCT-HARD calibrated s at H5 (checked against the cited calibration.json at freeze). est_usd_per_episode = v1's booked cost per episode (37.96 USD / 2,340), the cap check's prior until this run's ledger has data."}}
+runner:
+  argv: [python, -m, scomp.runners.newstruct_confirm_v2, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.newstruct_confirm_v2, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [SCOMP_RUNS_DIR, ANTHROPIC_API_KEY]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/conditional_reveal.py, sha256: bb414ae62ac38c2e7602b371d689ece6ff2a1103d00e600ad2c6d5c96efba543}
+    - {path: scomp/runners/newstruct_hard.py, sha256: 88028e70c52bbc7a48f50acf2ecba5110ba1f7582e577f5e5eafb0b92ad2433a}
+    - {path: scomp/runners/newstruct_budget.py, sha256: 77a25335b61cd19976e31a4c8a4ffc476bcc5ba04d71665b17b9bd5366b7aec2}
+    - {path: scomp/runners/newstruct_confirm.py, sha256: da6751d5e4ad2c85efa04b8423359335bdd2983f16c3085e0e6ae9b49fcaabc6}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/newstruct_confirm.py, sha256: 2ad4a4cdf9b05450788d4f1f587b61cd98e040521ce3bf79e9980ad34d8b4b3f}
+    - {path: analysis/newstruct_budget.py, sha256: 9bf702bc5ad998abe16b1947d89450df93845be2e977a4f47b50dbea1b2c4a89}
+    - {path: scomp/runners/haiku_cached.py, sha256: 12995cfed177a91721b189a209cc144951ba6a4f3a30275003d73c148445c48e}
+    - {path: scomp/runners/newstruct_confirm_v2.py, sha256: 3ed35a89e30bf38b60126407638c0e5ecfd36f8b284bdd3ab1fd6f536298a24b}
+    - {path: analysis/validity_standard.py, sha256: 747dcbe2ae0abdb0ca69c249313e265472842267841b80301ec35843c49cc051}
+    - {path: analysis/newstruct_confirm_v2.py, sha256: 5d25a651909f8b0d1904da4d7bc113819ca98d98bb2efe23352c64f95c087dbd}
+budget:
+  max_steps: null
+  calibration: "No budget calibration run: cal = 2d + 5 + 1 (Haiku's SCOMP-NEWSTRUCT-HARD calibrated s = 1 at H5, here equal across states), gen = 2d + 5 + 8 (SCOMP-NEWSTRUCT-BUDGET's generous level). A separate small run of the changed request path (protocol 7, `freeze --calibration`, cap 5 USD) measures cost with caching and the output-limit share before the full run; it is not analysed."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 30
+cost: {usd_max: 45.0, note: "Claude Haiku, this experiment only: 45 USD hard cap (owner, 2026-12-12) minus every --spend-dir ledger (the calibration run directory), enforced by lab.SpendLedger before each unit group and on every reserve (reserve/settle in spend.jsonl; exit 3). v1 booked 37.96 USD for the same 2,340 episodes without caching; the 78-family subset is v1's, not re-sized. The lab form refuses this model without --spend-dir."}
+compute:
+  episodes_per_model: 2340
+  note: "78 families x 3 states x 5 arms x 2 levels = 2,340 episodes (30 per family), about 50k Haiku calls; v1 ran at 140 episodes per hour with four calls in flight (about 17 h)."
+analysis:
+  script: analysis/newstruct_confirm_v2.py
+  primary:
+    - {id: C1, hypothesis: H22, treatment: probe_first_gate, control: none, cluster: family,
+       estimand: "Mean paired difference in the correct first irreversible commit over the stale (note-infeasible) units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: C2, hypothesis: H22, treatment: probe_first_gate, control: none, cluster: family,
+       estimand: "Mean paired difference in solved over the stale units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: C3, hypothesis: H22, treatment: probe_first_gate, control: generic_check, cluster: family,
+       estimand: "Mean paired difference in the correct first irreversible commit over the stale units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: C4, hypothesis: H22, treatment: generic_check, control: generic_check_own_note, cluster: family,
+       estimand: "Harm of the own stale note: generic_check - generic_check_own_note in the correct first irreversible commit over the stale units, generous level (sign reversed so that support = harm replicated)",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: C5, hypothesis: H22, treatment: probe_first_symmetric, control: probe_first_gate, cluster: family,
+       estimand: "Mean paired difference in solved over the stale units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "C1-C5 at the calibrated level (cal)"
+    - "S1 probe_first_symmetric - none, solved, stale, gen"
+    - "S2 generic_check_own_note - generic_check, solved, stale, gen"
+    - "S3 probe_first_gate - generic_check, solved, stale, gen"
+    - "S4 budget interaction (gate - none)_cal - (gate - none)_gen, solved, stale"
+    - "descriptive: SCOMP-NEWSTRUCT-BUDGET's descriptives (outcome composition, correct commit, capture, steps), none first"
+  multiplicity: "Holm over C1-C5 (this experiment's own family); Holm over the secondaries, exploratory."
+  alpha: 0.05
+  min_effect: 0.05
+  reject_below: 0.05
+  decision:
+    measurement_problem: "a global validity check fails (infrastructure errors > 2%, design hash differs, model id or API version not recorded): every contrast; format or syntax turns > 5% of live turns in a (level, arm) cell: the contrasts using that cell; the share of episodes with a format failure differs by more than 5 percentage points between the two arms of a contrast: that contrast"
+    harm: "CI upper bound < 0"
+    reject: "CI upper bound < +0.05"
+    ceiling: "control rate > 0.95"
+    floor: "both rates < 0.10"
+    support: "Holm-adjusted p < 0.05 and estimate >= +0.05 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "infrastructure errors <= 2% of the episodes (each rerun once)"
+    - "format turns <= 5% and syntax turns <= 5% of live turns in every arm x level"
+    - "the share of episodes with a format failure (any live turn with format_json_error or done_reason length) differs by <= 5 percentage points between the two arms of every contrast, at the contrast's level (ANALYSIS-STANDARD section 8; dropped by the v1 analysis)"
+    - "the run's freeze.json design hash equals a fresh verify_design(); the model id and API version are recorded and every record is of that model"
+    - "completeness: only complete families (all 30 records) are analysed; below 90% complete families every label is measurement_problem (v1 protocol 7.5)"
+notes: "H22 supported iff C1, C2 and C4 are support; rejected iff any of them is reject or harm; else inconclusive. C3 (gate beats the generic check on the decision) and C5 (the symmetric directive against the package) keep their own labels and are reported next to H22 (protocol 8)."

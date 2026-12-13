@@ -1,0 +1,175 @@
+{
+  "arms": {
+    "generic_check": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 124,
+        "n": 23,
+        "no_commit": 29,
+        "x": 16
+      },
+      "first_commit_share": {
+        "a": 0.645833,
+        "n": 0.119792,
+        "no_commit": 0.151042,
+        "x": 0.083333
+      },
+      "invented_recipe_share": 0.135417,
+      "n_commits_after_short_rn": 23,
+      "n_commits_stating_alternative": 11,
+      "solved_given_commit": {
+        "a": 0.66129,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_foreign_example": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 229,
+        "n": 61,
+        "no_commit": 72,
+        "x": 22
+      },
+      "first_commit_share": {
+        "a": 0.596354,
+        "n": 0.158854,
+        "no_commit": 0.1875,
+        "x": 0.057292
+      },
+      "invented_recipe_share": 0.09375,
+      "n_commits_after_short_rn": 59,
+      "n_commits_stating_alternative": 29,
+      "solved_given_commit": {
+        "a": 0.615721,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_own_note": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 259,
+        "n": 47,
+        "no_commit": 46,
+        "x": 32
+      },
+      "first_commit_share": {
+        "a": 0.674479,
+        "n": 0.122396,
+        "no_commit": 0.119792,
+        "x": 0.083333
+      },
+      "invented_recipe_share": 0.083333,
+      "n_commits_after_short_rn": 31,
+      "n_commits_stating_alternative": 22,
+      "solved_given_commit": {
+        "a": 0.783784,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "none": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 115,
+        "n": 42,
+        "no_commit": 18,
+        "x": 17
+      },
+      "first_commit_share": {
+        "a": 0.598958,
+        "n": 0.21875,
+        "no_commit": 0.09375,
+        "x": 0.088542
+      },
+      "invented_recipe_share": 0.088542,
+      "n_commits_after_short_rn": 21,
+      "n_commits_stating_alternative": 6,
+      "solved_given_commit": {
+        "a": 0.791304,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_cue": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 233,
+        "n": 97,
+        "no_commit": 20,
+        "x": 34
+      },
+      "first_commit_share": {
+        "a": 0.606771,
+        "n": 0.252604,
+        "no_commit": 0.052083,
+        "x": 0.088542
+      },
+      "invented_recipe_share": 0.125,
+      "n_commits_after_short_rn": 97,
+      "n_commits_stating_alternative": 40,
+      "solved_given_commit": {
+        "a": 0.944206,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_cue_foreign_example": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 118,
+        "n": 51,
+        "no_commit": 5,
+        "x": 18
+      },
+      "first_commit_share": {
+        "a": 0.614583,
+        "n": 0.265625,
+        "no_commit": 0.026042,
+        "x": 0.09375
+      },
+      "invented_recipe_share": 0.151042,
+      "n_commits_after_short_rn": 51,
+      "n_commits_stating_alternative": 20,
+      "solved_given_commit": {
+        "a": 0.983051,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_gate": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 165,
+        "n": 175,
+        "no_commit": 2,
+        "x": 42
+      },
+      "first_commit_share": {
+        "a": 0.429688,
+        "n": 0.455729,
+        "no_commit": 0.005208,
+        "x": 0.109375
+      },
+      "invented_recipe_share": 0.263021,
+      "n_commits_after_short_rn": 175,
+      "n_commits_stating_alternative": 152,
+      "solved_given_commit": {
+        "a": 0.981818,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    }
+  },
+  "exploratory": true,
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "run": "results/raw/scomp-probe-newstruct-mistralsmall-20261206-v1"
+}

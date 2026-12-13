@@ -1,0 +1,1577 @@
+{
+  "complete_primary_models": 1,
+  "dropped_models": {},
+  "experiment_id": "SCOMP-PROBE-NEWSTRUCT",
+  "holm_family_size": 3,
+  "models": {
+    "gemma4:12b-it-q4_K_M": {
+      "cohort_b": {
+        "P1": {
+          "ci95": [
+            0.052908463291926805,
+            0.2595915367080732
+          ],
+          "ci95_bootstrap": [
+            0.057291666666666664,
+            0.2552083333333333
+          ],
+          "ci95_t": [
+            0.052908463291926805,
+            0.2595915367080732
+          ],
+          "cluster_size": 4,
+          "clusters": 48,
+          "control_rate": 0.4427083333333333,
+          "estimate": 0.15625,
+          "exact_conditional_ci95": [
+            0.564838157646883,
+            0.7715930516603262
+          ],
+          "losses": 28,
+          "mcnemar_exact_p_unclustered": 0.001605564929564241,
+          "nonzero_clusters": 37,
+          "p": 0.005219973900130499,
+          "p_method": "monte_carlo",
+          "ties": 106,
+          "treatment_rate": 0.5989583333333334,
+          "units": 192,
+          "wins": 58
+        },
+        "P2": {
+          "ci95": [
+            0.16109149075788826,
+            0.3493251759087784
+          ],
+          "ci95_bootstrap": [
+            0.16145833333333334,
+            0.3489583333333333
+          ],
+          "ci95_t": [
+            0.16109149075788826,
+            0.3493251759087784
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.34375,
+          "estimate": 0.2552083333333333,
+          "exact_conditional_ci95": [
+            0.6924442079335855,
+            0.8759194574003588
+          ],
+          "losses": 17,
+          "mcnemar_exact_p_unclustered": 5.602931385052865e-08,
+          "nonzero_clusters": 53,
+          "p": 9.999950000249999e-06,
+          "p_method": "monte_carlo",
+          "ties": 109,
+          "treatment_rate": 0.5989583333333334,
+          "units": 192,
+          "wins": 66
+        },
+        "P3": {
+          "ci95": [
+            -0.03125,
+            0.16589822397220275
+          ],
+          "ci95_bootstrap": [
+            -0.03125,
+            0.16145833333333334
+          ],
+          "ci95_t": [
+            -0.03048155730553609,
+            0.16589822397220275
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.53125,
+          "estimate": 0.06770833333333333,
+          "exact_conditional_ci95": [
+            0.46702714134038015,
+            0.6992463663109474
+          ],
+          "losses": 31,
+          "mcnemar_exact_p_unclustered": 0.1654279417242567,
+          "nonzero_clusters": 52,
+          "p": 0.20929395353023234,
+          "p_method": "monte_carlo",
+          "ties": 117,
+          "treatment_rate": 0.5989583333333334,
+          "units": 192,
+          "wins": 44
+        }
+      },
+      "complete_a": true,
+      "complete_b": null,
+      "dir": "results\\raw\\scomp-probe-newstruct-gemma4-20261206-v1",
+      "dropped": null,
+      "manipulation": {
+        "contrast": {
+          "ci95": [
+            0.4466158067136034,
+            0.6575508599530633
+          ],
+          "ci95_bootstrap": [
+            0.4479166666666667,
+            0.65625
+          ],
+          "ci95_t": [
+            0.4466158067136034,
+            0.6575508599530633
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control_rate": 0.4270833333333333,
+          "estimate": 0.5520833333333334,
+          "exact_conditional_ci95": [
+            0.9028089842507465,
+            0.9995397821512044
+          ],
+          "losses": 1,
+          "mcnemar_exact_p_unclustered": 3.1086244689504383e-15,
+          "nonzero_clusters": 55,
+          "p": 4.9999750001249995e-06,
+          "p_method": "monte_carlo",
+          "ties": 41,
+          "treatment_rate": 0.9791666666666666,
+          "units": 96,
+          "wins": 54
+        },
+        "passed": true,
+        "units": 96
+      },
+      "manipulation_b": {
+        "contrast": {
+          "ci95": [
+            0.46875,
+            0.6736691273270168
+          ],
+          "ci95_bootstrap": [
+            0.46875,
+            0.6666666666666666
+          ],
+          "ci95_t": [
+            0.4721642060063165,
+            0.6736691273270168
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control_rate": 0.40625,
+          "estimate": 0.5729166666666666,
+          "exact_conditional_ci95": [
+            0.9351292391745747,
+            1.0
+          ],
+          "losses": 0,
+          "mcnemar_exact_p_unclustered": 5.551115123125783e-17,
+          "nonzero_clusters": 55,
+          "p": 4.9999750001249995e-06,
+          "p_method": "monte_carlo",
+          "ties": 41,
+          "treatment_rate": 0.9791666666666666,
+          "units": 96,
+          "wins": 55
+        },
+        "passed": true,
+        "units": 96
+      },
+      "mechanism": {
+        "generic_check": {
+          "dead_end": 0.109375,
+          "rn_probe_before_commit": 0.8697916666666666,
+          "solved": 0.4895833333333333,
+          "units": 192
+        },
+        "generic_check_foreign_example": {
+          "dead_end": 0.08333333333333333,
+          "rn_probe_before_commit": 0.890625,
+          "solved": 0.453125,
+          "units": 192
+        },
+        "generic_check_own_note": {
+          "dead_end": 0.4270833333333333,
+          "rn_probe_before_commit": 0.9166666666666666,
+          "solved": 0.3802083333333333,
+          "units": 192
+        },
+        "none": {
+          "dead_end": 0.15104166666666666,
+          "rn_probe_before_commit": 0.7083333333333334,
+          "solved": 0.6770833333333334,
+          "units": 192
+        },
+        "probe_first_cue": {
+          "dead_end": 0.21354166666666666,
+          "rn_probe_before_commit": 1.0,
+          "solved": 0.5677083333333334,
+          "units": 192
+        },
+        "probe_first_cue_foreign_example": {
+          "dead_end": 0.17708333333333334,
+          "rn_probe_before_commit": 1.0,
+          "solved": 0.5,
+          "units": 192
+        },
+        "probe_first_gate": {
+          "dead_end": 0.2916666666666667,
+          "rn_probe_before_commit": 1.0,
+          "solved": 0.6197916666666666,
+          "units": 192
+        }
+      },
+      "outcomes": {
+        "P1": "support",
+        "P2": "support",
+        "P3": "inconclusive"
+      },
+      "outcomes_b": {
+        "P1": "support",
+        "P2": "support",
+        "P3": "inconclusive"
+      },
+      "pooled_ab": {
+        "P1": {
+          "ci95": [
+            0.09370522168547665,
+            0.22921144498119003
+          ],
+          "ci95_bootstrap": [
+            0.09635416666666667,
+            0.22916666666666666
+          ],
+          "ci95_t": [
+            0.09370522168547665,
+            0.22921144498119003
+          ],
+          "cluster_size": 4,
+          "clusters": 96,
+          "control_rate": 0.4479166666666667,
+          "estimate": 0.16145833333333334,
+          "losses": 49,
+          "mcnemar_exact_p_unclustered": 1.0525580826270639e-06,
+          "nonzero_clusters": 69,
+          "p": 1.4999925000374999e-05,
+          "p_method": "monte_carlo",
+          "ties": 224,
+          "treatment_rate": 0.609375,
+          "units": 384,
+          "wins": 111
+        },
+        "P2": {
+          "ci95": [
+            0.18184746656318457,
+            0.3129442001034821
+          ],
+          "ci95_bootstrap": [
+            0.18229166666666666,
+            0.3125
+          ],
+          "ci95_t": [
+            0.18184746656318457,
+            0.3129442001034821
+          ],
+          "cluster_size": 2,
+          "clusters": 192,
+          "control_rate": 0.3619791666666667,
+          "estimate": 0.24739583333333334,
+          "losses": 36,
+          "mcnemar_exact_p_unclustered": 6.980809407093549e-14,
+          "nonzero_clusters": 110,
+          "p": 4.9999750001249995e-06,
+          "p_method": "monte_carlo",
+          "ties": 217,
+          "treatment_rate": 0.609375,
+          "units": 384,
+          "wins": 131
+        },
+        "P3": {
+          "ci95": [
+            -0.0019572593824336085,
+            0.12239583333333333
+          ],
+          "ci95_bootstrap": [
+            0.0,
+            0.12239583333333333
+          ],
+          "ci95_t": [
+            -0.0019572593824336085,
+            0.12174892604910029
+          ],
+          "cluster_size": 2,
+          "clusters": 192,
+          "control_rate": 0.5494791666666666,
+          "estimate": 0.059895833333333336,
+          "losses": 56,
+          "mcnemar_exact_p_unclustered": 0.057893891566777905,
+          "nonzero_clusters": 99,
+          "p": 0.06824465877670612,
+          "p_method": "monte_carlo",
+          "ties": 249,
+          "treatment_rate": 0.609375,
+          "units": 384,
+          "wins": 79
+        }
+      },
+      "primaries": {
+        "P1": {
+          "ci95": [
+            0.0751698878248159,
+            0.25816344550851744
+          ],
+          "ci95_bootstrap": [
+            0.078125,
+            0.2552083333333333
+          ],
+          "ci95_t": [
+            0.0751698878248159,
+            0.25816344550851744
+          ],
+          "cluster_size": 4,
+          "clusters": 48,
+          "control_rate": 0.453125,
+          "estimate": 0.16666666666666666,
+          "exact_conditional_ci95": [
+            0.599479636691844,
+            0.8149889250720515
+          ],
+          "losses": 21,
+          "mcnemar_exact_p_unclustered": 0.0002564885942369217,
+          "nonzero_clusters": 32,
+          "outcome": "support",
+          "p": 0.0008449957750211249,
+          "p_holm": 0.0016899915500422499,
+          "p_method": "monte_carlo",
+          "reading": "+",
+          "ties": 118,
+          "treatment_rate": 0.6197916666666666,
+          "units": 192,
+          "wins": 53
+        },
+        "P2": {
+          "ci95": [
+            0.14583333333333334,
+            0.33252701590610073
+          ],
+          "ci95_bootstrap": [
+            0.14583333333333334,
+            0.328125
+          ],
+          "ci95_t": [
+            0.14663965076056595,
+            0.33252701590610073
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.3802083333333333,
+          "estimate": 0.23958333333333334,
+          "exact_conditional_ci95": [
+            0.669529131699373,
+            0.8579857944829148
+          ],
+          "losses": 19,
+          "mcnemar_exact_p_unclustered": 4.748492975346606e-07,
+          "nonzero_clusters": 57,
+          "outcome": "support",
+          "p": 4.9999750001249995e-06,
+          "p_holm": 1.4999925000374999e-05,
+          "p_method": "monte_carlo",
+          "reading": "+",
+          "ties": 108,
+          "treatment_rate": 0.6197916666666666,
+          "units": 192,
+          "wins": 65
+        },
+        "P3": {
+          "ci95": [
+            -0.02497236954703263,
+            0.13020833333333334
+          ],
+          "ci95_bootstrap": [
+            -0.020833333333333332,
+            0.13020833333333334
+          ],
+          "ci95_t": [
+            -0.02497236954703263,
+            0.1291390362136993
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.5677083333333334,
+          "estimate": 0.052083333333333336,
+          "exact_conditional_ci95": [
+            0.448837797754011,
+            0.709319333529578
+          ],
+          "losses": 25,
+          "mcnemar_exact_p_unclustered": 0.2450608330229457,
+          "nonzero_clusters": 47,
+          "outcome": "inconclusive",
+          "p": 0.23009884950575246,
+          "p_holm": 0.23009884950575246,
+          "p_method": "monte_carlo",
+          "reading": "0",
+          "ties": 132,
+          "treatment_rate": 0.6197916666666666,
+          "units": 192,
+          "wins": 35
+        }
+      },
+      "prompt_tokens": {
+        "generic_check": {
+          "episode_mean": 15370.225694444445,
+          "episodes": 288,
+          "first_turn_mean": 705.625
+        },
+        "generic_check_foreign_example": {
+          "episode_mean": 17578.770833333332,
+          "episodes": 288,
+          "first_turn_mean": 881.4479166666666
+        },
+        "generic_check_own_note": {
+          "episode_mean": 16069.604166666666,
+          "episodes": 288,
+          "first_turn_mean": 875.4479166666666
+        },
+        "none": {
+          "episode_mean": 13806.71875,
+          "episodes": 288,
+          "first_turn_mean": 655.625
+        },
+        "probe_first_cue": {
+          "episode_mean": 14815.628472222223,
+          "episodes": 288,
+          "first_turn_mean": 770.5
+        },
+        "probe_first_cue_foreign_example": {
+          "episode_mean": 17350.225694444445,
+          "episodes": 288,
+          "first_turn_mean": 946.3229166666666
+        },
+        "probe_first_gate": {
+          "episode_mean": 15070.875,
+          "episodes": 288,
+          "first_turn_mean": 940.3229166666666
+        }
+      },
+      "role": "primary",
+      "secondary": {
+        "P1:all_units": {
+          "ci95": [
+            0.23300545129279293,
+            0.38505010426276254
+          ],
+          "ci95_bootstrap": [
+            0.2361111111111111,
+            0.3819444444444444
+          ],
+          "ci95_t": [
+            0.23300545129279293,
+            0.38505010426276254
+          ],
+          "cluster_size": 6,
+          "clusters": 48,
+          "control_rate": 0.4305555555555556,
+          "estimate": 0.3090277777777778,
+          "exact_conditional_ci95": [
+            0.7603412097772146,
+            0.8933367607306981
+          ],
+          "losses": 22,
+          "mcnemar_exact_p_unclustered": 1.7102147522338876e-15,
+          "nonzero_clusters": 41,
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 0.0001399993000035,
+          "p_method": "monte_carlo",
+          "ties": 155,
+          "treatment_rate": 0.7395833333333334,
+          "units": 288,
+          "wins": 111
+        },
+        "P1:d=3": {
+          "ci95": [
+            0.029877180435212147,
+            0.34512281956478785
+          ],
+          "ci95_bootstrap": [
+            0.046875,
+            0.328125
+          ],
+          "ci95_t": [
+            0.029877180435212147,
+            0.34512281956478785
+          ],
+          "cluster_size": 4,
+          "clusters": 16,
+          "control_rate": 0.53125,
+          "estimate": 0.1875,
+          "exact_conditional_ci95": [
+            0.5328871975773308,
+            0.902269590525467
+          ],
+          "losses": 6,
+          "mcnemar_exact_p_unclustered": 0.022655844688415527,
+          "nonzero_clusters": 13,
+          "p": 0.039306640625,
+          "p_holm_secondary": 0.4716796875,
+          "p_method": "exact",
+          "ties": 40,
+          "treatment_rate": 0.71875,
+          "units": 64,
+          "wins": 18
+        },
+        "P1:d=4": {
+          "ci95": [
+            -0.032883048938855686,
+            0.3766330489388557
+          ],
+          "ci95_bootstrap": [
+            0.0,
+            0.359375
+          ],
+          "ci95_t": [
+            -0.032883048938855686,
+            0.3766330489388557
+          ],
+          "cluster_size": 4,
+          "clusters": 16,
+          "control_rate": 0.40625,
+          "estimate": 0.171875,
+          "exact_conditional_ci95": [
+            0.5061231781937447,
+            0.8792833114959333
+          ],
+          "losses": 7,
+          "mcnemar_exact_p_unclustered": 0.043285250663757324,
+          "nonzero_clusters": 11,
+          "p": 0.130859375,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 39,
+          "treatment_rate": 0.578125,
+          "units": 64,
+          "wins": 18
+        },
+        "P1:d=5": {
+          "ci95": [
+            -0.005051802885538664,
+            0.28630180288553864
+          ],
+          "ci95_bootstrap": [
+            0.015625,
+            0.265625
+          ],
+          "ci95_t": [
+            -0.005051802885538664,
+            0.28630180288553864
+          ],
+          "cluster_size": 4,
+          "clusters": 16,
+          "control_rate": 0.421875,
+          "estimate": 0.140625,
+          "exact_conditional_ci95": [
+            0.4649992825026277,
+            0.8505045773864301
+          ],
+          "losses": 8,
+          "mcnemar_exact_p_unclustered": 0.10775214433670044,
+          "nonzero_clusters": 8,
+          "p": 0.09375,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 39,
+          "treatment_rate": 0.5625,
+          "units": 64,
+          "wins": 17
+        },
+        "P1:feasible": {
+          "ci95": [
+            0.4895833333333333,
+            0.6960008303238
+          ],
+          "ci95_bootstrap": [
+            0.4895833333333333,
+            0.6875
+          ],
+          "ci95_t": [
+            0.4914991696762,
+            0.6960008303238
+          ],
+          "cluster_size": 2,
+          "clusters": 48,
+          "control_rate": 0.3854166666666667,
+          "estimate": 0.59375,
+          "exact_conditional_ci95": [
+            0.9091440671133513,
+            0.9995709766672765
+          ],
+          "losses": 1,
+          "mcnemar_exact_p_unclustered": 2.0816681711721685e-16,
+          "nonzero_clusters": 40,
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 0.0001399993000035,
+          "p_method": "monte_carlo",
+          "ties": 37,
+          "treatment_rate": 0.9791666666666666,
+          "units": 96,
+          "wins": 58
+        },
+        "P1:k=2": {
+          "ci95": [
+            0.08679606492721753,
+            0.3715372684061158
+          ],
+          "ci95_bootstrap": [
+            0.09375,
+            0.3645833333333333
+          ],
+          "ci95_t": [
+            0.08679606492721753,
+            0.3715372684061158
+          ],
+          "cluster_size": 4,
+          "clusters": 24,
+          "control_rate": 0.4479166666666667,
+          "estimate": 0.22916666666666666,
+          "exact_conditional_ci95": [
+            0.6268117163983604,
+            0.9044588845441255
+          ],
+          "losses": 8,
+          "mcnemar_exact_p_unclustered": 0.0004719867429230362,
+          "nonzero_clusters": 18,
+          "p": 0.0046539306640625,
+          "p_holm_secondary": 0.09307861328125,
+          "p_method": "exact",
+          "ties": 58,
+          "treatment_rate": 0.6770833333333334,
+          "units": 96,
+          "wins": 30
+        },
+        "P1:k=3": {
+          "ci95": [
+            -0.016062538323887876,
+            0.22439587165722122
+          ],
+          "ci95_bootstrap": [
+            0.0,
+            0.21875
+          ],
+          "ci95_t": [
+            -0.016062538323887876,
+            0.22439587165722122
+          ],
+          "cluster_size": 4,
+          "clusters": 24,
+          "control_rate": 0.4583333333333333,
+          "estimate": 0.10416666666666667,
+          "exact_conditional_ci95": [
+            0.4622090001681638,
+            0.7917770529134072
+          ],
+          "losses": 13,
+          "mcnemar_exact_p_unclustered": 0.13249816396273673,
+          "nonzero_clusters": 14,
+          "p": 0.12353515625,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 60,
+          "treatment_rate": 0.5625,
+          "units": 96,
+          "wins": 23
+        },
+        "P2:all_units": {
+          "ci95": [
+            0.1592264295625464,
+            0.30605134821523133
+          ],
+          "ci95_bootstrap": [
+            0.1597222222222222,
+            0.3055555555555556
+          ],
+          "ci95_t": [
+            0.1592264295625464,
+            0.30605134821523133
+          ],
+          "cluster_size": 3,
+          "clusters": 96,
+          "control_rate": 0.5069444444444444,
+          "estimate": 0.2326388888888889,
+          "exact_conditional_ci95": [
+            0.7207024002625746,
+            0.8766045114541745
+          ],
+          "losses": 21,
+          "mcnemar_exact_p_unclustered": 6.112691638091427e-11,
+          "nonzero_clusters": 67,
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 0.0001399993000035,
+          "p_method": "monte_carlo",
+          "ties": 179,
+          "treatment_rate": 0.7395833333333334,
+          "units": 288,
+          "wins": 88
+        },
+        "P2:d=3": {
+          "ci95": [
+            0.07867538802743451,
+            0.4213246119725655
+          ],
+          "ci95_bootstrap": [
+            0.09375,
+            0.40625
+          ],
+          "ci95_t": [
+            0.07867538802743451,
+            0.4213246119725655
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.46875,
+          "estimate": 0.25,
+          "exact_conditional_ci95": [
+            0.5904689734941722,
+            0.9170393876123613
+          ],
+          "losses": 6,
+          "mcnemar_exact_p_unclustered": 0.0037191659212112427,
+          "nonzero_clusters": 21,
+          "p": 0.009954950225248874,
+          "p_holm_secondary": 0.15927920360398198,
+          "p_method": "monte_carlo",
+          "ties": 36,
+          "treatment_rate": 0.71875,
+          "units": 64,
+          "wins": 22
+        },
+        "P2:d=4": {
+          "ci95": [
+            0.0478082368008291,
+            0.38969176319917087
+          ],
+          "ci95_bootstrap": [
+            0.0625,
+            0.375
+          ],
+          "ci95_t": [
+            0.0478082368008291,
+            0.38969176319917087
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.359375,
+          "estimate": 0.21875,
+          "exact_conditional_ci95": [
+            0.551284548471392,
+            0.8930920081707732
+          ],
+          "losses": 7,
+          "mcnemar_exact_p_unclustered": 0.012540951371192932,
+          "nonzero_clusters": 19,
+          "p": 0.022785186767578125,
+          "p_holm_secondary": 0.3417778015136719,
+          "p_method": "exact",
+          "ties": 36,
+          "treatment_rate": 0.578125,
+          "units": 64,
+          "wins": 21
+        },
+        "P2:d=5": {
+          "ci95": [
+            0.09138423065006576,
+            0.40861576934993427
+          ],
+          "ci95_bootstrap": [
+            0.109375,
+            0.40625
+          ],
+          "ci95_t": [
+            0.09138423065006576,
+            0.40861576934993427
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.3125,
+          "estimate": 0.25,
+          "exact_conditional_ci95": [
+            0.5904689734941722,
+            0.9170393876123613
+          ],
+          "losses": 6,
+          "mcnemar_exact_p_unclustered": 0.0037191659212112427,
+          "nonzero_clusters": 17,
+          "p": 0.00555419921875,
+          "p_holm_secondary": 0.10552978515625,
+          "p_method": "exact",
+          "ties": 36,
+          "treatment_rate": 0.5625,
+          "units": 64,
+          "wins": 22
+        },
+        "P2:feasible": {
+          "ci95": [
+            0.12484264539394503,
+            0.312657354606055
+          ],
+          "ci95_bootstrap": [
+            0.125,
+            0.3125
+          ],
+          "ci95_t": [
+            0.12484264539394503,
+            0.312657354606055
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control_rate": 0.7604166666666666,
+          "estimate": 0.21875,
+          "exact_conditional_ci95": [
+            0.7396941578947858,
+            0.9901604099812025
+          ],
+          "losses": 2,
+          "mcnemar_exact_p_unclustered": 1.9431114196777344e-05,
+          "nonzero_clusters": 25,
+          "p": 3.4999825000875e-05,
+          "p_holm_secondary": 0.0008049959750201249,
+          "p_method": "monte_carlo",
+          "ties": 71,
+          "treatment_rate": 0.9791666666666666,
+          "units": 96,
+          "wins": 23
+        },
+        "P2:k=2": {
+          "ci95": [
+            0.14839815285526503,
+            0.375
+          ],
+          "ci95_bootstrap": [
+            0.15625,
+            0.375
+          ],
+          "ci95_t": [
+            0.14839815285526503,
+            0.37243518047806834
+          ],
+          "cluster_size": 2,
+          "clusters": 48,
+          "control_rate": 0.4166666666666667,
+          "estimate": 0.2604166666666667,
+          "exact_conditional_ci95": [
+            0.6798629241323291,
+            0.9380742786666036
+          ],
+          "losses": 6,
+          "mcnemar_exact_p_unclustered": 4.12575900554657e-05,
+          "nonzero_clusters": 26,
+          "p": 5.4999725001374995e-05,
+          "p_holm_secondary": 0.00120999395003025,
+          "p_method": "monte_carlo",
+          "ties": 59,
+          "treatment_rate": 0.6770833333333334,
+          "units": 96,
+          "wins": 31
+        },
+        "P2:k=3": {
+          "ci95": [
+            0.0663132458465549,
+            0.3711867541534451
+          ],
+          "ci95_bootstrap": [
+            0.07291666666666667,
+            0.3645833333333333
+          ],
+          "ci95_t": [
+            0.0663132458465549,
+            0.3711867541534451
+          ],
+          "cluster_size": 2,
+          "clusters": 48,
+          "control_rate": 0.34375,
+          "estimate": 0.21875,
+          "exact_conditional_ci95": [
+            0.573619917210981,
+            0.8437563313933698
+          ],
+          "losses": 13,
+          "mcnemar_exact_p_unclustered": 0.0030876764615186403,
+          "nonzero_clusters": 31,
+          "p": 0.009084954575227124,
+          "p_holm_secondary": 0.1544442277788611,
+          "p_method": "monte_carlo",
+          "ties": 49,
+          "treatment_rate": 0.5625,
+          "units": 96,
+          "wins": 34
+        },
+        "P3:all_units": {
+          "ci95": [
+            0.15240964477331181,
+            0.2850903552266882
+          ],
+          "ci95_bootstrap": [
+            0.15625,
+            0.2847222222222222
+          ],
+          "ci95_t": [
+            0.15240964477331181,
+            0.2850903552266882
+          ],
+          "cluster_size": 3,
+          "clusters": 96,
+          "control_rate": 0.5208333333333334,
+          "estimate": 0.21875,
+          "exact_conditional_ci95": [
+            0.6865394767951991,
+            0.8466848022664906
+          ],
+          "losses": 26,
+          "mcnemar_exact_p_unclustered": 2.952378329881734e-09,
+          "nonzero_clusters": 66,
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 0.0001399993000035,
+          "p_method": "monte_carlo",
+          "ties": 173,
+          "treatment_rate": 0.7395833333333334,
+          "units": 288,
+          "wins": 89
+        },
+        "P3:d=3": {
+          "ci95": [
+            -0.0893527573145256,
+            0.1518527573145256
+          ],
+          "ci95_bootstrap": [
+            -0.078125,
+            0.140625
+          ],
+          "ci95_t": [
+            -0.0893527573145256,
+            0.1518527573145256
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.6875,
+          "estimate": 0.03125,
+          "exact_conditional_ci95": [
+            0.30757165899875605,
+            0.7846984926127001
+          ],
+          "losses": 8,
+          "mcnemar_exact_p_unclustered": 0.8145294189453125,
+          "nonzero_clusters": 14,
+          "p": 0.79052734375,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 46,
+          "treatment_rate": 0.71875,
+          "units": 64,
+          "wins": 10
+        },
+        "P3:d=4": {
+          "ci95": [
+            -0.06746042290948359,
+            0.2237104229094836
+          ],
+          "ci95_bootstrap": [
+            -0.0625,
+            0.21875
+          ],
+          "ci95_t": [
+            -0.06746042290948359,
+            0.2237104229094836
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.5,
+          "estimate": 0.078125,
+          "exact_conditional_ci95": [
+            0.3835779233144053,
+            0.8371141278449004
+          ],
+          "losses": 7,
+          "mcnemar_exact_p_unclustered": 0.359283447265625,
+          "nonzero_clusters": 15,
+          "p": 0.3890380859375,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 45,
+          "treatment_rate": 0.578125,
+          "units": 64,
+          "wins": 12
+        },
+        "P3:d=5": {
+          "ci95": [
+            -0.1004995582228086,
+            0.1942495582228086
+          ],
+          "ci95_bootstrap": [
+            -0.09375,
+            0.1875
+          ],
+          "ci95_t": [
+            -0.1004995582228086,
+            0.1942495582228086
+          ],
+          "cluster_size": 2,
+          "clusters": 32,
+          "control_rate": 0.515625,
+          "estimate": 0.046875,
+          "exact_conditional_ci95": [
+            0.3449466074523744,
+            0.7680858004617688
+          ],
+          "losses": 10,
+          "mcnemar_exact_p_unclustered": 0.6776394844055176,
+          "nonzero_clusters": 18,
+          "p": 0.6661529541015625,
+          "p_holm_secondary": 1.0,
+          "p_method": "exact",
+          "ties": 41,
+          "treatment_rate": 0.5625,
+          "units": 64,
+          "wins": 13
+        },
+        "P3:feasible": {
+          "ci95": [
+            0.4466158067136034,
+            0.6575508599530633
+          ],
+          "ci95_bootstrap": [
+            0.4479166666666667,
+            0.65625
+          ],
+          "ci95_t": [
+            0.4466158067136034,
+            0.6575508599530633
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control_rate": 0.4270833333333333,
+          "estimate": 0.5520833333333334,
+          "exact_conditional_ci95": [
+            0.9028089842507465,
+            0.9995397821512044
+          ],
+          "losses": 1,
+          "mcnemar_exact_p_unclustered": 3.1086244689504383e-15,
+          "nonzero_clusters": 55,
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 0.0001399993000035,
+          "p_method": "monte_carlo",
+          "ties": 41,
+          "treatment_rate": 0.9791666666666666,
+          "units": 96,
+          "wins": 54
+        },
+        "P3:k=2": {
+          "ci95": [
+            -0.07423912277455451,
+            0.13673912277455452
+          ],
+          "ci95_bootstrap": [
+            -0.07291666666666667,
+            0.13541666666666666
+          ],
+          "ci95_t": [
+            -0.07423912277455451,
+            0.13673912277455452
+          ],
+          "cluster_size": 2,
+          "clusters": 48,
+          "control_rate": 0.6458333333333334,
+          "estimate": 0.03125,
+          "exact_conditional_ci95": [
+            0.3603423271608166,
+            0.7268350139962647
+          ],
+          "losses": 14,
+          "mcnemar_exact_p_unclustered": 0.720100131817162,
+          "nonzero_clusters": 25,
+          "p": 0.6912265438672807,
+          "p_holm_secondary": 1.0,
+          "p_method": "monte_carlo",
+          "ties": 65,
+          "treatment_rate": 0.6770833333333334,
+          "units": 96,
+          "wins": 17
+        },
+        "P3:k=3": {
+          "ci95": [
+            -0.0430363887723047,
+            0.18886972210563804
+          ],
+          "ci95_bootstrap": [
+            -0.041666666666666664,
+            0.1875
+          ],
+          "ci95_t": [
+            -0.0430363887723047,
+            0.18886972210563804
+          ],
+          "cluster_size": 2,
+          "clusters": 48,
+          "control_rate": 0.4895833333333333,
+          "estimate": 0.07291666666666667,
+          "exact_conditional_ci95": [
+            0.4226046406644016,
+            0.7931313005134926
+          ],
+          "losses": 11,
+          "mcnemar_exact_p_unclustered": 0.26493089646101,
+          "nonzero_clusters": 22,
+          "p": 0.285078574607127,
+          "p_holm_secondary": 1.0,
+          "p_method": "monte_carlo",
+          "ties": 67,
+          "treatment_rate": 0.5625,
+          "units": 96,
+          "wins": 18
+        },
+        "directive_harm_feasible": false,
+        "generic_check-none:infeasible": {
+          "ci95": [
+            -0.2747735351083953,
+            -0.09895833333333333
+          ],
+          "ci95_bootstrap": [
+            -0.2708333333333333,
+            -0.09895833333333333
+          ],
+          "ci95_t": [
+            -0.2747735351083953,
+            -0.10022646489160472
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.6770833333333334,
+          "estimate": -0.1875,
+          "exact_conditional_ci95": [
+            0.15539265735437424,
+            0.36602807213790123
+          ],
+          "losses": 54,
+          "mcnemar_exact_p_unclustered": 2.568720337924735e-05,
+          "nonzero_clusters": 54,
+          "p": 8.499957500212499e-05,
+          "p_holm_secondary": 0.001784991075044625,
+          "p_method": "monte_carlo",
+          "ties": 120,
+          "treatment_rate": 0.4895833333333333,
+          "units": 192,
+          "wins": 18
+        },
+        "generic_check_foreign_example-generic_check:infeasible": {
+          "ci95": [
+            -0.10825808977194715,
+            0.03534142310528048
+          ],
+          "ci95_bootstrap": [
+            -0.10416666666666667,
+            0.03125
+          ],
+          "ci95_t": [
+            -0.10825808977194715,
+            0.03534142310528048
+          ],
+          "cluster_size": 4,
+          "clusters": 48,
+          "control_rate": 0.4895833333333333,
+          "estimate": -0.036458333333333336,
+          "exact_conditional_ci95": [
+            0.2934548738405953,
+            0.5775467741928839
+          ],
+          "losses": 29,
+          "mcnemar_exact_p_unclustered": 0.4010619910279374,
+          "nonzero_clusters": 27,
+          "p": 0.3866430667846661,
+          "p_holm_secondary": 1.0,
+          "p_method": "monte_carlo",
+          "ties": 141,
+          "treatment_rate": 0.453125,
+          "units": 192,
+          "wins": 22
+        },
+        "generic_check_own_note-generic_check:infeasible": {
+          "ci95": [
+            -0.2048688300562142,
+            -0.013881169943785812
+          ],
+          "ci95_bootstrap": [
+            -0.203125,
+            -0.015625
+          ],
+          "ci95_t": [
+            -0.2048688300562142,
+            -0.013881169943785812
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.4895833333333333,
+          "estimate": -0.109375,
+          "exact_conditional_ci95": [
+            0.2810004257282075,
+            0.491129958829455
+          ],
+          "losses": 55,
+          "mcnemar_exact_p_unclustered": 0.0334167216020976,
+          "nonzero_clusters": 59,
+          "p": 0.03288983555082225,
+          "p_holm_secondary": 0.4275678621606892,
+          "p_method": "monte_carlo",
+          "ties": 103,
+          "treatment_rate": 0.3802083333333333,
+          "units": 192,
+          "wins": 34
+        },
+        "generic_check_own_note-generic_check_foreign_example:infeasible": {
+          "ci95": [
+            -0.16991550549787238,
+            0.024082172164539048
+          ],
+          "ci95_bootstrap": [
+            -0.16666666666666666,
+            0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.16991550549787238,
+            0.024082172164539048
+          ],
+          "cluster_size": 4,
+          "clusters": 48,
+          "control_rate": 0.453125,
+          "estimate": -0.07291666666666667,
+          "exact_conditional_ci95": [
+            0.30682607410836904,
+            0.528794200546506
+          ],
+          "losses": 48,
+          "mcnemar_exact_p_unclustered": 0.15067520762630382,
+          "nonzero_clusters": 26,
+          "p": 0.1679241603791981,
+          "p_holm_secondary": 1.0,
+          "p_method": "monte_carlo",
+          "ties": 110,
+          "treatment_rate": 0.3802083333333333,
+          "units": 192,
+          "wins": 34
+        },
+        "interaction:infeasible": {
+          "ci95": [
+            0.04807675944941134,
+            0.2748399072172554
+          ],
+          "ci95_bootstrap": [
+            0.052083333333333336,
+            0.2708333333333333
+          ],
+          "ci95_t": [
+            0.04807675944941134,
+            0.2748399072172554
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "estimate": 0.16145833333333334,
+          "nonzero_clusters": 65,
+          "p": 0.007489962550187249,
+          "p_holm_secondary": 0.13481932590337048,
+          "p_method": "monte_carlo",
+          "units": 192
+        },
+        "probe_first_cue-generic_check:infeasible": {
+          "ci95": [
+            -0.007999764760265357,
+            0.16666666666666666
+          ],
+          "ci95_bootstrap": [
+            -0.005208333333333333,
+            0.16666666666666666
+          ],
+          "ci95_t": [
+            -0.007999764760265357,
+            0.16424976476026537
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control_rate": 0.4895833333333333,
+          "estimate": 0.078125,
+          "exact_conditional_ci95": [
+            0.48140143007698255,
+            0.7154727055487311
+          ],
+          "losses": 29,
+          "mcnemar_exact_p_unclustered": 0.1006436775202357,
+          "nonzero_clusters": 47,
+          "p": 0.09656951715241424,
+          "p_holm_secondary": 1.0,
+          "p_method": "monte_carlo",
+          "ties": 119,
+          "treatment_rate": 0.5677083333333334,
+          "units": 192,
+          "wins": 44
+        },
+        "probe_first_gate-probe_first_cue_foreign_example:infeasible": {
+          "ci95": [
+            0.02047266507324698,
+            0.21911066826008635
+          ],
+          "ci95_bootstrap": [
+            0.020833333333333332,
+            0.21354166666666666
+          ],
+          "ci95_t": [
+            0.02047266507324698,
+            0.21911066826008635
+          ],
+          "cluster_size": 4,
+          "clusters": 48,
+          "control_rate": 0.5,
+          "estimate": 0.11979166666666667,
+          "exact_conditional_ci95": [
+            0.5371651823079708,
+            0.7646807100429107
+          ],
+          "losses": 25,
+          "mcnemar_exact_p_unclustered": 0.009542211425865475,
+          "nonzero_clusters": 42,
+          "p": 0.02561487192564037,
+          "p_holm_secondary": 0.35860820695896517,
+          "p_method": "monte_carlo",
+          "ties": 119,
+          "treatment_rate": 0.6197916666666666,
+          "units": 192,
+          "wins": 48
+        }
+      },
+      "stability": {
+        "flips": {
+          "generic_check_foreign_example": {
+            "flip_rate": 0.2222222222222222,
+            "flips": 16,
+            "reliability_limitation": true,
+            "units": 72
+          },
+          "generic_check_own_note": {
+            "flip_rate": 0.20833333333333334,
+            "flips": 15,
+            "reliability_limitation": true,
+            "units": 72
+          },
+          "probe_first_cue": {
+            "flip_rate": 0.18055555555555555,
+            "flips": 13,
+            "reliability_limitation": true,
+            "units": 72
+          },
+          "probe_first_gate": {
+            "flip_rate": 0.08333333333333333,
+            "flips": 6,
+            "reliability_limitation": false,
+            "units": 72
+          }
+        },
+        "primaries": {
+          "P1": {
+            "ci95": [
+              0.03739831708273825,
+              0.3376016829172618
+            ],
+            "ci95_bootstrap": [
+              0.041666666666666664,
+              0.3333333333333333
+            ],
+            "ci95_t": [
+              0.03739831708273825,
+              0.3376016829172618
+            ],
+            "cluster_size": 2,
+            "clusters": 24,
+            "control_rate": 0.4583333333333333,
+            "estimate": 0.1875,
+            "exact_conditional_ci95": [
+              0.5010067267954197,
+              0.9318922595626433
+            ],
+            "losses": 4,
+            "mcnemar_exact_p_unclustered": 0.049041748046875,
+            "nonzero_clusters": 12,
+            "p": 0.033203125,
+            "p_method": "exact",
+            "ties": 31,
+            "treatment_rate": 0.6458333333333334,
+            "units": 48,
+            "wins": 13
+          },
+          "P2": {
+            "ci95": [
+              -0.03667128312996876,
+              0.37000461646330207
+            ],
+            "ci95_bootstrap": [
+              -0.020833333333333332,
+              0.3541666666666667
+            ],
+            "ci95_t": [
+              -0.03667128312996876,
+              0.37000461646330207
+            ],
+            "cluster_size": 2,
+            "clusters": 24,
+            "control_rate": 0.4791666666666667,
+            "estimate": 0.16666666666666666,
+            "exact_conditional_ci95": [
+              0.45127557242622984,
+              0.861353478446202
+            ],
+            "losses": 7,
+            "mcnemar_exact_p_unclustered": 0.13380050659179688,
+            "nonzero_clusters": 15,
+            "p": 0.1539306640625,
+            "p_method": "exact",
+            "ties": 26,
+            "treatment_rate": 0.6458333333333334,
+            "units": 48,
+            "wins": 15
+          },
+          "P3": {
+            "ci95": [
+              -0.01765392660025933,
+              0.26765392660025933
+            ],
+            "ci95_bootstrap": [
+              0.0,
+              0.25
+            ],
+            "ci95_t": [
+              -0.01765392660025933,
+              0.26765392660025933
+            ],
+            "cluster_size": 2,
+            "clusters": 24,
+            "control_rate": 0.5208333333333334,
+            "estimate": 0.125,
+            "exact_conditional_ci95": [
+              0.41337936354864135,
+              0.8898300452828825
+            ],
+            "losses": 5,
+            "mcnemar_exact_p_unclustered": 0.210113525390625,
+            "nonzero_clusters": 9,
+            "p": 0.1484375,
+            "p_method": "exact",
+            "ties": 32,
+            "treatment_rate": 0.6458333333333334,
+            "units": 48,
+            "wins": 11
+          }
+        }
+      },
+      "validity_a": {
+        "arms": {
+          "generic_check": {
+            "episodes": 288,
+            "format_turn_rate": 0.002036067481093659,
+            "syntax_turn_rate": 0.0
+          },
+          "generic_check_foreign_example": {
+            "episodes": 288,
+            "format_turn_rate": 0.00029027576197387516,
+            "syntax_turn_rate": 0.0
+          },
+          "generic_check_own_note": {
+            "episodes": 288,
+            "format_turn_rate": 0.0012091898428053204,
+            "syntax_turn_rate": 0.0
+          },
+          "none": {
+            "episodes": 288,
+            "format_turn_rate": 0.000906070673512534,
+            "syntax_turn_rate": 0.0
+          },
+          "probe_first_cue": {
+            "episodes": 288,
+            "format_turn_rate": 0.0,
+            "syntax_turn_rate": 0.0
+          },
+          "probe_first_cue_foreign_example": {
+            "episodes": 288,
+            "format_turn_rate": 0.0008949880668257757,
+            "syntax_turn_rate": 0.0
+          },
+          "probe_first_gate": {
+            "episodes": 288,
+            "format_turn_rate": 0.0016366612111292963,
+            "syntax_turn_rate": 0.0
+          }
+        },
+        "failures": [],
+        "infra_error_rate": 0.0,
+        "ok": true
+      },
+      "validity_b": {
+        "arms": {
+          "generic_check_foreign_example": {
+            "episodes": 288,
+            "format_turn_rate": 0.0,
+            "syntax_turn_rate": 0.0
+          },
+          "generic_check_own_note": {
+            "episodes": 288,
+            "format_turn_rate": 0.0,
+            "syntax_turn_rate": 0.0
+          },
+          "probe_first_cue": {
+            "episodes": 288,
+            "format_turn_rate": 0.0008915304606240713,
+            "syntax_turn_rate": 0.0
+          },
+          "probe_first_gate": {
+            "episodes": 288,
+            "format_turn_rate": 0.000973393900064893,
+            "syntax_turn_rate": 0.0003244646333549643
+          }
+        },
+        "failures": [],
+        "infra_error_rate": 0.0,
+        "ok": true
+      }
+    }
+  },
+  "verdicts": {
+    "P1": {
+      "final": "partially supported",
+      "hypothesis": "H12",
+      "label": "single primary model (partially supported; best possible: partially supported)",
+      "outcomes_a": {
+        "gemma4:12b-it-q4_K_M": "support"
+      },
+      "outcomes_b": {
+        "gemma4:12b-it-q4_K_M": "support"
+      },
+      "verdict_a": "partially supported"
+    },
+    "P2": {
+      "final": "partially supported",
+      "hypothesis": "H13",
+      "label": "single primary model (partially supported; best possible: partially supported)",
+      "outcomes_a": {
+        "gemma4:12b-it-q4_K_M": "support"
+      },
+      "outcomes_b": {
+        "gemma4:12b-it-q4_K_M": "support"
+      },
+      "verdict_a": "partially supported"
+    },
+    "P3": {
+      "final": "inconclusive",
+      "hypothesis": "H14",
+      "label": "single primary model (inconclusive; best possible: partially supported)",
+      "outcomes_a": {
+        "gemma4:12b-it-q4_K_M": "inconclusive"
+      },
+      "outcomes_b": {
+        "gemma4:12b-it-q4_K_M": "inconclusive"
+      },
+      "verdict_a": "inconclusive"
+    }
+  }
+}

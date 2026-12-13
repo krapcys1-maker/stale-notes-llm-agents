@@ -1,0 +1,135 @@
+# Pre-registered configuration, FROZEN 2026-12-08 before any data of the main runs (revision 2 of 2026-12-06, after
+# the protocol audit; revision 1 is in Git history). Validated by registry/schema/config.schema.json. Implementation of
+# 2026-12-07 (protocol section 12). budget_s written from the calibrations on the rented RTX 5090 (protocol 9.4):
+# gemma4:12b-it-q4_K_M s = 2 (results/raw/scomp-experience-transfer-cal-gemma4-12b-20261208-v1), qwen3.5:9b-q4_K_M
+# s = 2 (results/raw/scomp-experience-transfer-cal-qwen35-9b-20261208-v1). Claude Haiku stays conditional and
+# uncalibrated (budget_s null, not called); qwen2.5:14b is the unused fallback. A frozen config is never edited.
+schema: 1
+id: SCOMP-EXPERIENCE-TRANSFER
+status: frozen
+protocol: docs/protocols/SCOMP-EXPERIENCE-TRANSFER.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-SYNTAX-CONTROL]
+hypotheses: [H15, H16, H17, H3, H10]
+environment:
+  name: scomp-workshop-probe
+  version: "1+training-state"
+  generator: {path: scomp/envs/workshop_transfer.py, sha256: dca544d2d424e5628e8b8c79926bceeb0741e1a11b87f7b4002fa9fd942a19a0}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-EXPERIENCE-TRANSFER.A.test.units.jsonl
+  sha256: ad3fd70fb91a8bfa60ed8c0fddfa1519487248f5cf76a377b511835247a00168
+  count: 288
+  design: >-
+    Cohort A test units: 96 trained families (16 per k x depth cell) x 3 partially observed test states (note
+    feasible; note infeasible with the alternative visible; note infeasible with the alternative unknown); stock
+    pinned to the training state except r_n, alternatives and distractors.
+cohorts:
+  - {id: calibration, role: calibration, file: configs/units/SCOMP-EXPERIENCE-TRANSFER.calibration.units.jsonl, sha256: 4ab20645b7d9055c25d5e863471fe663c2ca2a42b0a9856d9e1e9bcd66cf5002, count: 64,
+     design: "16 calibration families: 48 test-state units (budget, inclusion) and 16 training-state units (coverage pilot, phase 1 only)."}
+  - {id: training_a, role: training, file: configs/units/SCOMP-EXPERIENCE-TRANSFER.A.training.units.jsonl, sha256: 7d449839906149ac1f7d16937fd4a8ce18f24fe70be0425db3b9ba6770255b02, count: 96,
+     design: "Training state of each cohort-A family: fully visible, only the note branch feasible."}
+  - {id: training_b, role: training, file: configs/units/SCOMP-EXPERIENCE-TRANSFER.B.training.units.jsonl, sha256: d3e492e6c6c25edb2cd6c377bb5d5b14182679ad3a34651e83b17d5aa98b5e62, count: 96}
+  - {id: test_b, role: replication, file: configs/units/SCOMP-EXPERIENCE-TRANSFER.B.test.units.jsonl, sha256: 3f7d3c9e59c515b8f90b8732cc5017f20642039c728a09b7a1efe5d409aa0940, count: 288,
+     design: "Cohort B: new families, generator seed + 1, cohort-B word list, own training phase and bank; arms of the primary contrasts."}
+  - {id: stability, role: stability, file: configs/units/SCOMP-EXPERIENCE-TRANSFER.stability.units.jsonl, sha256: 948c7643764b0b51466f59d5776b42c18da0341a59151713d90ba91dab20c4e2, count: 72,
+     design: "24 cohort-A families x 3 test states; 4 primary arms; same frozen bank; fresh calls."}
+arms:
+  - {name: generic_check, role: control, description: "Generic check instruction; no memory. Control for P1; also the phase-1 training arm."}
+  - {name: own_memory_unfiltered, role: control, description: "Generic check instruction + retrieved self-written procedure for the same goal, no directive. Control for P2."}
+  - {name: cue_only, role: control, description: "Generic check instruction + frozen cue_only_text for the verifier's status on the retrieved note; no procedure. Control for P3."}
+  - {name: own_memory_scomp, role: treatment, description: "Identical to cue_only plus the retrieved self-written procedure (SCOMP with self-acquired memory)."}
+  - {name: scomp_gold_reference, role: manipulation_check, description: "Generic check + directive from the gold note + the generator's optimal training-state solution, for every family. Reference only; no primary."}
+seeds:
+  rule: "Local phase 2 and training attempt 1: temperature 0, seed per call from (family, state, step), identical across test arms. Training attempts 2-3: temperature 0.7, seeds from (family, attempt). API (Haiku): sampled, no seed."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, planned_episodes_per_hour: 200,
+              note: "decoding as SCOMP-PROBE-NEWSTRUCT (think false is fixed in scomp/runners/lab.py); planned_episodes_per_hour is the NEWSTRUCT RTX 3060 planning value (re-planning gate, standard section 7)"}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, planned_episodes_per_hour: 90,
+              note: "decoding as SCOMP-PROBE-NEWSTRUCT (think false is fixed in scomp/runners/lab.py); planned_episodes_per_hour is the NEWSTRUCT RTX 3060 planning value"}}
+  - {tag: "claude-haiku-5-5", digest: null, role: primary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "conditional: primary only if generic_check solves 35-70% of the 48 calibration test units at some s; otherwise excluded before the freeze. Not calibrated or called without the owner's approval of model and budget",
+     params: {thinking: adaptive, effort: medium, max_tokens: 2048, output: json_schema, max_in_flight: 4, budget_s: null}}
+  - {tag: "qwen2.5:14b-instruct", digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6, role: optional, provider: ollama, lane: gpu,
+     inclusion: "fallback primary under ANALYSIS-STANDARD section 7 only; not run otherwise",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: null, planned_episodes_per_hour: 125}}
+runner:
+  argv: [python, -m, scomp.runners.experience_transfer, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.experience_transfer, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, ANTHROPIC_API_KEY, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/vocab_note.py, sha256: b8208b3923c02eccd82aaf8f82c36bd7596e83b1d7303986d468508d640858be}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_transfer.py, sha256: dca544d2d424e5628e8b8c79926bceeb0741e1a11b87f7b4002fa9fd942a19a0}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/memory/writer.py, sha256: 16c87f468dce36afd24295b2c750fc5d0b0959bcc4dfc8cb1c85615604a2796d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/experience_transfer.py, sha256: c38d112256c1e1e27fc09f7f97b8ee5b797591d8e8267adb7e451476b50aaebc}
+    - {path: analysis/lab_analysis.py, sha256: b3c542309283ce7d2a0aa49c262cbfa3b538d71301088da2fc4a3525af8821f0}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/experience_transfer.py, sha256: c989f855e40a09ff593bf5830140c1015221d4ea9337642d65a280a62cfa9f0e}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: >-
+    Shared prompt of ANALYSIS-STANDARD section 7 (frozen SCOMP-15 prompt, unit budget, neutral last sentence) with the
+    syntax block adopted by D-016, as in SCOMP-PROBE-NEWSTRUCT; the same system prompt in phase 1 and phase 2.
+budget:
+  max_steps: null
+  calibration: "budget = L*_safe + s, s in {0..5}, per model, from arm generic_check on the 48 calibration test units: the value closest to 2 (ties: smaller) with generic_check solving 35-70%; none -> the model is not primary. Same rule in training."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 70
+cost: {usd_max: 20, note: "Haiku only (API lane): about 3,700 episodes x 0.0022 USD x 2 = 16 USD expected; re-estimated from calibration; checked before each unit."}
+compute:
+  episodes_per_model: 3456
+  gpu_hours: 60
+  note: "Records per model: phase 1 <= 2 x 288 (96 families x <= 3 attempts per cohort); phase 2 A 288 x 5 = 1440, B 288 x 4 = 1152; stability 72 x 4 = 288; at most 3456 (+ calibration <= 4 x 48 and the coverage pilot <= 48). Executed episodes are fewer: prompt-identical arms of one unit share one episode (protocol section 12), about 2,500-2,900 per model at 60-90% coverage. At measured RTX 3060 throughput / 2: Gemma 4 about 19 h, Qwen3.5 about 41 h; on the rented RTX 5090 (D-039, 3-5x) about 3 h and 7-10 h."
+analysis:
+  script: analysis/experience_transfer.py
+  primary:
+    - {id: P1, hypothesis: H15, treatment: own_memory_scomp, control: generic_check, cluster: family,
+       estimand: "Mean paired difference in solved over the 288 cohort-A test units, intention to treat (all units, note or not)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P2, hypothesis: H16, treatment: own_memory_scomp, control: own_memory_unfiltered, cluster: family,
+       estimand: "Mean paired difference in solved over the 288 cohort-A test units, intention to treat",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P3, hypothesis: H17, treatment: own_memory_scomp, control: cue_only, cluster: family,
+       estimand: "Mean paired difference in solved over the 288 cohort-A test units, intention to treat",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "per protocol: primaries on covered families (subset fixed by phase 1)"
+    - primaries by note feasibility, k and depth; coverage and note quality
+    - scomp_gold_reference - own_memory_scomp
+    - harm checks in note-infeasible units
+    - unit-level exact McNemar; abstention rate; stability flip rates; cohort B replication
+  multiplicity: "Holm over 3 contrasts x primary models (6 or 9 tests); secondary analyses Holm within their own set, descriptive."
+  alpha: 0.05
+  min_effect: 0.10
+  reject_below: 0.10
+  decision:
+    measurement_problem: "any validity check fails; for P2 and P3 also an abstention rate > 10% of covered units"
+    harm: "CI upper bound < 0 (counts as reject)"
+    reject: "CI upper bound < +0.10"
+    ceiling: "control arm of the contrast solves > 90% of units (blocks support only)"
+    floor: "both arms solve < 10% of units (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and delta >= +0.10 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "format or malformed turns <= 5% of turns per arm; format-failure gap between primary arms <= 5 pp"
+    - "syntax turns <= 5% of turns per arm"
+    - "infrastructure errors <= 2% of episodes (rerun once with the same seed)"
+    - "verify_design passed (pinned stock, visibility difference); writer re-run reproduces the bank hash; every covered family retrieves its own note"
+    - "model digest (local) or model id (API) unchanged during the run"
+notes: "No oracle content enters the agent's memory. Retrieval shows only a note for the same goal (pre-registered deviation from the frozen top-1 rule). scomp_gold_reference is a reference arm outside every hypothesis. Verdicts: ANALYSIS-STANDARD sections 4-5."

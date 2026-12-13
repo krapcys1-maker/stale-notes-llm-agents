@@ -1,0 +1,26 @@
+{
+  "P3": {
+    "hypothesis": "H14",
+    "outcomes_a": {},
+    "verdict_a": "inconclusive",
+    "outcomes_b": {},
+    "final": "inconclusive",
+    "label": null
+  },
+  "P2": {
+    "hypothesis": "H13",
+    "outcomes_a": {},
+    "verdict_a": "inconclusive",
+    "outcomes_b": {},
+    "final": "inconclusive",
+    "label": null
+  },
+  "P1": {
+    "hypothesis": "H12",
+    "outcomes_a": {},
+    "verdict_a": "inconclusive",
+    "outcomes_b": {},
+    "final": "inconclusive",
+    "label": null
+  }
+}

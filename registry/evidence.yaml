@@ -1,0 +1,228 @@
+# Export for the public release; only the experiments of the preprint. Operational notes, run directories and costs are left out.
+evidence:
+- id: E-042
+  hypothesis: H11
+  experiment: SCOMP-SYNTAX-CONTROL
+  result: 'H11 Part C, Qwen2.5: decision statistic G = E_s - 0.5 E_f'
+  direction: inconclusive
+  date: 2026-12-06
+  summary: Part A rejected H11 (G = +22.2 pp [+9.0, +35.4]); on 36 new families G = +7.6 pp [-5.9, +21.2], so the rejection
+    did not replicate. Under the syntax rule the gate still beats cue-only by +48.6 pp (A) and +37.5 pp (C).
+- id: E-043
+  hypothesis: H4
+  experiment: SCOMP-SYNTAX-CONTROL
+  result: 'H4 Part B, Qwen2.5, syntax-rule prompt: warn-and-adapt - drop'
+  direction: supports
+  date: 2026-12-06
+  summary: 'Descriptive, one model: with the syntax rule warn-and-adapt 17/36 vs drop 4/36 (+36.1 pp [+19.6, +52.8]); drop
+    episodes with a syntax error fell from 34 to 10, so the drop arm''s floor is not only syntax.'
+- id: E-044
+  hypothesis: H4
+  experiment: SCOMP-SYNTAX-CONTROL
+  result: 'H4 Part B, Qwen2.5, syntax-rule prompt: warn-and-adapt - unfiltered'
+  direction: refutes
+  date: 2026-12-06
+  summary: 'Descriptive, one model: with the syntax rule warn-and-adapt 17/36 vs unfiltered note 24/36 (-19.4 pp [-39.0, +0.1]);
+    warning does not beat showing the note unfiltered.'
+- id: E-045
+  hypothesis: H14
+  experiment: SCOMP-PROBE-NEWSTRUCT
+  result: P3 gate - cue, Gemma 4 12B, cohort A note-infeasible units (inconclusive)
+  direction: inconclusive
+  date: 2026-12-08
+  summary: Gemma 4 12B +5.2 pp [-2.5, +13.0] inconclusive; Mistral Small 3.2 -15.6 pp [-26.1, -5.2] harm (replicated in cohort
+    B); Qwen3.5 measurement_problem (format-failure gap from output truncation). Final verdict inconclusive (results/analysis/probe-newstruct-final-2026-12-08).
+- id: E-046
+  hypothesis: H13
+  experiment: SCOMP-PROBE-NEWSTRUCT
+  result: P2 gate - generic check with own note, Gemma 4 12B, cohort A note-infeasible units (support)
+  direction: inconclusive
+  date: 2026-12-08
+  summary: Gemma 4 12B +24.0 pp [+14.6, +33.3] support (replicated); Mistral Small 3.2 -13.0 pp [-23.4, -2.6] harm (cohort
+    B reject); Qwen3.5 measurement_problem. Final verdict inconclusive.
+- id: E-047
+  hypothesis: H12
+  experiment: SCOMP-PROBE-NEWSTRUCT
+  result: P1 gate - generic check with foreign example, Gemma 4 12B, cohort A note-infeasible units (support)
+  direction: supports
+  date: 2026-12-08
+  summary: Gemma 4 12B +16.7 pp [+7.5, +25.8] support (replicated); Mistral Small 3.2 +1.6 pp [-7.8, +11.0] inconclusive;
+    Qwen3.5 measurement_problem. Final verdict partially supported (support in one model, reject in none).
+- id: E-048
+  hypothesis: H14
+  experiment: SCOMP-CONDITIONAL-REVEAL
+  result: R2 reveal_own - probe_first_gate, Gemma 4 12B, cohort A all units (inconclusive)
+  direction: inconclusive
+  date: 2026-12-09
+  summary: 'Gemma 4 12B, a second run of the gate and cue arms on the NEWSTRUCT units: withholding the stale note on infeasible
+    units (reveal_own copies never-show there) changes nothing measurable against always-show (R2 +0.3 pp [-5.5, +6.2]; infeasible
+    split -1.0 pp [-9.6, +7.5]; cohort B -5.9 pp). Within-lane determinism 0.365, so the forks are trajectory-conditional.
+    Consistent with the NEWSTRUCT verdict (gate - cue +5.2 pp, inconclusive).'
+- id: E-049
+  hypothesis: H18
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B1 gate - none, correct first commit, stale units, generous level, Gemma 4 12B v1 (frozen harm; D-056 unchanged)
+  direction: refutes
+  date: 2026-12-12
+  summary: 'Gemma 4 12B, generous level, stale units: gate - none on the correct first commit -13.0 pp [-20.8, -5.2] (harm);
+    the gate makes fewer correct commits than no instruction. Gap check passes (D-056 unchanged).'
+- id: E-050
+  hypothesis: H18
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B1 gate - none, correct first commit, stale units, generous level, Qwen3.5 9B (frozen harm; D-056 unchanged)
+  direction: refutes
+  date: 2026-12-12
+  summary: 'Qwen3.5 9B, generous level, stale units: gate - none on the correct first commit -17.7 pp [-25.1, -10.4] (harm).
+    Gap check passes by 0.31 pp (13/192 vs 4/192 flagged; D-056 unchanged).'
+- id: E-051
+  hypothesis: H19
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B3 interaction (gate - generic_check) calibrated - generous, solved, stale units, Gemma 4 12B v1 (frozen support;
+    D-056 unchanged)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B: the gate''s gain over the generic check in solved units is +22.4 pp [+13.5, +31.1] larger at the
+    calibrated budget than at the generous one: the NEWSTRUCT gain is step economy. Gap checks pass.'
+- id: E-052
+  hypothesis: H19
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B3 interaction (gate - generic_check) calibrated - generous, solved, stale units, Qwen3.5 9B (frozen support; D-056
+    unchanged)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Qwen3.5 9B: the same interaction is +24.0 pp [+12.5, +35.4]; step economy. Gap checks pass.'
+- id: E-053
+  hypothesis: H20
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B4 reveal_own - none, solved, all units, generous level, Gemma 4 12B v1 (frozen inconclusive; D-056 unchanged)
+  direction: inconclusive
+  date: 2026-12-12
+  summary: 'Gemma 4 12B: reveal_own - none in solved units +3.5 pp [-1.2, +8.1], all 288 units, generous level; neither support
+    nor reject.'
+- id: E-054
+  hypothesis: H20
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B4 reveal_own - none, solved, all units, generous level, Qwen3.5 9B (frozen inconclusive; D-056 unchanged)
+  direction: inconclusive
+  date: 2026-12-12
+  summary: 'Qwen3.5 9B: reveal_own - none -0.3 pp [-6.3, +5.6]; neither support nor reject (upper bound above +5 pp).'
+- id: E-055
+  hypothesis: H21
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B1 gate - none, correct first commit, stale units, generous level, Claude Haiku (frozen support; D-056 measurement_problem)
+  direction: confounded
+  date: 2026-12-12
+  summary: 'Haiku, HARD H5 units, generous level: gate - none +20.8 pp [+12.5, +29.2] on the correct first commit (frozen
+    support), but flagged episodes gate 18/96 vs none 41/96 (-23.96 pp, limit 5 pp): the format-failure gap is a known alternative
+    cause, so D-056 reports measurement_problem.'
+- id: E-056
+  hypothesis: H21
+  experiment: SCOMP-NEWSTRUCT-BUDGET
+  result: B2 gate - none, solved, stale units, generous level, Claude Haiku (frozen support; D-056 measurement_problem)
+  direction: confounded
+  date: 2026-12-12
+  summary: 'Haiku: the same +20.8 pp [+12.5, +29.2] on solved units (frozen support) on the same 96 units with the same 18/96
+    vs 41/96 gap; D-056 measurement_problem.'
+- id: E-057
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM
+  result: C1 gate - none, correct first commit, Haiku, stale units, generous level (frozen support; D-056 measurement_problem)
+  direction: confounded
+  date: 2026-12-12
+  summary: 'Haiku, fresh cohort B, generous level, stale units: gate - none +26.3 pp [+18.4, +34.1] on the correct first commit
+    (frozen support, 41 W / 0 L), but flagged gate 33/156 vs none 66/156 (-21.15 pp): D-056 measurement_problem.'
+- id: E-058
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM
+  result: C2 gate - none, solved, Haiku, stale units, generous level (frozen support; D-056 measurement_problem)
+  direction: confounded
+  date: 2026-12-12
+  summary: 'Haiku: gate - none +26.3 pp [+18.2, +34.6] on solved units (frozen support, 41 W / 0 L) with the same -21.15 pp
+    format-failure gap: D-056 measurement_problem.'
+- id: E-059
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM
+  result: C4 generic_check - generic_check_own_note, correct first commit, Haiku, stale units, generous level (frozen support;
+    D-056 measurement_problem)
+  direction: confounded
+  date: 2026-12-12
+  summary: 'Haiku: generic_check - generic_check_own_note +69.9 pp [+61.9, +77.9] on the correct first commit (frozen support,
+    110 W / 1 L), flagged 66/156 vs 8/156 (+37.18 pp): D-056 measurement_problem.'
+- id: E-060
+  hypothesis: H23
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+  result: L1 symmetric - none, solved, Gemma 4 12B, stale units, generous level (frozen support; D-056 unchanged)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B, fresh cohort B: symmetric - none +12.5 pp [+6.1, +18.9] on solved stale units; gap check passes.'
+- id: E-061
+  hypothesis: H23
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+  result: L3 symmetric - gate, solved, Gemma 4 12B, stale units, generous level (frozen support; D-056 unchanged)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B: symmetric - gate +26.6 pp [+17.5, +35.6] on solved stale units; gap check passes (largest Gemma gap
+    1.56 pp).'
+- id: E-062
+  hypothesis: H23
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+  result: L1 symmetric - none, solved, Qwen3.5 9B, stale units, generous level (frozen inconclusive; D-056 unchanged)
+  direction: inconclusive
+  date: 2026-12-12
+  summary: 'Qwen3.5 9B: symmetric - none +3.6 pp [-3.3, +10.6] on solved stale units; inconclusive, gap check passes.'
+- id: E-063
+  hypothesis: H23
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+  result: L3 symmetric - gate, solved, Qwen3.5 9B, stale units, generous level (frozen support; D-056 unchanged)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Qwen3.5 9B: symmetric - gate +21.4 pp [+13.3, +29.4] on solved stale units; gap check passes. L4 (gate - none,
+    harm) is measurement_problem under D-056 but is not a primary of H23.'
+- id: E-064
+  hypothesis: H15
+  experiment: SCOMP-EXPERIENCE-TRANSFER
+  result: P1 SCOMP own memory - generic check, Gemma 4 12B, cohort A test units (support)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B +26.7 pp [+18.8, +34.6] support, cohort B +15.3 pp; Qwen3.5 9B measurement_problem (format-failure
+    gap). Final: partially supported.'
+- id: E-065
+  hypothesis: H16
+  experiment: SCOMP-EXPERIENCE-TRANSFER
+  result: P2 SCOMP own memory - unfiltered own memory, Gemma 4 12B, cohort A test units (support)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B +16.3 pp [+9.3, +23.3] support, cohort B +15.6 pp; Qwen3.5 9B measurement_problem (format-failure
+    gap). Final: partially supported.'
+- id: E-066
+  hypothesis: H17
+  experiment: SCOMP-EXPERIENCE-TRANSFER
+  result: P3 SCOMP own memory - cue only, Gemma 4 12B, cohort A test units (support)
+  direction: supports
+  date: 2026-12-12
+  summary: 'Gemma 4 12B +26.7 pp [+19.1, +34.4] support, cohort B +26.4 pp; Qwen3.5 9B measurement_problem (format-failure
+    gap). Final: partially supported.'
+- id: E-067
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-V2
+  result: C1 gate - none, correct first commit, Haiku, stale units, generous level (support)
+  direction: supports
+  date: 2026-12-13
+  summary: 'Haiku, the 78 cohort B families of v1, output limit 8192: gate - none, correct first commit +18.6 pp [+12.5, +24.6],
+    31 W / 2 L; the section 8 gap check passes (+1.7 pp).'
+- id: E-068
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-V2
+  result: C2 gate - none, solved, Haiku, stale units, generous level (support)
+  direction: supports
+  date: 2026-12-13
+  summary: 'Haiku, the 78 cohort B families of v1, output limit 8192: gate - none, solved +17.9 pp [+11.9, +24.0], 31 W /
+    3 L; the section 8 gap check passes (+1.7 pp).'
+- id: E-069
+  hypothesis: H22
+  experiment: SCOMP-NEWSTRUCT-CONFIRM-V2
+  result: C4 generic_check - generic_check_own_note, correct first commit, Haiku, stale units, generous level (support)
+  direction: supports
+  date: 2026-12-13
+  summary: 'Haiku, the 78 cohort B families of v1, output limit 8192: generic_check - generic_check_own_note, correct first
+    commit +66.0 pp [+57.1, +74.6], 106 W / 3 L; the section 8 gap check passes (+0.9 pp).'

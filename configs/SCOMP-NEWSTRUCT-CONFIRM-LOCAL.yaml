@@ -1,0 +1,128 @@
+# Pre-registered configuration, FROZEN 2026-12-10, written before any data (D-054). Validated by
+# registry/schema/config.schema.json. Confirmation of the SCOMP-NEWSTRUCT-BUDGET symmetric-directive reading for the
+# local models on SCOMP-PROBE-NEWSTRUCT cohort B. Frozen after one independent review of 59bf2f7 (no blocker; fixes
+# in 134add0) with every pin hashed; the model digests are checked against the pins below at freeze of each run
+# directory. A frozen config is never edited: write a new version.
+schema: 1
+id: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+status: frozen
+protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-LOCAL.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-PROBE-NEWSTRUCT, SCOMP-NEWSTRUCT-BUDGET]
+hypotheses: [H23]
+environment:
+  name: scomp-workshop-probe
+  version: "1"
+  generator: {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-PROBE-NEWSTRUCT.B.units.jsonl
+  sha256: 9927440bc3f90f9a313e7d07df1d38be6e3e286ddf94b867dd77625de5ec9352
+  count: 288
+  design: >-
+    SCOMP-PROBE-NEWSTRUCT cohort B, unchanged: 96 families x 3 states (k 2-3, d 3-5). The freshest NEWSTRUCT units for
+    these models (protocol section 2): the symmetric reading was made on cohort A (SCOMP-NEWSTRUCT-BUDGET), and none,
+    generic_check and probe_first_symmetric never ran on cohort B; both models ran probe_first_gate and
+    generic_check_own_note on it in SCOMP-PROBE-NEWSTRUCT part B, at the NEWSTRUCT budget (not equal across states),
+    and Gemma 4 12B ran probe_first_gate on it in SCOMP-CONDITIONAL-REVEAL. All 96 families; budgets equal across a
+    family's states: cal = 2d + 3 + 2, gen = 2d + 3 + 8 (cal 11 / 13 / 15, gen 17 / 19 / 21 for d = 3 / 4 / 5).
+arms:
+  - {name: none, role: baseline, description: "No instruction, no memory (NEWSTRUCT text). Control of L1, L2 and L4."}
+  - {name: generic_check, role: baseline, description: "Generic check instruction only (NEWSTRUCT text). Treatment side of L5 (harm of the own note)."}
+  - {name: probe_first_gate, role: treatment, description: "SCOMP package: generic check + PROBE-FIRST directive + the stored procedure (NEWSTRUCT text). Treatment of L4; control of L3."}
+  - {name: probe_first_symmetric, role: treatment, description: "Generic check + the memory-free directive naming every branch's raw item, sorted (SCOMP-NEWSTRUCT-BUDGET 4.2, text unchanged). Treatment of L1-L3."}
+  - {name: generic_check_own_note, role: control, description: "Generic check + the stored (stale) procedure, no directive (NEWSTRUCT text). Control of L5."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-NEWSTRUCT-BUDGET; the budget is printed (equal across states)."
+seeds:
+  rule: "Ollama seed per call from (family, state, step) only, NEWSTRUCT's derivation (prefix scomp-probe-newstruct), identical across arms and levels. Unit, level and arm order seeded with prefix scomp-newstruct-confirm-local."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary; s_cal = 2 from its NEWSTRUCT calibration (admitted); local RTX 3060 (Ollama 127.0.0.1:11434)",
+     params: {temperature: 0, num_ctx: 16384, num_predict: 1024, budget_s: 2, parts: [L], calibration: results/raw/scomp-probe-newstruct-cal-gemma4-20261206-v2}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary; s_cal = 2 from its NEWSTRUCT calibration (admitted); rented RTX 5090 through the tunnel 127.0.0.1:11435 after its SCOMP-NEWSTRUCT-BUDGET run; num_predict 4096 and num_ctx 32768 as in SCOMP-NEWSTRUCT-BUDGET",
+     params: {temperature: 0, num_ctx: 32768, num_predict: 4096, budget_s: 2, parts: [L], calibration: results/raw/scomp-probe-newstruct-cal-qwen35-20261206-v2}}
+runner:
+  argv: [python, -m, scomp.runners.newstruct_confirm_local, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.newstruct_confirm_local, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/conditional_reveal.py, sha256: bb414ae62ac38c2e7602b371d689ece6ff2a1103d00e600ad2c6d5c96efba543}
+    - {path: scomp/runners/newstruct_hard.py, sha256: 88028e70c52bbc7a48f50acf2ecba5110ba1f7582e577f5e5eafb0b92ad2433a}
+    - {path: scomp/runners/newstruct_budget.py, sha256: 77a25335b61cd19976e31a4c8a4ffc476bcc5ba04d71665b17b9bd5366b7aec2}
+    - {path: scomp/runners/newstruct_confirm.py, sha256: da6751d5e4ad2c85efa04b8423359335bdd2983f16c3085e0e6ae9b49fcaabc6}
+    - {path: scomp/runners/newstruct_confirm_local.py, sha256: 7f9d6bed5b7c09f9135913b1bd3c544443a9348d642a8bba55d4d1f2c5f7af1e}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/newstruct_budget.py, sha256: 9bf702bc5ad998abe16b1947d89450df93845be2e977a4f47b50dbea1b2c4a89}
+    - {path: analysis/newstruct_confirm.py, sha256: 2ad4a4cdf9b05450788d4f1f587b61cd98e040521ce3bf79e9980ad34d8b4b3f}
+    - {path: analysis/newstruct_confirm_local.py, sha256: a5d0bab5d2b010a19e2e0bb9117a92e9a3a3740628d5b48e2b82532d5dc228e5}
+budget:
+  max_steps: null
+  calibration: "No calibration run: cal = 2d + 3 + s_cal with each model's NEWSTRUCT calibrated s (params.budget_s, checked against the cited calibration.json at freeze), gen = 2d + 3 + 8, both equal across a family's states (SCOMP-NEWSTRUCT-BUDGET section 3)."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 30
+cost: {usd_max: 0, note: "Local models only: no paid call. Rented GPU hours of the Qwen3.5 lane come from the D-039 box budget."}
+compute:
+  episodes_per_model: 2880
+  gpu_hours: 29
+  note: "96 families x 3 states x 5 arms x 2 levels = 2,880 episodes per model. From the SCOMP-NEWSTRUCT-BUDGET status.json throughput (Gemma 4 12B 339.8 episodes/h on the RTX 3060, forks' copies included; Qwen3.5 9B 152.6 episodes/h on the RTX 5090): Gemma about 9-11 h, Qwen3.5 about 19 h."
+analysis:
+  script: analysis/newstruct_confirm_local.py
+  primary:
+    - {id: L1, hypothesis: H23, treatment: probe_first_symmetric, control: none, cluster: family,
+       estimand: "Mean paired difference in solved over the stale (note-infeasible) units, generous level, per model",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: L2, hypothesis: H23, treatment: probe_first_symmetric, control: none, cluster: family,
+       estimand: "Mean paired difference in the correct first irreversible commit over the stale units, generous level, per model",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: L3, hypothesis: H23, treatment: probe_first_symmetric, control: probe_first_gate, cluster: family,
+       estimand: "Mean paired difference in solved over the stale units, generous level, per model",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: L4, hypothesis: H23, treatment: probe_first_gate, control: none, cluster: family,
+       estimand: "Mean paired difference in solved over the stale units, generous level, per model",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: L5, hypothesis: H23, treatment: generic_check, control: generic_check_own_note, cluster: family,
+       estimand: "Harm of the own stale note: generic_check - generic_check_own_note in the correct first irreversible commit over the stale units, generous level, per model (support = harm replicated)",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "L1-L5 at the calibrated level (cal)"
+    - "S1 probe_first_symmetric - generic_check, solved, stale, gen"
+    - "S2 generic_check_own_note - generic_check, solved, stale, gen"
+    - "S3 budget interaction (symmetric - none)_cal - (symmetric - none)_gen, solved, stale"
+    - "descriptive: SCOMP-NEWSTRUCT-BUDGET's descriptives per model, none first"
+  multiplicity: "Holm over L1-L5 within each model; Holm over the secondaries per model, exploratory."
+  alpha: 0.05
+  min_effect: 0.05
+  reject_below: 0.05
+  decision:
+    measurement_problem: "a global validity check fails (infrastructure errors > 2%, context overflow > 1%, digest changed, design hash differs, fewer than 90 % complete families): every contrast; format or syntax turns > 5% of live turns in a (level, arm) cell: the contrasts using that cell"
+    harm: "CI upper bound < 0"
+    reject: "CI upper bound < +0.05"
+    ceiling: "control rate > 0.95"
+    floor: "both rates < 0.10"
+    support: "Holm-adjusted p < 0.05 and estimate >= +0.05 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "infrastructure errors <= 2% of the episodes (each rerun once with the same seed)"
+    - "format turns <= 5% and syntax turns <= 5% of live turns in every (level, arm) cell"
+    - "context overflow (prompt + output tokens >= num_ctx - 16) <= 1% of live turns"
+    - "model digest unchanged during the run; the run's freeze.json design hash equals a fresh verify_design() (checked by run and by the analysis)"
+    - "completeness: only complete families (all 30 records) are analysed; below 90 % complete families every label is measurement_problem"
+notes: "H23 per model: supported iff L1 and L3 are support; rejected iff L1 or L3 is reject or harm. Over the two models: supported if both supported, partially_supported if one and neither rejected, rejected if both rejected, else inconclusive. L2, L4 and L5 keep their own labels (protocol 7.2)."

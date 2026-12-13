@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "config.schema.json",
+  "title": "Experiment configuration (configs/<experiment-id>.yaml); fields are a superset of the lab's job.json, see docs/LAB_INTEGRATION.md section 2.2",
+  "type": "object",
+  "required": ["schema", "id", "status", "protocol", "hypotheses", "environment", "units", "arms", "seeds", "models",
+               "runner", "budget", "batch_size", "timeout_s", "retries", "max_hours", "cost", "analysis"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "id": {"$ref": "common.schema.json#/$defs/experiment_id"},
+    "status": {
+      "description": "draft = pre-registered design, not yet runnable (hashes and digests may be null); frozen = every hash and digest filled, ready to run; never edit a frozen config, write a new version.",
+      "enum": ["draft", "frozen"]
+    },
+    "protocol": {"$ref": "common.schema.json#/$defs/relpath"},
+    "hypotheses": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/hypothesis_id"}},
+    "environment": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "generator": {"$ref": "#/$defs/pinned_file"},
+        "reference": {"$ref": "common.schema.json#/$defs/relpath", "description": "Frozen file whose behaviour the environment must reproduce."}
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["file", "sha256", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"$ref": "common.schema.json#/$defs/relpath"},
+        "sha256": {"$ref": "#/$defs/sha256_or_null"},
+        "count": {"type": "integer", "minimum": 1},
+        "design": {"type": "string"}
+      }
+    },
+    "standard": {"$ref": "common.schema.json#/$defs/relpath", "description": "Shared analysis, replication and compute standard the protocol applies."},
+    "depends_on": {
+      "description": "Experiments whose decision must exist before this one is frozen.",
+      "type": "array",
+      "items": {"$ref": "common.schema.json#/$defs/experiment_id"}
+    },
+    "cohorts": {
+      "description": "Every units file of the experiment beyond units.file (calibration, replication, stability); generated and hashed together before any model call.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "file", "sha256", "count"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "role": {"enum": ["calibration", "training", "confirmatory", "replication", "stability"]},
+          "file": {"$ref": "common.schema.json#/$defs/relpath"},
+          "sha256": {"$ref": "#/$defs/sha256_or_null"},
+          "count": {"type": "integer", "minimum": 1},
+          "design": {"type": "string"}
+        }
+      }
+    },
+    "compute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["episodes_per_model", "note"],
+      "properties": {
+        "episodes_per_model": {"type": "integer", "minimum": 1},
+        "gpu_hours": {"type": "number", "minimum": 0},
+        "note": {"type": "string"}
+      }
+    },
+    "arms": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name", "role", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "role": {"enum": ["baseline", "placebo", "control", "treatment", "manipulation_check"]},
+          "description": {"$ref": "common.schema.json#/$defs/text"},
+          "text": {"$ref": "common.schema.json#/$defs/relpath", "description": "File holding the verbatim prompt texts of this arm."}
+        }
+      }
+    },
+    "factors": {
+      "description": "Crossed factors besides the arm (e.g. prompt variant); each level is run for every arm.",
+      "type": "object",
+      "additionalProperties": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+    },
+    "prompt": {
+      "description": "Shared system-prompt settings decided outside the experiment (e.g. the SCOMP-SYNTAX-CONTROL section 4.3 syntax block). Real models refuse to run while a required decision is null.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "syntax_block": {"type": "boolean"},
+        "syntax_decision": {"type": ["string", "null"], "description": "Where the syntax-block decision is recorded (analysis output or registry decision id); null while pending."},
+        "note": {"type": "string"}
+      }
+    },
+    "seeds": {
+      "type": "object",
+      "required": ["rule"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {"type": "string"},
+        "values": {"type": "array", "items": {"type": "integer"}}
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tag", "digest", "role", "provider"],
+        "additionalProperties": false,
+        "properties": {
+          "tag": {"type": "string"},
+          "digest": {"type": ["string", "null"]},
+          "role": {"enum": ["primary", "secondary", "optional"]},
+          "provider": {"enum": ["ollama", "vllm", "anthropic", "openrouter"]},
+          "requires_owner_approval": {"type": "boolean"},
+          "lane": {"enum": ["gpu", "api"], "description": "gpu: local models, one at a time; api: runs in parallel with the GPU lane."},
+          "inclusion": {"type": "string", "description": "Calibration rule that decides whether the model is primary."},
+          "params": {"type": "object"}
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "required": ["argv", "cwd", "env", "pins"],
+      "additionalProperties": false,
+      "properties": {
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "episodes_argv": {"type": "array", "items": {"type": "string"}},
+        "cwd": {"type": "string"},
+        "env": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}},
+        "pins": {"type": "array", "items": {"$ref": "#/$defs/pinned_file"}}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_steps": {"type": ["integer", "null"], "minimum": 1},
+        "calibration": {"type": "string"}
+      }
+    },
+    "batch_size": {"type": "integer", "minimum": 1},
+    "timeout_s": {"type": "integer", "minimum": 1},
+    "retries": {"type": "integer", "minimum": 0},
+    "max_hours": {"type": "number", "exclusiveMinimum": 0},
+    "cost": {
+      "type": "object",
+      "required": ["usd_max"],
+      "additionalProperties": false,
+      "properties": {
+        "usd_max": {"type": "number", "minimum": 0},
+        "note": {"type": "string"}
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "required": ["primary", "multiplicity", "alpha", "decision"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "hypothesis", "estimand"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "hypothesis": {"$ref": "common.schema.json#/$defs/hypothesis_id"},
+              "treatment": {"type": "string"},
+              "control": {"type": "string"},
+              "estimand": {"$ref": "common.schema.json#/$defs/text"},
+              "test": {"type": "string"},
+              "cluster": {"type": "string", "description": "Unit of resampling and randomisation (e.g. family, family pair)."}
+            }
+          }
+        },
+        "secondary": {"type": "array", "items": {"type": "string"}},
+        "multiplicity": {"type": "string"},
+        "alpha": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+        "min_effect": {"type": "number"},
+        "reject_below": {"type": "number"},
+        "decision": {
+          "description": "Outcome label -> rule, applied per primary contrast in order; frozen before the run.",
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {"type": "string"}
+        },
+        "validity": {"type": "array", "items": {"type": "string"}},
+        "script": {"$ref": "common.schema.json#/$defs/relpath"}
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "sha256_or_null": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "pinned_file": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"$ref": "common.schema.json#/$defs/relpath"},
+        "sha256": {"$ref": "#/$defs/sha256_or_null"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "frozen"}}},
+      "then": {
+        "properties": {
+          "units": {"properties": {"sha256": {"type": "string"}}},
+          "cohorts": {"items": {"properties": {"sha256": {"type": "string"}}}},
+          "models": {"items": {
+            "if": {"properties": {"provider": {"enum": ["ollama", "vllm"]}}},
+            "then": {"properties": {"digest": {"type": "string"}}},
+            "else": {"description": "API models have no weight digest; the model id and the provider pin identify them."}
+          }},
+          "runner": {"properties": {"pins": {"minItems": 1, "items": {"properties": {"sha256": {"type": "string"}}}}}},
+          "budget": {"required": ["max_steps"], "properties": {"max_steps": {"type": ["integer", "null"], "description": "null only when the budget is calibrated per model (params.budget_s or params.budget of each model)."}}}
+        }
+      }
+    }
+  ]
+}

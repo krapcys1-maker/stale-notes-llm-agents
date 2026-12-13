@@ -1,0 +1,56 @@
+{
+  "P1": {
+    "hypothesis": "H15",
+    "outcomes_a": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "verdict_a": "partially supported",
+    "outcomes_b": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "final": "partially supported",
+    "label": null,
+    "coverage_a": {
+      "gemma4:12b-it-q4_K_M": 0.96875,
+      "qwen3.5:9b-q4_K_M": 0.9166666666666666
+    }
+  },
+  "P2": {
+    "hypothesis": "H16",
+    "outcomes_a": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "verdict_a": "partially supported",
+    "outcomes_b": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "final": "partially supported",
+    "label": null,
+    "coverage_a": {
+      "gemma4:12b-it-q4_K_M": 0.96875,
+      "qwen3.5:9b-q4_K_M": 0.9166666666666666
+    }
+  },
+  "P3": {
+    "hypothesis": "H17",
+    "outcomes_a": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "verdict_a": "partially supported",
+    "outcomes_b": {
+      "gemma4:12b-it-q4_K_M": "support",
+      "qwen3.5:9b-q4_K_M": "measurement_problem"
+    },
+    "final": "partially supported",
+    "label": null,
+    "coverage_a": {
+      "gemma4:12b-it-q4_K_M": 0.96875,
+      "qwen3.5:9b-q4_K_M": 0.9166666666666666
+    }
+  }
+}

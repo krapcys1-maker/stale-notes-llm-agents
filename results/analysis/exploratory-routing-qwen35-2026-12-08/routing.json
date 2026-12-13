@@ -1,0 +1,75 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.118056,
+            0.1875
+          ],
+          "delta": 0.152778
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.107639,
+            0.027778
+          ],
+          "delta": -0.041667
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.069444,
+            0.024306
+          ],
+          "delta": -0.020833
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.565972,
+        "gate": 0.760417,
+        "oracle_unit": 0.902778,
+        "probe_reveal": 0.71875,
+        "visible_drop": 0.739583
+      },
+      "units": 288
+    },
+    "cohort_b": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.104167,
+            0.184028
+          ],
+          "delta": 0.145833
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.083333,
+            0.055556
+          ],
+          "delta": -0.013889
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.048611,
+            0.038194
+          ],
+          "delta": -0.006944
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.527778,
+        "gate": 0.6875,
+        "oracle_unit": 0.84375,
+        "probe_reveal": 0.673611,
+        "visible_drop": 0.680556
+      },
+      "units": 288
+    }
+  },
+  "exploratory": true,
+  "model": "qwen3.5:9b-q4_K_M",
+  "run": "results/raw/scomp-probe-newstruct-qwen35-20261206-v1"
+}

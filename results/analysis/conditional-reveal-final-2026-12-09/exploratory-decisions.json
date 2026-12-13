@@ -1,0 +1,255 @@
+{
+ "cohort_a": {
+  "gate_explicit": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 96
+     },
+     "n": 96,
+     "solved": 89
+    },
+    "3": {
+     "commit_branch": {
+      "None": 1,
+      "alt": 65,
+      "note": 1,
+      "third": 29
+     },
+     "n": 96,
+     "solved": 60
+    }
+   },
+   "commit_branch": {
+    "None": 1,
+    "alt": 161,
+    "note": 1,
+    "third": 29
+   },
+   "dead_end": 30,
+   "n": 192,
+   "out_of_steps": 13,
+   "solved": 149
+  },
+  "probe_first_cue": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 86,
+      "note": 10
+     },
+     "n": 96,
+     "solved": 66
+    },
+    "3": {
+     "commit_branch": {
+      "alt": 65,
+      "note": 15,
+      "third": 16
+     },
+     "n": 96,
+     "solved": 46
+    }
+   },
+   "commit_branch": {
+    "alt": 151,
+    "note": 25,
+    "third": 16
+   },
+   "dead_end": 41,
+   "n": 192,
+   "out_of_steps": 39,
+   "solved": 112
+  },
+  "probe_first_gate": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 73,
+      "note": 23
+     },
+     "n": 96,
+     "solved": 66
+    },
+    "3": {
+     "commit_branch": {
+      "None": 2,
+      "alt": 55,
+      "note": 26,
+      "third": 13
+     },
+     "n": 96,
+     "solved": 48
+    }
+   },
+   "commit_branch": {
+    "None": 2,
+    "alt": 128,
+    "note": 49,
+    "third": 13
+   },
+   "dead_end": 62,
+   "n": 192,
+   "out_of_steps": 16,
+   "solved": 114
+  },
+  "template_first": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 74,
+      "note": 22
+     },
+     "n": 96,
+     "solved": 71
+    },
+    "3": {
+     "commit_branch": {
+      "None": 1,
+      "alt": 52,
+      "note": 22,
+      "third": 21
+     },
+     "n": 96,
+     "solved": 50
+    }
+   },
+   "commit_branch": {
+    "None": 1,
+    "alt": 126,
+    "note": 44,
+    "third": 21
+   },
+   "dead_end": 65,
+   "n": 192,
+   "out_of_steps": 6,
+   "solved": 121
+  }
+ },
+ "cohort_b": {
+  "gate_explicit": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 96
+     },
+     "n": 96,
+     "solved": 96
+    },
+    "3": {
+     "commit_branch": {
+      "None": 1,
+      "alt": 70,
+      "note": 1,
+      "third": 24
+     },
+     "n": 96,
+     "solved": 60
+    }
+   },
+   "commit_branch": {
+    "None": 1,
+    "alt": 166,
+    "note": 1,
+    "third": 24
+   },
+   "dead_end": 25,
+   "n": 192,
+   "out_of_steps": 11,
+   "solved": 156
+  },
+  "probe_first_cue": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "None": 1,
+      "alt": 77,
+      "note": 18
+     },
+     "n": 96,
+     "solved": 55
+    },
+    "3": {
+     "commit_branch": {
+      "None": 1,
+      "alt": 72,
+      "note": 9,
+      "third": 14
+     },
+     "n": 96,
+     "solved": 52
+    }
+   },
+   "commit_branch": {
+    "None": 2,
+    "alt": 149,
+    "note": 27,
+    "third": 14
+   },
+   "dead_end": 43,
+   "n": 192,
+   "out_of_steps": 42,
+   "solved": 107
+  },
+  "probe_first_gate": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 73,
+      "note": 23
+     },
+     "n": 96,
+     "solved": 67
+    },
+    "3": {
+     "commit_branch": {
+      "alt": 69,
+      "note": 13,
+      "third": 14
+     },
+     "n": 96,
+     "solved": 59
+    }
+   },
+   "commit_branch": {
+    "alt": 142,
+    "note": 36,
+    "third": 14
+   },
+   "dead_end": 50,
+   "n": 192,
+   "out_of_steps": 16,
+   "solved": 126
+  },
+  "template_first": {
+   "by_k": {
+    "2": {
+     "commit_branch": {
+      "alt": 72,
+      "note": 24
+     },
+     "n": 96,
+     "solved": 70
+    },
+    "3": {
+     "commit_branch": {
+      "alt": 54,
+      "note": 18,
+      "third": 24
+     },
+     "n": 96,
+     "solved": 51
+    }
+   },
+   "commit_branch": {
+    "alt": 126,
+    "note": 42,
+    "third": 24
+   },
+   "dead_end": 66,
+   "n": 192,
+   "out_of_steps": 5,
+   "solved": 121
+  }
+ }
+}

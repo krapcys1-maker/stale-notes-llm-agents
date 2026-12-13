@@ -1,0 +1,20 @@
+# Stale notes and verification instructions in LLM agents
+
+> Companion repository of the preprint "Tested, Empty, Built Anyway" (Krzysztof Teodorowski, 2026; not peer reviewed). It studies whether telling an LLM
+> agent to verify a stored note protects it when the note has become stale and one early action cannot be undone.
+
+The evidence comes from one synthetic task family and a handful of models (Gemma 4 12B, Qwen3.5 9B, Claude Haiku; some comparisons with Gemma 4 31B).
+Registered and exploratory results are labelled as such. Estimates with the label measurement_problem failed a validity check.
+
+## Start here
+
+- [claims.json](https://github.com/krapcys1-maker/stale-notes-llm-agents/blob/main/claims.json): main claims with estimates, intervals, status, source file, cautions, and a list of what is not claimed
+- [README.md](https://github.com/krapcys1-maker/stale-notes-llm-agents/blob/main/README.md): question, findings, contents, names used in the preprint and in the code
+- [registry/hypotheses.yaml](https://github.com/krapcys1-maker/stale-notes-llm-agents/blob/main/registry/hypotheses.yaml): hypotheses with their status, including rejected and inconclusive ones
+
+## Details
+
+- [docs/protocols](https://github.com/krapcys1-maker/stale-notes-llm-agents/tree/main/docs/protocols): protocols and the analysis standard with the decision rules
+- [results/analysis](https://github.com/krapcys1-maker/stale-notes-llm-agents/tree/main/results/analysis): aggregate results in JSON and Markdown
+- [REPRODUCE.md](https://github.com/krapcys1-maker/stale-notes-llm-agents/blob/main/REPRODUCE.md): commands
+- [CITATION.cff](https://github.com/krapcys1-maker/stale-notes-llm-agents/blob/main/CITATION.cff): how to cite

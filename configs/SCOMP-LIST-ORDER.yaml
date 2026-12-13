@@ -1,0 +1,111 @@
+# Pre-registered configuration of SCOMP-LIST-ORDER, written before any data (D-057). Validated by
+# registry/schema/config.schema.json. Order of the listed alternatives, crossed within unit on fresh three-branch stale
+# units. A frozen config is never edited: write a new version.
+schema: 1
+id: SCOMP-LIST-ORDER
+status: frozen
+protocol: docs/protocols/SCOMP-LIST-ORDER.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-NEWSTRUCT-BUDGET, SCOMP-NEWSTRUCT-CONFIRM-LOCAL]
+hypotheses: [H24, H25]
+environment:
+  name: scomp-workshop-probe
+  version: "1"
+  generator: {path: scomp/envs/workshop_order.py, sha256: ea49d4121870620d46d124acbb6193921876f3d5f8b4abd09c21d79ea964abb6}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-LIST-ORDER.units.jsonl
+  sha256: 00fdf5d6ce7526cfcfbf23e0ca57c554354dd449c67929c1982ed83a8f0c024b
+  count: 192
+  design: >-
+    96 fresh three-branch families (new vocabulary, workshop_probe structure and simulator) x the 2 note-infeasible
+    states, in two balanced blocks of 48. Balanced within every block and depth: alphabetical order of the two other
+    step-1 products, alphabetical order of their raw items, visibility of the dead branch's item; within every block,
+    sorted position of the stored branch's item. Gemma 4 12B runs both blocks, Qwen3.5 9B block 1.
+cohorts:
+  - {id: order_cal, role: calibration, file: configs/units/SCOMP-LIST-ORDER.cal.units.jsonl, sha256: 7634545cb36220d9995cdeeac2e5b7c803c8b8537d244a829c14ef9c53809a94, count: 12,
+     design: "6 further families (2 per depth) x 2 states, used only by the calibration gate before the main run."}
+arms:
+  - {name: gate_explicit_vfirst, role: treatment, description: "SCOMP-NEWSTRUCT-BUDGET gate_explicit (generic check, PROBE-FIRST, the sentence naming the other first products, the stored procedure), the viable product named first. Treatment of O1."}
+  - {name: gate_explicit_vsecond, role: control, description: "The same text with the two product names exchanged: the viable product named second. Control of O1."}
+  - {name: symmetric_vfirst, role: treatment, description: "probe_first_symmetric (generic check + every branch's raw item), the viable branch's item before the other remaining one; the stored branch's item keeps its sorted position. Treatment of O2."}
+  - {name: symmetric_vsecond, role: control, description: "The same text with those two items exchanged. Control of O2."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-NEWSTRUCT-CONFIRM-LOCAL; the budget is printed (equal across a family's states)."
+seeds:
+  rule: "Ollama seed per call from (family, state, step) only, NEWSTRUCT's derivation (prefix scomp-probe-newstruct), identical across arms. Unit and arm order seeded with prefix scomp-list-order."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary of O1; local RTX 3060 (Ollama 127.0.0.1:11434). No symmetric arms (dropped first under the time limit, protocol section 6).",
+     params: {temperature: 0, num_ctx: 16384, num_predict: 1024, arms: [gate_explicit_vfirst, gate_explicit_vsecond], blocks: [1, 2]}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary of O1, and O2; local RTX 3060 (Ollama 127.0.0.1:11434); decoding as in SCOMP-NEWSTRUCT-CONFIRM-LOCAL, which ran it on an RTX 5090.",
+     params: {temperature: 0, num_ctx: 32768, num_predict: 4096, arms: [gate_explicit_vfirst, gate_explicit_vsecond, symmetric_vfirst, symmetric_vsecond], blocks: [1]}}
+runner:
+  argv: [python, -m, scomp.runners.list_order, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.list_order, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/vocab_note.py, sha256: b8208b3923c02eccd82aaf8f82c36bd7596e83b1d7303986d468508d640858be}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+    - {path: scomp/envs/workshop_transfer.py, sha256: dca544d2d424e5628e8b8c79926bceeb0741e1a11b87f7b4002fa9fd942a19a0}
+    - {path: scomp/envs/workshop_order.py, sha256: ea49d4121870620d46d124acbb6193921876f3d5f8b4abd09c21d79ea964abb6}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/conditional_reveal.py, sha256: bb414ae62ac38c2e7602b371d689ece6ff2a1103d00e600ad2c6d5c96efba543}
+    - {path: scomp/runners/newstruct_hard.py, sha256: 88028e70c52bbc7a48f50acf2ecba5110ba1f7582e577f5e5eafb0b92ad2433a}
+    - {path: scomp/runners/newstruct_budget.py, sha256: 77a25335b61cd19976e31a4c8a4ffc476bcc5ba04d71665b17b9bd5366b7aec2}
+    - {path: scomp/runners/list_order.py, sha256: db7e43c2644226d4a5bb1a852c8f8cc6d3c3a9e8cc3cef06ad6f860bebc54201}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/newstruct_budget.py, sha256: 9bf702bc5ad998abe16b1947d89450df93845be2e977a4f47b50dbea1b2c4a89}
+    - {path: analysis/validity_standard.py, sha256: 82a1b6e9a99db8f3a5ec2a64d0259f97df477ec769b20afefe98688e10650107}
+    - {path: analysis/list_order.py, sha256: 950795109c17f4f9894d717ec596b3ee13adf85d37ecc6c02b6a0d4f5554894c}
+budget:
+  max_steps: null
+  calibration: "No budget calibration: every episode has 2d + 11 steps (the generous level of SCOMP-NEWSTRUCT-BUDGET, where the association was seen). The calibration set only gates format failures, floor/ceiling and run time (protocol section 8)."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 12
+cost: {usd_max: 0, note: "Local models only on the owner's RTX 3060: no paid call."}
+compute:
+  episodes_per_model: 384
+  gpu_hours: 7.8
+  note: "Main run: Gemma 4 12B 192 units x 2 arms = 384 episodes (about 10 s each, 1.1 h); Qwen3.5 9B 96 units x 4 arms = 384 episodes (about 55 s each at 48 output tokens/s on the RTX 3060, 5.9 h). Calibration 24 + 48 episodes, about 0.8 h. Basis in protocol section 6."
+analysis:
+  script: analysis/list_order.py
+  primary:
+    - {id: O1, hypothesis: H24, treatment: gate_explicit_vfirst, control: gate_explicit_vsecond, cluster: family,
+       estimand: "Mean paired difference in the correct first irreversible commit over the stale three-branch units, per model",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "O2 symmetric_vfirst - symmetric_vsecond, correct first commit (Qwen3.5 9B)"
+    - "solved for O1 and O2"
+    - "O3 (exploratory) O1 - O2 (Qwen3.5 9B)"
+  multiplicity: "Holm over O1 x 2 models. O2 is a single secondary test (Qwen3.5 9B); O3 exploratory."
+  alpha: 0.05
+  min_effect: 0.10
+  reject_below: 0.10
+  decision:
+    measurement_problem: "a global validity check fails (infrastructure errors > 2%, context overflow > 1%, digest changed, design hash differs, fewer than 90 % complete families), or format or syntax turns > 5% of live turns in one of the two arms, or the two arms differ by more than 5 pp in the share of episodes with a format failure"
+    harm: "CI upper bound < 0"
+    reject: "CI upper bound < +0.10"
+    ceiling: "control rate > 0.90"
+    floor: "both rates < 0.10"
+    support: "Holm-adjusted p < 0.05 and estimate >= +0.10 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "ANALYSIS-STANDARD section 8 complete (analysis/validity_standard.py), including the 5 pp between-arm gap"
+    - "completeness: only complete families are analysed; below 90 % complete families every label is measurement_problem"
+notes: "H24 over the two models by ANALYSIS-STANDARD 4.2, provisional (one cohort, no replication, no stability re-draw: protocol section 11). H25 (symmetric list, Qwen3.5 9B): supported iff the CI of O2 lies inside (-10, +10) pp, rejected iff O2 is support, else inconclusive."

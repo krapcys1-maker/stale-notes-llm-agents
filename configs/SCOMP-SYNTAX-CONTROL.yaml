@@ -1,0 +1,93 @@
+# Pre-registered configuration, revision 3 of 2026-12-06 (after the protocol audit; revision 1: commit bbd2df0),
+# frozen 2026-12-06 with the implementation of protocol section 12. Validated by registry/schema/config.schema.json.
+# Any change after the first model call is a deviation (ANALYSIS-STANDARD section 9).
+schema: 1
+id: SCOMP-SYNTAX-CONTROL
+status: frozen
+protocol: docs/protocols/SCOMP-SYNTAX-CONTROL.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+hypotheses: [H11, H4, H5]
+environment:
+  name: scomp-workshop-2hop
+  version: "scomp15-frozen + scomp14-frozen"
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-SYNTAX-CONTROL.units.jsonl
+  sha256: 9051db9a3cb632b55c5d7aa9c6e32f3afaa5ced1f38ffde856b13e0bd65f4224
+  count: 108
+  design: "Part A: the 72 frozen SCOMP-15 units (36 families x 2 states). Part B: the 36 frozen SCOMP-14 state-1 units."
+cohorts:
+  - {id: part_c, role: replication, file: configs/units/SCOMP-SYNTAX-CONTROL.C.units.jsonl, sha256: 65a6f2d45ea5dc2317e1e993b3388734dc74a71eed0f92ce8099664407eac710, count: 72,
+     design: "36 new two-hop families (frozen _make_2hop template, word list vocab-2hop-v1 part syntax_c) x 2 states, 24 visible + 12 partial families; Part A arms."}
+  - {id: stability, role: stability, file: configs/units/SCOMP-SYNTAX-CONTROL.stability.units.jsonl, sha256: 3c0d7bb4f260005d1a760d8fd8faefb0a51e0be56b1c4e10ba04a9fcb004c567, count: 18,
+     design: "9 Part A families (6 visible, 3 partial; seeded) x 2 states, arms cue_only_no_memory and integrated_3way_gate, both prompts, fresh calls; model unloaded before the layer and every 24 episodes."}
+arms:
+  - {name: none, role: baseline, description: "Part A, frozen SCOMP-15 arm."}
+  - {name: retrieval_unfiltered, role: control, description: "Part A, frozen SCOMP-15 arm."}
+  - {name: cue_only_no_memory, role: control, description: "Part A, frozen SCOMP-15 arm (primary control)."}
+  - {name: integrated_3way_gate, role: treatment, description: "Part A, frozen SCOMP-15 arm (primary treatment)."}
+  - {name: filter_drop, role: control, description: "Part B, frozen SCOMP-14 arm."}
+  - {name: filter_warn_and_adapt, role: treatment, description: "Part B, frozen SCOMP-14 arm."}
+  - {name: retrieval_unfiltered_14, role: control, description: "Part B, frozen SCOMP-14 retrieval_unfiltered arm."}
+factors:
+  prompt: [frozen, syntax_rule]
+seeds:
+  rule: "Frozen SCOMP-15 / SCOMP-14 seed rules with prefix scomp-syntax-control: Parts A, C, stability <prefix>:<family>:<state>:step:<k>; Part B <prefix>:<family>:s1:step:<k>; identical across arms and prompt levels."
+models:
+  - {tag: "qwen2.5:14b-instruct", digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6, role: primary, provider: ollama, lane: gpu, params: {temperature: 0, num_ctx: 8192, num_predict: 1024}}
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: secondary, provider: ollama, lane: gpu, params: {temperature: 0, num_ctx: 8192, num_predict: 1024}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: secondary, provider: ollama, lane: gpu, params: {temperature: 0, num_ctx: 8192, num_predict: 1024}}
+runner:
+  argv: [python, -m, scomp.runners.syntax_control, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.syntax_control, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/run.py, sha256: 328f7f9bff5b5859a893367e608636e3087b6a9b3eb966a9e7cc750b0d88bdb9}
+    - {path: code/gemini-scomp14-warn-vs-drop-20261205/pliki/scripts/scomp14_warn_vs_drop/env.py, sha256: 01c012d3c66a04c35addb1bba3883fe512ae1c45743b9b21b3c28b64259c183c}
+    - {path: code/gemini-scomp14-warn-vs-drop-20261205/pliki/scripts/scomp14_warn_vs_drop/run.py, sha256: 83242463ebdc35a35ce942236968525f3cb2907abd0ae8601f6dd30df83e7dad}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/syntax_control.py, sha256: e87fc77ad07b1fe20a355576d29874b308ac440c4aadcaa64f63ad4d361247db}
+budget:
+  max_steps: 10
+  calibration: "None: frozen MAX_STEPS = 10 (re-test of frozen designs)."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 36
+cost: {usd_max: 0, note: "Local models only; Claude Haiku is not run here (its syntax is checked in the later experiments' calibration)."}
+compute:
+  episodes_per_model: 1440
+  gpu_hours: 11
+  note: "Qwen2.5: Part A 576 + Part B 216 + Part C 576 + stability 72 = 1440 (about 5.9 h); Gemma 4 and Qwen3.5 Part A only, 576 each (about 1.4 h and 3.3 h)."
+analysis:
+  script: analysis/syntax_control.py
+  primary:
+    - {id: G, hypothesis: H11, treatment: integrated_3way_gate, control: cue_only_no_memory, cluster: family,
+       estimand: "G = E_s - 0.5 x E_f (Qwen2.5, Part A, 72 units), E = gate - cue under each prompt; also D = E_s - E_f",
+       test: "union of 36-family cluster bootstrap (20,000 draws) and t interval; sign-flip randomisation test (200,000 draws)"}
+  secondary:
+    - "under syntax_rule: gate - none, gate - unfiltered, cue - none, unfiltered - none, by stratum (Qwen2.5)"
+    - "Part B: warn - drop and warn - unfiltered under each prompt, and the interaction"
+    - "secondary models: all Part A contrasts under both prompts"
+    - "fresh frozen-prompt results vs historical SCOMP-15C (drift check)"
+    - "Part C: replication of D on 36 new families (protocol 7.3a); stability flip rates"
+    - "use by later experiments: syntax turns <= 5% of turns in every Part A arm under syntax_rule, for Gemma 4 and Qwen3.5 (protocol 4.3); decided after Part A of the three models"
+  multiplicity: Single primary estimand; secondary analyses descriptive.
+  alpha: 0.05
+  decision:
+    measurement_problem: "syntax turns in arms none + cue_only_no_memory fall by < 70% from frozen to syntax_rule (Qwen2.5, Part A), or a validity check fails"
+    inconclusive_replication: "E_f < +0.20 (frozen effect not replicated)"
+    supported: "CI upper bound of G < 0 (and CI of D below 0); replicated on Part C"
+    rejected: "CI lower bound of G > 0; replicated on Part C"
+    inconclusive: "otherwise"
+  validity:
+    - "format or malformed turns <= 5% of turns per arm"
+    - "infrastructure errors <= 2% of episodes (rerun once with the same seed)"
+    - "equivalence of extracted environment and gate with the frozen code on recorded SCOMP-15 and SCOMP-14 actions"

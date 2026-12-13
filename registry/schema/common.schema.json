@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions for the AAMR-SCOMP research registry",
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "hypothesis_id": {"type": "string", "pattern": "^H\\d+[a-z]?$"},
+    "experiment_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "evidence_id": {"type": "string", "pattern": "^E-\\d{3,}$"},
+    "decision_id": {"type": "string", "pattern": "^D-\\d{3,}$"},
+    "relpath": {
+      "description": "Repository-relative POSIX path; no drive letters, no leading slash, no '..'.",
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"
+    },
+    "text": {"type": "string", "minLength": 1}
+  }
+}

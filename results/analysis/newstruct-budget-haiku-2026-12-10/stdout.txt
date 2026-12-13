@@ -1,0 +1,11 @@
+{
+  "hypotheses": {
+    "H18": "no primary model",
+    "H19": "no primary model",
+    "H20": "no primary model",
+    "H21": "partially_supported"
+  },
+  "readings": {
+    "claude-haiku-5-5": "decision_benefit (Claude Haiku, HARD H5 units, own Holm family)"
+  }
+}

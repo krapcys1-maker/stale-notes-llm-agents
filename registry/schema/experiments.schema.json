@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiments.schema.json",
+  "title": "Experiments registry",
+  "type": "object",
+  "required": ["schema", "experiments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "experiments": {"type": "array", "items": {"$ref": "#/$defs/experiment"}}
+  },
+  "$defs": {
+    "experiment": {
+      "type": "object",
+      "required": ["id", "question", "status", "verdict", "environment", "hypotheses", "frozen"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/experiment_id"},
+        "question": {"$ref": "common.schema.json#/$defs/text"},
+        "status": {"enum": ["planned", "running", "completed", "interrupted", "failed"]},
+        "verdict": {
+          "enum": ["positive", "negative", "inconclusive", "ceiling", "floor", "exploratory", "pilot", "calibration_failed", "measurement_problem", "pending"]
+        },
+        "environment": {"enum": ["scomp-workshop", "textcraft", "alfworld", "scienceworld", "other"]},
+        "hypotheses": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/hypothesis_id"}},
+        "frozen": {"type": "boolean", "description": "True for finished experiments; their data and code must not change."},
+        "date": {"$ref": "common.schema.json#/$defs/date"},
+        "models": {"type": "array", "items": {"type": "string"}},
+        "code": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "branch": {"type": "string"},
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+            "bundle": {"$ref": "common.schema.json#/$defs/relpath"}
+          }
+        },
+        "runs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/relpath"}},
+        "sources": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/relpath"}},
+        "results": {"type": "array", "items": {"$ref": "#/$defs/result"}},
+        "protocol": {"$ref": "common.schema.json#/$defs/relpath", "description": "Pre-registered protocol (planned experiments) or analysis protocol."},
+        "config": {"$ref": "common.schema.json#/$defs/relpath", "description": "configs/<id>.yaml for new experiments."},
+        "audit": {
+          "description": "Verdict of a later audit of this experiment; the original verdict above stays as recorded.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "verdict", "source", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "date": {"$ref": "common.schema.json#/$defs/date"},
+              "verdict": {"enum": ["confirmed", "partially_supported", "inconclusive", "confounded", "refuted"]},
+              "source": {"$ref": "common.schema.json#/$defs/relpath"},
+              "note": {"$ref": "common.schema.json#/$defs/text"}
+            }
+          }
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "result": {
+      "description": "One measured comparison. Numbers are citations: when 'source' is a JSON file and 'keys' is given, the validator checks them against it.",
+      "type": "object",
+      "required": ["label", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"$ref": "common.schema.json#/$defs/text"},
+        "source": {"$ref": "common.schema.json#/$defs/relpath"},
+        "control": {"type": "integer", "minimum": 0},
+        "treatment": {"type": "integer", "minimum": 0},
+        "n": {"type": "integer", "minimum": 1, "description": "Units per arm (paired comparisons)."},
+        "unit": {"enum": ["fraction", "pp"], "description": "Unit of delta and ci95; default fraction (0.181 = +18.1 pp)."},
+        "delta": {"type": "number"},
+        "ci95": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "cost_usd": {"type": "number", "minimum": 0},
+        "wins": {"type": "integer", "minimum": 0, "description": "Discordant pairs where only the treatment succeeded."},
+        "losses": {"type": "integer", "minimum": 0, "description": "Discordant pairs where only the control succeeded."},
+        "p": {"type": "number", "minimum": 0, "maximum": 1, "description": "Two-sided exact McNemar p (unadjusted)."},
+        "keys": {
+          "description": "Dotted paths into the source JSON for each value above, e.g. {control: primary.control, delta: contrasts.0.diff}.",
+          "type": "object",
+          "propertyNames": {"enum": ["control", "treatment", "n", "delta", "ci95", "cost_usd", "wins", "losses", "p"]},
+          "additionalProperties": {"type": "string"}
+        },
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

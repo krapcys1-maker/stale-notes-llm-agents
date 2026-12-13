@@ -1,0 +1,5 @@
+experiment,model,n,again,later,next_none,solved
+BUDGET,gemma4,45,2,32,0,0
+BUDGET,qwen35,27,10,21,0,0
+CONFIRM-LOCAL,gemma4,43,2,36,0,0
+CONFIRM-LOCAL,qwen35,38,15,34,0,0

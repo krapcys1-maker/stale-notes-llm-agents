@@ -1,0 +1,75 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.027778,
+            0.086806
+          ],
+          "delta": 0.055556
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.027778,
+            0.013889
+          ],
+          "delta": -0.006944
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.013889,
+            0.013889
+          ],
+          "delta": 0.0
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.840278,
+        "gate": 0.902778,
+        "oracle_unit": 0.927083,
+        "probe_reveal": 0.895833,
+        "visible_drop": 0.902778
+      },
+      "units": 288
+    },
+    "cohort_b": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.059028,
+            0.121528
+          ],
+          "delta": 0.090278
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.024306,
+            0.034722
+          ],
+          "delta": 0.003472
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.017361,
+            0.010417
+          ],
+          "delta": -0.003472
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.847222,
+        "gate": 0.934028,
+        "oracle_unit": 0.965278,
+        "probe_reveal": 0.9375,
+        "visible_drop": 0.930556
+      },
+      "units": 288
+    }
+  },
+  "exploratory": true,
+  "model": "claude-haiku-5-5",
+  "run": "results/raw/scomp-probe-newstruct-haiku-20261206-v1"
+}

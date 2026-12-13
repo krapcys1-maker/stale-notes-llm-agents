@@ -1,0 +1,142 @@
+# Pre-registered configuration, FROZEN 2026-12-09, revision 1, written before any data (D-050; revision 1: Claude Haiku
+# part G on the HARD H5 units and the generic_check_own_note arm, D-051). Validated by
+# registry/schema/config.schema.json. Frozen after two independent reviews (protocol section 11): the hashes of the
+# files new in this experiment filled, the model digests read on both Ollama lanes (local RTX 3060 and the rented box)
+# and equal to the pins below; a frozen config is never edited. Units, environment, system prompt, seeds and the NEWSTRUCT / CONDITIONAL-REVEAL arm texts are reused
+# unchanged (pinned below with the hashes of their frozen versions); s_cal is each model's NEWSTRUCT calibrated s.
+schema: 1
+id: SCOMP-NEWSTRUCT-BUDGET
+status: frozen
+protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-PROBE-NEWSTRUCT, SCOMP-CONDITIONAL-REVEAL]
+hypotheses: [H18, H19, H20, H21]
+environment:
+  name: scomp-workshop-probe
+  version: "1"
+  generator: {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-PROBE-NEWSTRUCT.A.units.jsonl
+  sha256: 2e7fea22d9056dcaf8cca092dd95741c6de2d81a707a72beacd07772c158ad69
+  count: 288
+  design: >-
+    NEWSTRUCT cohort A, unchanged: 96 families x 3 states (feasible, infeasible_visible, infeasible_unknown); r_n
+    unknown in every state, its draw succeeds iff feasible. Crossed with a budget factor of two levels, each equal
+    across a family's three states (protocol section 3): cal = 2d + 3 + s_cal (a stale unit keeps its frozen NEWSTRUCT
+    budget), gen = 2d + 3 + 8. Part C runs the core arms at both levels, part M the mechanism arms at gen only.
+    The local models run this file.
+cohorts:
+  - {id: hard_h5, role: confirmatory, file: configs/units/SCOMP-NEWSTRUCT-HARD.H5.A.units.jsonl, sha256: 7afa9d39388a39e2aa01f6bf5dfaf8262b829fde09eda0a21c595f5d7fd6eec6, count: 288,
+     design: "SCOMP-NEWSTRUCT-HARD level H5 cohort A, unchanged (k 5-6, d 9-11, 2 unknown dead branches, 4 decoys). Claude Haiku only, part G (generous level only; its calibrated level is the SCOMP-NEWSTRUCT-HARD part-H run on the same units and arms), on the first m families per (k, d) cell of a seeded order (prefix scomp-newstruct-budget:haiku-families), m sized at freeze to the cap left (protocol 6.2). L_max = 2d + 5; gen = 2d + 5 + 8 (31 / 33 / 35). Claude Haiku's units come from the SCOMP-NEWSTRUCT-HARD generator (scomp/envs/workshop_hard.py, version workshop-hard-v1, pinned below); the simulator is the same frozen scomp.envs.workshop_2hop.WorkshopEnv."}
+arms:
+  - {name: none, role: baseline, description: "No instruction, no memory (NEWSTRUCT's none, identical text). Reference line of every table; the control of B1, B2 and B4. Parent of reveal_none. Part C, both levels."}
+  - {name: generic_check, role: baseline, description: "Generic check instruction only (NEWSTRUCT, identical text); the comparator of the registered NEWSTRUCT gain, used in B3. Part C, both levels."}
+  - {name: probe_first_cue, role: control, description: "Generic check + PROBE-FIRST directive, no procedure (NEWSTRUCT, identical text). Parent of reveal_own. Part C, both levels."}
+  - {name: probe_first_gate, role: treatment, description: "SCOMP package: generic check + directive + the stored procedure (NEWSTRUCT, identical text). Treatment of B1-B3. Part C, both levels."}
+  - {name: reveal_own, role: treatment, description: "CONDITIONAL-REVEAL fork, unchanged: probe_first_cue's episode replayed to the first valid draw of r_n, then the stored procedure revealed; a copy of the parent without a trigger (every stale unit). Treatment of B4. Part C, both levels."}
+  - {name: reveal_none, role: treatment, description: "The same fork with parent none: the stored procedure appears only after the agent's own valid draw of r_n, with no directive before it; a copy of none without a trigger. Part C, both levels."}
+  - {name: gate_explicit, role: treatment, description: "CONDITIONAL-REVEAL protocol 3.4, unchanged: probe_first_gate + the branch-explicit sentence after the directive. Part M, generous level."}
+  - {name: cue_explicit, role: control, description: "gate_explicit without the procedure block: generic check + directive + branch-explicit sentence. Part M, generous level."}
+  - {name: probe_first_symmetric, role: control, description: "Generic check + a memory-free directive naming every branch's raw item, sorted (protocol 4.2); tests whether naming only r_n primes the dead branch. Part M, generous level."}
+  - {name: generic_check_own_note, role: treatment, description: "NEWSTRUCT arm, unchanged: generic check + the stored procedure, no directive. Stale-note harm against generic_check (S10, S11). Part M, generous level (revision 1)."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-PROBE-NEWSTRUCT; the budget stays printed (equal across states, protocol section 3)."
+seeds:
+  rule: "Ollama seed per call from (family, state, step) only, NEWSTRUCT's derivation (prefix scomp-probe-newstruct), identical across arms and budget levels; forks keep the parent's recorded answers up to the trigger and use the same per-step seeds after it. Unit and cell order seeded with prefix scomp-newstruct-budget."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary; s_cal = 2 from its NEWSTRUCT calibration (admitted); parts C and M; rented RTX 5090 lane (D-039, D-041) or the local RTX 3060 when free",
+     params: {temperature: 0, num_ctx: 16384, num_predict: 1024, budget_s: 2, parts: [C, M], calibration: results/raw/scomp-probe-newstruct-cal-gemma4-20261206-v2}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary; s_cal = 2 from its NEWSTRUCT calibration (admitted); parts C and M; local RTX 3060; num_predict 4096 and num_ctx 32768 so truncation and the context limit stop being confounds (protocol section 6)",
+     params: {temperature: 0, num_ctx: 32768, num_predict: 4096, budget_s: 2, parts: [C, M], calibration: results/raw/scomp-probe-newstruct-cal-qwen35-20261206-v2}}
+  - {tag: "claude-haiku-5-5", digest: null, role: secondary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "D-048 and SCOMP-NEWSTRUCT-HARD revision 3 (owner, 2026-12-09): the Haiku budget is one cap of 67.04 USD shared with SCOMP-NEWSTRUCT-HARD, whose part-H run (all seven part-A arms at H5/s1, all 96 cohort-A families) is Haiku's calibrated level; this experiment runs part G only, the generous state-equalised level on the same units and arms (paired by unit), with what the cap leaves after that run (about 17 USD expected). HARD H5 units (Haiku is at ceiling on the NEWSTRUCT units); its own Holm family and hypothesis H21; calls are launched by the coordinating session",
+     params: {thinking: adaptive, effort: medium, max_tokens: 2048, output: json_schema, max_in_flight: 4, units: hard_h5,
+              budget_s: 1, parts: [G], calibration: results/raw/scomp-newstruct-hard-cal-haiku-20261208-v1, usd_max: 67.04, est_usd_per_episode: 0.025,
+              note: "D-012 settings as in the SCOMP-PROBE-NEWSTRUCT and SCOMP-NEWSTRUCT-HARD entries (frozen SCOMP-16 Haiku runner, lab.HaikuChat); no temperature or seed. usd_max is the cap shared with SCOMP-NEWSTRUCT-HARD revision 3 (its cost.usd_max must be equal); freeze and the lab form subtract the HARD calibration ledger, the HARD part-H run's ledger (--hard-run, finished) and every --spend-dir ledger. The family subset is sized at freeze from the part-H run's cost (protocol 6.2). est_usd_per_episode is the cap check's prior until this run's ledger has data."}}
+runner:
+  argv: [python, -m, scomp.runners.newstruct_budget, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.newstruct_budget, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR, ANTHROPIC_API_KEY]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/envs/workshop_hard.py, sha256: 20b97c5326228df9090132bc16f8c4db2d7d524aa51ecb8ccac7e5adfcefb66e}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/conditional_reveal.py, sha256: bb414ae62ac38c2e7602b371d689ece6ff2a1103d00e600ad2c6d5c96efba543}
+    - {path: scomp/runners/newstruct_hard.py, sha256: 88028e70c52bbc7a48f50acf2ecba5110ba1f7582e577f5e5eafb0b92ad2433a}
+    - {path: scomp/runners/newstruct_budget.py, sha256: 77a25335b61cd19976e31a4c8a4ffc476bcc5ba04d71665b17b9bd5366b7aec2}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/newstruct_budget.py, sha256: 9bf702bc5ad998abe16b1947d89450df93845be2e977a4f47b50dbea1b2c4a89}
+budget:
+  max_steps: null
+  calibration: "No calibration run: cal = 2d + 3 + s_cal with each model's NEWSTRUCT calibrated s (params.budget_s, checked against the cited calibration.json at freeze); gen = 2d + 3 + 8. Both equal across a family's states; `calibrate` only records the levels (no model call)."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 60
+cost: {usd_max: 67.04, note: "Claude Haiku only: 67.04 USD is the Haiku cap shared with SCOMP-NEWSTRUCT-HARD revision 3, not this experiment's spend. This experiment's Haiku ledger may spend what is left after the HARD calibration and the HARD part-H run (about 17 USD expected; lab.SpendLedger, checked before each unit and on every reserve). The local models make no paid call; rented GPU hours come from the D-039 cap."}
+compute:
+  episodes_per_model: 4608
+  gpu_hours: 22
+  note: "Records per local model: part C 288 x (4 full arms + 2 forks) x 2 levels = 3456, part M 288 x 4 = 1152 (4608). Model calls: 2304 + 1152 full episodes plus at most 384 partial forked episodes (feasible units with a trigger), about 45.6k model calls. Estimated (protocol section 10): Gemma 4 12B about 22 h on the RTX 5090 (about 13 h on the RTX 3060); Qwen3.5 about 37-58 h on the RTX 3060 (part C alone 25-39 h). Claude Haiku (part G only): per family 3 units x (7 arms + 2 forks) = 27 records (21 full episodes, 2 partial forks, 4 copies); families sized at freeze to the cap left (expected m = 5: 30 families, 810 records, about 14.2 USD; protocol 6.2)."
+analysis:
+  script: analysis/newstruct_budget.py
+  primary:
+    - {id: B1, hypothesis: H18, treatment: probe_first_gate, control: none, cluster: family,
+       estimand: "Mean paired difference in the correct first irreversible commit over the 192 cohort-A note-infeasible units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: B2, hypothesis: H18, treatment: probe_first_gate, control: none, cluster: family,
+       estimand: "Mean paired difference in solved over the 192 note-infeasible units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: B3, hypothesis: H19, treatment: probe_first_gate, control: generic_check, cluster: family,
+       estimand: "Budget interaction over the 192 note-infeasible units: mean of (gate - generic_check)_cal - (gate - generic_check)_gen in solved",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+    - {id: B4, hypothesis: H20, treatment: reveal_own, control: none, cluster: family,
+       estimand: "Mean paired difference in solved over all 288 cohort-A units, generous level",
+       test: "sign-flip randomisation test on family sums; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "S1 gate_explicit - cue_explicit, correct commit, stale, gen"
+    - "S2 gate_explicit - cue_explicit, solved, stale, gen"
+    - "S3 cue_explicit - none, correct commit, stale, gen"
+    - "S4 probe_first_cue - probe_first_symmetric, capture, stale, gen"
+    - "S5 probe_first_gate - probe_first_cue, solved, stale, gen"
+    - "S6 probe_first_gate - generic_check, correct commit, stale, gen"
+    - "S7 reveal_own - probe_first_gate, solved, all, gen"
+    - "S8 reveal_none - none, solved, all, gen"
+    - "S9 probe_first_gate - none, solved, feasible, gen"
+    - "S10 generic_check_own_note - generic_check, correct commit, stale, gen (stale-note harm on the decision)"
+    - "S11 generic_check_own_note - generic_check, solved, stale, gen (stale-note harm)"
+    - "descriptive: outcome composition (solved / out of steps / dead end), correct commit, commit branch, capture after a failed probe, steps to success, solved at the calibrated level, k split of the part-M arms, primaries split by state; none first in every table; bridge to the frozen NEWSTRUCT runs at cal"
+  multiplicity: "Holm over B1-B4 per primary model, and within Claude Haiku over its own B1-B4 (H21); Holm over the secondaries present in the analysed parts separately (S1-S11 with part M; exploratory, no verdict)."
+  alpha: 0.05
+  min_effect: 0.05
+  reject_below: 0.05
+  decision:
+    measurement_problem: "a validity check fails (infrastructure errors > 2%, fork integrity, format or syntax turns > 5% in an arm x level, context overflow > 1% of live turns, digest changed)"
+    harm: "CI upper bound < 0 (B3: reverse, the gain grows with the budget)"
+    reject: "CI upper bound < +0.05"
+    ceiling: "control rate > 0.95 (B1, B2, B4; blocks support only)"
+    floor: "both rates < 0.10 (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and estimate >= +0.05 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "infrastructure errors <= 2% of the model-calling episodes (each rerun once with the same seed); forks of an errored parent are derived records, reported separately"
+    - "fork integrity: replayed turns equal the parent's up to the trigger; reveals only in feasible units; copies equal their parent"
+    - "format turns <= 5% and syntax turns <= 5% of live turns in every arm x level"
+    - "context overflow (prompt + output tokens >= num_ctx - 16) <= 1% of live turns (local models; the API model has no num_ctx)"
+    - "model digest unchanged during the run (local models); the run's freeze.json design hash equals a fresh verify_design(); lane recorded"
+    - "generous-budget binding flag (not a validity failure): > 10% of the stale episodes of a part-C arm at gen end out of steps with the goal reachable"
+notes: "Per-model reading from B1-B3: decision_benefit (B1 and B2 support), execution_benefit (B2 support, B1 reject or harm), step_economy (B3 support, B1 and B2 reject or harm), no_benefit (B1 and B2 reject or harm, B3 not support), else inconclusive (protocol 7.1). Hypotheses H18-H20 over the two primary models: supported = support in both, partially_supported = support in one and reject in none, rejected = reject or harm in both, else inconclusive; no cohort B. H21 from Claude Haiku alone (one model, exploratory): supported iff its B1 and B2 support, rejected iff B1 or B2 is reject or harm. Optional Mistral Small 3.2 (local Ollama only) joins only by a config revision before the freeze (protocol section 6)."

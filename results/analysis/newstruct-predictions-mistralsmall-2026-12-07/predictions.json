@@ -1,0 +1,185 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "X1": {
+        "ci95": [
+          -0.328125,
+          0.171875
+        ],
+        "estimate": -0.078125,
+        "families": 64,
+        "label": "inconclusive",
+        "p": 0.6305369463053695,
+        "p_holm": 1.0,
+        "predicted_sign": "-",
+        "test": "depth-label permutation (d=5 vs d=3 families)"
+      },
+      "X1_slope_supplementary": -0.0390625,
+      "X2": {
+        "ci95": [
+          0.109375,
+          0.3177083333333333
+        ],
+        "estimate": 0.21354166666666666,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "+"
+      },
+      "X3": {
+        "ci95": [
+          -0.07291666666666667,
+          0.15625
+        ],
+        "estimate": 0.041666666666666664,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.5826417358264173,
+        "p_holm": 1.0,
+        "predicted_sign": "-"
+      },
+      "X3b": {
+        "ci95": [
+          -0.3020833333333333,
+          -0.0625
+        ],
+        "estimate": -0.17708333333333334,
+        "families": 96,
+        "label": "consistent",
+        "p": 0.0071992800719928,
+        "p_holm": 0.035996400359964,
+        "predicted_sign": "-"
+      },
+      "X4a": {
+        "ci95": [
+          -0.3333333333333333,
+          -0.15104166666666666
+        ],
+        "estimate": -0.23958333333333334,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X4b": {
+        "ci95": [
+          -1.5421052631578946,
+          -0.8473684210526315
+        ],
+        "estimate": -1.1894736842105262,
+        "families": 95,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X5": {
+        "ci95": [
+          -0.03610625365207846,
+          0.22032515380950965
+        ],
+        "estimate": 0.09339407744874716,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.1454854514548545,
+        "p_holm": 0.581941805819418,
+        "predicted_sign": "+",
+        "test": "permutation of p within depth strata"
+      }
+    },
+    "cohort_b": {
+      "X1": {
+        "ci95": [
+          -0.28125,
+          0.1875
+        ],
+        "estimate": -0.046875,
+        "families": 64,
+        "label": "inconclusive",
+        "p": 0.808019198080192,
+        "p_holm": 1.0,
+        "predicted_sign": "-",
+        "test": "depth-label permutation (d=5 vs d=3 families)"
+      },
+      "X1_slope_supplementary": -0.023437499999999997,
+      "X2": {
+        "ci95": [
+          0.09375,
+          0.2916666666666667
+        ],
+        "estimate": 0.19270833333333334,
+        "families": 96,
+        "label": "consistent",
+        "p": 0.0008999100089991,
+        "p_holm": 0.0053994600539946005,
+        "predicted_sign": "+"
+      },
+      "X3": {
+        "ci95": [
+          -0.10416666666666667,
+          0.14583333333333334
+        ],
+        "estimate": 0.020833333333333332,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.8702129787021298,
+        "p_holm": 1.0,
+        "predicted_sign": "-"
+      },
+      "X3b": {
+        "ci95": [
+          -0.2708333333333333,
+          -0.041666666666666664
+        ],
+        "estimate": -0.15625,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.019598040195980403,
+        "p_holm": 0.09799020097990202,
+        "predicted_sign": "-"
+      },
+      "X4a": {
+        "ci95": [
+          -0.3854166666666667,
+          -0.1875
+        ],
+        "estimate": -0.2864583333333333,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X4b": {
+        "ci95": [
+          -1.763157894736842,
+          -0.9842105263157894
+        ],
+        "estimate": -1.368421052631579,
+        "families": 95,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X5": {
+        "ci95": [
+          0.008765318346750837,
+          0.22586432377998822
+        ],
+        "estimate": 0.12095605987445679,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.0674932506749325,
+        "p_holm": 0.26997300269973,
+        "predicted_sign": "+",
+        "test": "permutation of p within depth strata"
+      }
+    }
+  },
+  "exploratory": true,
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "run": "results/raw/scomp-probe-newstruct-mistralsmall-20261206-v1"
+}

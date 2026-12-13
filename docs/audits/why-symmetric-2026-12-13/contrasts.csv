@@ -1,0 +1,91 @@
+experiment,model,treatment,control,units,n,diff,lo,hi
+BUDGET,gemma4,probe_first_gate,none,all stale,192,-12.5,-20.3125,-4.6875
+BUDGET,gemma4,probe_first_gate,none,infeasible_visible,96,-13.541667,-25.0,-3.125
+BUDGET,gemma4,probe_first_gate,none,infeasible_unknown,96,-11.458333,-20.833333,-2.083333
+BUDGET,gemma4,probe_first_gate,generic_check_own_note,all stale,192,15.104167,6.770833,23.4375
+BUDGET,gemma4,probe_first_gate,generic_check_own_note,infeasible_visible,96,14.583333,4.166667,25.0
+BUDGET,gemma4,probe_first_gate,generic_check_own_note,infeasible_unknown,96,15.625,4.166667,27.083333
+BUDGET,gemma4,generic_check_own_note,none,all stale,192,-27.604167,-35.9375,-18.75
+BUDGET,gemma4,generic_check_own_note,none,infeasible_visible,96,-28.125,-39.583333,-16.666667
+BUDGET,gemma4,generic_check_own_note,none,infeasible_unknown,96,-27.083333,-38.541667,-15.625
+BUDGET,gemma4,generic_check_own_note,generic_check,all stale,192,-29.166667,-38.020833,-20.3125
+BUDGET,gemma4,generic_check_own_note,generic_check,infeasible_visible,96,-29.166667,-39.583333,-18.75
+BUDGET,gemma4,generic_check_own_note,generic_check,infeasible_unknown,96,-29.166667,-40.625,-17.708333
+BUDGET,gemma4,probe_first_cue,none,all stale,192,-3.125,-8.854167,3.125
+BUDGET,gemma4,probe_first_cue,none,infeasible_visible,96,-4.166667,-14.583333,6.25
+BUDGET,gemma4,probe_first_cue,none,infeasible_unknown,96,-2.083333,-11.458333,7.291667
+BUDGET,gemma4,probe_first_gate,probe_first_cue,all stale,192,-9.375,-16.666667,-2.083333
+BUDGET,gemma4,probe_first_gate,probe_first_cue,infeasible_visible,96,-9.375,-20.833333,1.041667
+BUDGET,gemma4,probe_first_gate,probe_first_cue,infeasible_unknown,96,-9.375,-18.75,0.0
+BUDGET,gemma4,probe_first_symmetric,generic_check,all stale,192,12.5,6.770833,18.75
+BUDGET,gemma4,probe_first_symmetric,generic_check,infeasible_visible,96,16.666667,9.375,25.0
+BUDGET,gemma4,probe_first_symmetric,generic_check,infeasible_unknown,96,8.333333,0.0,16.666667
+BUDGET,gemma4,probe_first_symmetric,none,all stale,192,14.0625,8.333333,20.3125
+BUDGET,gemma4,probe_first_symmetric,none,infeasible_visible,96,17.708333,9.375,26.041667
+BUDGET,gemma4,probe_first_symmetric,none,infeasible_unknown,96,10.416667,2.083333,18.75
+BUDGET,gemma4,gate_explicit,probe_first_gate,all stale,192,13.541667,4.6875,22.395833
+BUDGET,gemma4,gate_explicit,probe_first_gate,infeasible_visible,96,16.666667,5.208333,28.125
+BUDGET,gemma4,gate_explicit,probe_first_gate,infeasible_unknown,96,10.416667,1.041667,19.791667
+BUDGET,qwen35,probe_first_gate,none,all stale,192,-16.666667,-23.958333,-9.895833
+BUDGET,qwen35,probe_first_gate,none,infeasible_visible,96,-14.583333,-23.958333,-5.208333
+BUDGET,qwen35,probe_first_gate,none,infeasible_unknown,96,-18.75,-28.125,-10.416667
+BUDGET,qwen35,probe_first_gate,generic_check_own_note,all stale,192,1.041667,-7.291667,8.854167
+BUDGET,qwen35,probe_first_gate,generic_check_own_note,infeasible_visible,96,5.208333,-5.208333,15.625
+BUDGET,qwen35,probe_first_gate,generic_check_own_note,infeasible_unknown,96,-3.125,-14.583333,8.333333
+BUDGET,qwen35,generic_check_own_note,none,all stale,192,-17.708333,-25.0,-10.416667
+BUDGET,qwen35,generic_check_own_note,none,infeasible_visible,96,-19.791667,-30.208333,-9.375
+BUDGET,qwen35,generic_check_own_note,none,infeasible_unknown,96,-15.625,-25.0,-6.25
+BUDGET,qwen35,generic_check_own_note,generic_check,all stale,192,-10.416667,-18.229167,-2.604167
+BUDGET,qwen35,generic_check_own_note,generic_check,infeasible_visible,96,-15.625,-27.083333,-4.166667
+BUDGET,qwen35,generic_check_own_note,generic_check,infeasible_unknown,96,-5.208333,-16.666667,6.25
+BUDGET,qwen35,probe_first_cue,none,all stale,192,-9.375,-16.145833,-2.604167
+BUDGET,qwen35,probe_first_cue,none,infeasible_visible,96,-9.375,-18.75,0.0
+BUDGET,qwen35,probe_first_cue,none,infeasible_unknown,96,-9.375,-18.75,-1.041667
+BUDGET,qwen35,probe_first_gate,probe_first_cue,all stale,192,-7.291667,-16.666667,2.083333
+BUDGET,qwen35,probe_first_gate,probe_first_cue,infeasible_visible,96,-5.208333,-16.666667,6.25
+BUDGET,qwen35,probe_first_gate,probe_first_cue,infeasible_unknown,96,-9.375,-21.875,2.083333
+BUDGET,qwen35,probe_first_symmetric,generic_check,all stale,192,5.729167,-0.520833,11.979167
+BUDGET,qwen35,probe_first_symmetric,generic_check,infeasible_visible,96,4.166667,-4.166667,12.5
+BUDGET,qwen35,probe_first_symmetric,generic_check,infeasible_unknown,96,7.291667,-2.083333,16.666667
+BUDGET,qwen35,probe_first_symmetric,none,all stale,192,-1.5625,-7.291667,3.645833
+BUDGET,qwen35,probe_first_symmetric,none,infeasible_visible,96,0.0,-7.291667,7.291667
+BUDGET,qwen35,probe_first_symmetric,none,infeasible_unknown,96,-3.125,-10.416667,4.166667
+BUDGET,qwen35,gate_explicit,probe_first_gate,all stale,192,-2.083333,-11.458333,7.291667
+BUDGET,qwen35,gate_explicit,probe_first_gate,infeasible_visible,96,-4.166667,-15.625,7.291667
+BUDGET,qwen35,gate_explicit,probe_first_gate,infeasible_unknown,96,0.0,-10.416667,11.458333
+CONFIRM-LOCAL,gemma4,probe_first_gate,none,all stale,192,-14.0625,-22.916667,-5.729167
+CONFIRM-LOCAL,gemma4,probe_first_gate,none,infeasible_visible,96,-18.75,-29.166667,-8.333333
+CONFIRM-LOCAL,gemma4,probe_first_gate,none,infeasible_unknown,96,-9.375,-19.791667,1.041667
+CONFIRM-LOCAL,gemma4,probe_first_gate,generic_check_own_note,all stale,192,27.083333,17.708333,36.458333
+CONFIRM-LOCAL,gemma4,probe_first_gate,generic_check_own_note,infeasible_visible,96,25.0,12.5,37.5
+CONFIRM-LOCAL,gemma4,probe_first_gate,generic_check_own_note,infeasible_unknown,96,29.166667,17.708333,40.625
+CONFIRM-LOCAL,gemma4,generic_check_own_note,none,all stale,192,-41.145833,-50.0,-32.291667
+CONFIRM-LOCAL,gemma4,generic_check_own_note,none,infeasible_visible,96,-43.75,-55.208333,-32.291667
+CONFIRM-LOCAL,gemma4,generic_check_own_note,none,infeasible_unknown,96,-38.541667,-51.041667,-26.041667
+CONFIRM-LOCAL,gemma4,generic_check_own_note,generic_check,all stale,192,-47.395833,-56.25,-38.541667
+CONFIRM-LOCAL,gemma4,generic_check_own_note,generic_check,infeasible_visible,96,-51.041667,-61.458333,-39.583333
+CONFIRM-LOCAL,gemma4,generic_check_own_note,generic_check,infeasible_unknown,96,-43.75,-55.208333,-32.291667
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,generic_check,all stale,192,6.25,1.5625,11.458333
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,generic_check,infeasible_visible,96,9.375,3.125,16.666667
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,generic_check,infeasible_unknown,96,3.125,-5.208333,11.458333
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,none,all stale,192,12.5,6.25,18.75
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,none,infeasible_visible,96,16.666667,9.375,25.0
+CONFIRM-LOCAL,gemma4,probe_first_symmetric,none,infeasible_unknown,96,8.333333,-1.041667,17.708333
+CONFIRM-LOCAL,qwen35,probe_first_gate,none,all stale,192,-17.708333,-26.041667,-8.854167
+CONFIRM-LOCAL,qwen35,probe_first_gate,none,infeasible_visible,96,-18.75,-31.25,-6.25
+CONFIRM-LOCAL,qwen35,probe_first_gate,none,infeasible_unknown,96,-16.666667,-26.041667,-7.291667
+CONFIRM-LOCAL,qwen35,probe_first_gate,generic_check_own_note,all stale,192,-9.375,-18.75,0.0
+CONFIRM-LOCAL,qwen35,probe_first_gate,generic_check_own_note,infeasible_visible,96,-8.333333,-20.833333,4.166667
+CONFIRM-LOCAL,qwen35,probe_first_gate,generic_check_own_note,infeasible_unknown,96,-10.416667,-21.875,1.041667
+CONFIRM-LOCAL,qwen35,generic_check_own_note,none,all stale,192,-8.333333,-15.104167,-1.5625
+CONFIRM-LOCAL,qwen35,generic_check_own_note,none,infeasible_visible,96,-10.416667,-21.875,1.041667
+CONFIRM-LOCAL,qwen35,generic_check_own_note,none,infeasible_unknown,96,-6.25,-14.583333,2.083333
+CONFIRM-LOCAL,qwen35,generic_check_own_note,generic_check,all stale,192,-11.458333,-18.75,-4.6875
+CONFIRM-LOCAL,qwen35,generic_check_own_note,generic_check,infeasible_visible,96,-12.5,-22.916667,-2.083333
+CONFIRM-LOCAL,qwen35,generic_check_own_note,generic_check,infeasible_unknown,96,-10.416667,-20.833333,0.0
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,generic_check,all stale,192,0.520833,-5.729167,6.25
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,generic_check,infeasible_visible,96,1.041667,-7.291667,9.375
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,generic_check,infeasible_unknown,96,0.0,-8.333333,8.333333
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,none,all stale,192,3.645833,-3.125,10.416667
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,none,infeasible_visible,96,3.125,-6.25,12.5
+CONFIRM-LOCAL,qwen35,probe_first_symmetric,none,infeasible_unknown,96,4.166667,-4.166667,12.5

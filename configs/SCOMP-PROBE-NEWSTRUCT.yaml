@@ -1,0 +1,181 @@
+# Pre-registered configuration (draft, revision 3 of 2026-12-06, after the protocol audit; earlier revisions are in
+# Git history, revision 1: commit bbd2df0). Validated by registry/schema/config.schema.json. Draft = design fixed,
+# not runnable: hashes and digests are filled at freeze (protocol section 9), after which the file is never edited.
+# Implementation of protocol 9.1-9.3 (2026-12-06): units files generated and hashed; pins hold the current hashes and
+# are refreshed at freeze; model tags are the exact Ollama builds of SCOMP-SYNTAX-CONTROL; per-model budget_s is filled
+# from calibration (protocol 3.4); prompt.syntax_decision is filled from SCOMP-SYNTAX-CONTROL section 4.3. Fix round
+# after an independent review (2026-12-06, before any model call): L*_safe from the simulated non-clairvoyant safe
+# policy (2d+2 note feasible, 2d+3 note infeasible), units files regenerated; protocol section 12 records the rules.
+# Shared layer (2026-12-06, before any model call): the provider, execution, calibration and analysis code moved
+# without a change of behaviour into scomp/runners/lab.py and analysis/lab_analysis.py (shared with
+# SCOMP-NOTE-CONTROL); pinned below, the runner and analysis hashes refreshed.
+# Decision D-018 (2026-12-06, before any data of that model): Mistral Nemo through OpenRouter (provider pinned to
+# DeepInfra fp8) as a conditional primary on the API lane, own cap params.usd_max = 5 USD; provider code in
+# scomp/runners/openrouter.py (pinned). Every NEWSTRUCT model is calibrated on this code (new -v2 directories).
+# Decision D-020 (2026-12-06): Nemo was not admitted (floor); Mistral Small 3.2 through OpenRouter (DeepInfra fp8)
+# replaces it as a conditional primary. The 5 USD OpenRouter cap is shared: the Nemo calibration ledger is passed
+# with --spend-dir to Small's calibrate and freeze. openrouter.py holds the per-model approval table.
+# Decision D-019 (2026-12-06): Haiku, not admitted, runs as an exploratory secondary model (config role secondary);
+# freeze --role secondary --s <s> --decision D-019 is the only path for a model that calibration did not admit.
+# Frozen 2026-12-06 (D-024) when the first model, Mistral Small 3.2, was admitted (calibration -v2: s = 4). From here
+# the design is fixed; the only edits allowed are each model's calibrated budget_s and its inclusion outcome, filled by
+# its own lane after its calibration (the calibration-to-freeze check compares every other snapshot file and the rest of
+# the model's own entry, so inclusion outcomes are recorded here and in the registry, not in the entry).
+# Mistral Small 3.2: admitted at s = 4 (calibration -v2: generic_check 0.375, probe_first_cue 0.667; 0.488 USD).
+# Gemma 4: admitted at s = 2 (calibration -v2: generic_check 0.646, probe_first_cue 0.646).
+# Qwen3.5: admitted at s = 2 (calibration -v2: generic_check 0.458, probe_first_cue 0.563).
+# Decision D-040 (2026-12-07): design amendment for the exploratory SCOMP-NEWSTRUCT-SCALE (protocol
+# docs/protocols/SCOMP-NEWSTRUCT-SCALE.md): gemma4:31b-it-q4_K_M added as a secondary model, written in full before its
+# calibration; nothing else in this file changes. Runs frozen before this amendment resume under D-026.
+schema: 1
+id: SCOMP-PROBE-NEWSTRUCT
+status: frozen
+protocol: docs/protocols/SCOMP-PROBE-NEWSTRUCT.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-SYNTAX-CONTROL]
+hypotheses: [H14, H13, H12, H3, H10]
+environment:
+  name: scomp-workshop-probe
+  version: "1"
+  generator: {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-PROBE-NEWSTRUCT.A.units.jsonl
+  sha256: 2e7fea22d9056dcaf8cca092dd95741c6de2d81a707a72beacd07772c158ad69
+  count: 288
+  design: >-
+    Cohort A (confirmatory): 96 new families, 16 per (k in {2,3}) x (depth in {3,4,5}) cell, each in three partially
+    observed test states: note feasible, note infeasible with the alternative visible, note infeasible with the
+    alternative unknown. 192 note-infeasible units are primary; 96 note-feasible units are the manipulation and harm
+    checks. Foreign examples by fixed 2-cycles inside a cell.
+cohorts:
+  - {id: calibration, role: calibration, file: configs/units/SCOMP-PROBE-NEWSTRUCT.calibration.units.jsonl, sha256: 7678afa81067a8b7105650c04bc2401b93988baa43f8df208f5553416108a646, count: 48,
+     design: "16 families from the calibration word list x 3 states; step budget and model inclusion only."}
+  - {id: cohort_b, role: replication, file: configs/units/SCOMP-PROBE-NEWSTRUCT.B.units.jsonl, sha256: 9927440bc3f90f9a313e7d07df1d38be6e3e286ddf94b867dd77625de5ec9352, count: 288,
+     design: "96 new families, generator seed + 1, cohort-B word list, same cell balance; arms probe_first_gate, probe_first_cue, generic_check_own_note, generic_check_foreign_example."}
+  - {id: stability, role: stability, file: configs/units/SCOMP-PROBE-NEWSTRUCT.stability.units.jsonl, sha256: ec875079f63950915df95eea061d2e96dab90cfcfef955280a74f76049f40f5c, count: 72,
+     design: "24 cohort-A families (4 per cell, seeded) x 3 states; the same four arms, fresh calls."}
+arms:
+  - {name: none, role: baseline, description: "Shared system prompt + observation; nothing else."}
+  - {name: generic_check, role: control, description: "Generic check instruction, no directive, no procedure."}
+  - {name: generic_check_foreign_example, role: control, description: "Generic check instruction + stored procedure of the paired family (same cell). Control for P1."}
+  - {name: generic_check_own_note, role: control, description: "Generic check instruction + the stored verified procedure for this goal, no directive. Control for P2."}
+  - {name: probe_first_cue, role: control, description: "Generic check instruction + PROBE-FIRST directive (frozen cue text), no procedure. Control for P3."}
+  - {name: probe_first_gate, role: treatment, description: "Identical to probe_first_cue plus the stored procedure block (SCOMP)."}
+  - {name: probe_first_cue_foreign_example, role: placebo, description: "Identical to probe_first_cue plus the paired family's procedure. Secondary."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: >-
+    Shared prompt of ANALYSIS-STANDARD section 7 (frozen SCOMP-15 prompt, unit budget, neutral last sentence). The
+    syntax block is added iff SCOMP-SYNTAX-CONTROL section 4.3 adopts it; until that decision is recorded here,
+    scomp.runners.probe_newstruct refuses every real model (calibration included).
+seeds:
+  rule: "Local: Ollama seed per call derived from (family, state, step) only, identical across arms. API (Haiku): no seed and no temperature control; outcomes are sampled."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, planned_episodes_per_hour: 200}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, planned_episodes_per_hour: 90}}
+  - {tag: "claude-haiku-5-5", digest: null, role: secondary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "primary only if calibration admits it (protocol 3.4); otherwise excluded before the freeze and the exclusion recorded. Outcome: not admitted; exploratory per D-019 (secondary model, frozen with --role secondary --s <evaluated s> --decision D-019; outside the Holm family, no verdict)",
+     params: {thinking: adaptive, effort: medium, max_tokens: 2048, output: json_schema, max_in_flight: 4, budget_s: null,
+              note: "as the frozen SCOMP-16 Haiku runner; no temperature or seed (not accepted / not available)"}}
+  - {tag: "mistralai/mistral-nemo", digest: null, role: primary, provider: openrouter, lane: api, requires_owner_approval: true,
+     inclusion: "conditional primary (D-018): primary only if calibration admits it (protocol 3.4); otherwise excluded before the freeze and the exclusion recorded. Outcome: not admitted (calibration -v2, floor); replaced by Mistral Small 3.2 (D-020)",
+     params: {temperature: 0, num_predict: 1024, max_in_flight: 4, budget_s: null, usd_max: 5, est_usd_per_episode: 0.0015,
+              planned_episodes_per_hour: 400, provider_pin: "DeepInfra only, fp8, no fallbacks, require_parameters",
+              note: "OpenRouter chat completions (scomp/runners/openrouter.py); seed = the Ollama step seed; max_tokens = num_predict; JSON-schema output; prices pinned 0.029 / 0.03 USD per 1M tokens; planned_episodes_per_hour is a guess (4 calls in flight, 0.4 s between request starts), replaced by the calibration measurement"}}
+  - {tag: "mistralai/mistral-small-3.2-24b-instruct", digest: null, role: primary, provider: openrouter, lane: api, requires_owner_approval: true,
+     inclusion: "conditional primary (D-020): primary only if calibration admits it (protocol 3.4); otherwise excluded before the freeze and the exclusion recorded",
+     params: {temperature: 0, num_predict: 1024, max_in_flight: 4, budget_s: 4, usd_max: 5, est_usd_per_episode: 0.0015,
+              planned_episodes_per_hour: 400, provider_pin: "DeepInfra only, fp8, no fallbacks, require_parameters",
+              note: "OpenRouter chat completions (scomp/runners/openrouter.py); seed = the Ollama step seed; max_tokens = num_predict; JSON-schema output; usage.cost booked (the fp8 flex variant may be cheaper); fallback prices pinned 0.075 / 0.20 USD per 1M tokens; the 5 USD cap is shared with the Nemo calibration (--spend-dir); planned_episodes_per_hour is a guess, replaced by the calibration measurement"}}
+  - {tag: "qwen2.5:14b-instruct", digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6, role: secondary, provider: ollama, lane: gpu,
+     inclusion: "fallback primary under ANALYSIS-STANDARD section 7 if fewer than two models are admitted; otherwise secondary, cohort A only, run last",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: null, planned_episodes_per_hour: 125}}
+  - {tag: "gemma4:31b-it-q4_K_M", digest: 17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97, role: secondary, provider: ollama, lane: gpu,
+     inclusion: "exploratory secondary for SCOMP-NEWSTRUCT-SCALE (D-040): outside the Holm family and verdicts; freeze path by calibration outcome as in that protocol, section 3; rented RTX 5090 lane (D-039)",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2}}
+runner:
+  argv: [python, -m, scomp.runners.probe_newstruct, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.probe_newstruct, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: analysis/lab_analysis.py, sha256: b3c542309283ce7d2a0aa49c262cbfa3b538d71301088da2fc4a3525af8821f0}
+    - {path: analysis/probe_newstruct.py, sha256: 1955421ea74d280f4c23ffc6bfdbe98876a292009651e268bb3de096d4a9adf7}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+budget:
+  max_steps: null
+  calibration: >-
+    budget = L*_safe + s, s in {0..5} (L*_safe: shortest successful length of a policy that probes every unknown raw
+    item on its path before the first irreversible commit; simulated per unit, starting on the stored note's branch:
+    2d+2 when the note is feasible, 2d+3 when not; protocol section 12), per model, from arms none, generic_check and
+    probe_first_cue on the 48 calibration units, searching s from 2 outward (at most four values): the value closest
+    to 2 (ties: smaller) with generic_check solving 35-70% and probe_first_cue <= 85%; else the closest meeting the
+    first (flag p3_ceiling_risk); none -> the model is not primary.
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 80
+cost: {usd_max: 35, note: "Haiku (API lane): about 4,030 episodes x 0.0022 USD x 2 = 18 USD expected; re-estimated from calibration; checked before each unit. The Haiku cap was raised to 35 USD by D-022 (owner added 50 USD for Haiku); Haiku's exploratory run (D-019) covers cohorts A and B and the stability layer at s = 0. Mistral Nemo via OpenRouter has its own cap, params.usd_max = 5 USD (D-018; about 3.6 USD expected for calibration plus cohorts A, B and stability), booked from usage.cost and checked before each unit. Nemo was not admitted (0.2456 USD spent on calibration); Mistral Small 3.2 (D-020) has the same 5 USD OpenRouter cap, shared: the Nemo calibration ledger counts against it (--spend-dir at calibrate and freeze); about 4.3 USD expected."}
+compute:
+  episodes_per_model: 3456
+  gpu_hours: 81
+  note: "Cohort A 288 x 7 = 2016 + cohort B 288 x 4 = 1152 + stability 72 x 4 = 288 (+ calibration <= 576). At measured throughput / 2: Gemma 4 about 20 h, Qwen3.5 about 45 h, Qwen2.5 (secondary, cohort A only) about 16 h; Haiku in parallel on the API lane."
+analysis:
+  script: analysis/probe_newstruct.py
+  primary:
+    - {id: P3, hypothesis: H14, treatment: probe_first_gate, control: probe_first_cue, cluster: family,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units (main contrast: value of showing the stored procedure, all else equal)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P2, hypothesis: H13, treatment: probe_first_gate, control: generic_check_own_note, cluster: family,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units (value of the directive given the stored procedure)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: P1, hypothesis: H12, treatment: probe_first_gate, control: generic_check_foreign_example, cluster: family pair,
+       estimand: "Mean paired difference in solved over the 192 cohort-A note-infeasible units (SCOMP vs instruction + worked example)",
+       test: "sign-flip randomisation test on family-pair means; CI = union of pair bootstrap and t interval"}
+  secondary:
+    - "manipulation check (decisive, protocol 7.2): probe_first_gate - probe_first_cue in the 96 note-feasible units, CI lower bound > 0"
+    - "note-feasible units: the three primary contrasts (directive harm check)"
+    - all units pooled; primaries by k and depth
+    - "note-infeasible units: generic_check_own_note - generic_check"
+    - "interaction: (probe_first_gate - probe_first_cue) - (generic_check_own_note - generic_check)"
+    - probe_first_gate - probe_first_cue_foreign_example
+    - probe_first_cue - generic_check
+    - generic_check_own_note - generic_check_foreign_example
+    - generic_check - none
+    - generic_check_foreign_example - generic_check
+    - r_n probe before first commit, per arm (mechanism check)
+    - unit-level exact McNemar p and conditional CI for every primary
+    - stability layer flip rates; cohort B replication of every supported or rejected primary
+  multiplicity: "Holm over all primary tests run: 3 contrasts x primary models (6 or 9 tests); secondary analyses Holm within their own set, descriptive."
+  alpha: 0.05
+  min_effect: 0.10
+  reject_below: 0.10
+  decision:
+    measurement_problem: "any validity check fails, or the manipulation check fails for that model"
+    harm: "CI upper bound < 0 (counts as reject)"
+    reject: "CI upper bound < +0.10"
+    ceiling: "control arm of the contrast solves > 90% of units (blocks support only)"
+    floor: "both arms solve < 10% of units (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and delta >= +0.10 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "format or malformed turns <= 5% of turns per arm; difference in episodes with a format failure between the arms of a primary <= 5 pp"
+    - "infrastructure errors <= 2% of episodes (each rerun once with the same seed)"
+    - "syntax turns <= 5% of turns per arm"
+    - "verify_design passed; output hash recorded in freeze.json; {probes} names r_n and {item} equals r_n in every unit"
+    - "model digest (local) or model id (API) unchanged during the run"
+notes: "Hypothesis verdicts over primary models and replication: docs/protocols/ANALYSIS-STANDARD.md sections 4-5."

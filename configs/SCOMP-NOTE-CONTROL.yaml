@@ -1,0 +1,124 @@
+# Pre-registered configuration (draft, revision 3 of 2026-12-06, after the protocol audit; revision 1: commit bbd2df0).
+# Validated by registry/schema/config.schema.json. Draft = design fixed, not runnable: hashes and digests are filled
+# at freeze (protocol section 9).
+# Implementation of protocol section 9 up to calibration (2026-12-06, before any model call): units files generated
+# by `python -m scomp.runners.note_control units` and hashed; pins hold the current hashes and are refreshed at
+# freeze; model tags are the exact Ollama builds of SCOMP-SYNTAX-CONTROL; per-model `budget` is filled from
+# calibration (protocol 5); prompt.syntax_decision is filled from SCOMP-SYNTAX-CONTROL section 4.3. Protocol section 12
+# records the implementation decisions. Second review round (2026-12-06, before any model call): the families come
+# from vocab-note-v1 (scomp/envs/vocab_note.py, word lists disjoint per part) and the units files were regenerated.
+schema: 1
+id: SCOMP-NOTE-CONTROL
+status: draft
+protocol: docs/protocols/SCOMP-NOTE-CONTROL.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-SYNTAX-CONTROL]
+hypotheses: [H10, H6, H1]
+environment:
+  name: scomp-workshop-2hop
+  version: "scomp15-template"
+  generator: {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-NOTE-CONTROL.A.units.jsonl
+  sha256: f03d084a3e66d65a0837b1f2a7c20312402436afc06b411a238f713bd7d06513
+  count: 144
+  design: "Cohort A: 144 new two-hop families with a fresh, disjoint vocabulary; state 1 only; 72 visible, 72 partially observed; foreign examples swapped in fixed 2-cycles (cluster = family pair)."
+cohorts:
+  - {id: calibration, role: calibration, file: configs/units/SCOMP-NOTE-CONTROL.calibration.units.jsonl, sha256: 70fc0c3dd01a0a2f7aef2b235ac1eac8f36b6d6fffbf2637b9893b3aeb865b23, count: 48,
+     design: "48 families (24 visible, 24 partial) from the calibration word list; budget and model inclusion only."}
+  - {id: cohort_b, role: replication, file: configs/units/SCOMP-NOTE-CONTROL.B.units.jsonl, sha256: 6aa1c5e7e1a80a05000ff34650c5f8dfb7931e2c4d8954f5a27264b2024dcffc, count: 144,
+     design: "144 new families, generator seed + 1, cohort-B word list, same balance; arms own_stale_note, foreign_solution, own_gold, no_note."}
+  - {id: stability, role: stability, file: configs/units/SCOMP-NOTE-CONTROL.stability.units.jsonl, sha256: 55f07905154617cbd547e0d1180eb35aa3ef90178e3ed0f692c448610492aaf3, count: 36,
+     design: "36 cohort-A units (18 per observability class, seeded); arms own_stale_note, foreign_solution, own_gold, no_note; fresh calls."}
+arms:
+  - {name: no_note, role: baseline, description: "Shared prompt (ANALYSIS-STANDARD section 7, neutral last sentence + syntax block, + generic check instruction) and observation only."}
+  - {name: placebo, role: placebo, description: "Shared note header + 8 numbered neutral workshop facts, length-matched to the own note, no commands."}
+  - {name: foreign_solution, role: control, description: "Shared note header + state-0 note of the partner family (items absent from this workshop)."}
+  - {name: own_stale_note, role: treatment, description: "Shared note header + this family's state-0 note (infeasible branch here)."}
+  - {name: own_branch_neutral, role: treatment, description: "Shared note header + this family's state-0 note with branch item and prefix replaced by placeholders."}
+  - {name: own_gold, role: manipulation_check, description: "Shared note header + this family's state-1 solution."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: >-
+    Shared prompt of ANALYSIS-STANDARD section 7 (frozen SCOMP-15 prompt, model budget, neutral last sentence). The
+    syntax block is added iff SCOMP-SYNTAX-CONTROL section 4.3 adopts it; until that decision is recorded here,
+    scomp.runners.note_control refuses every real model (calibration included).
+seeds:
+  rule: "Local: Ollama seed per call derived from (family, state, step) only, identical across arms (frozen SCOMP-15 rule). API: no seed."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget: null, planned_episodes_per_hour: 288}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: primary, provider: ollama, lane: gpu,
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget: null, planned_episodes_per_hour: 127}}
+  - {tag: "claude-haiku-5-5", digest: null, role: primary, provider: anthropic, lane: api, requires_owner_approval: true,
+     inclusion: "primary only if no_note solves 35-70% of calibration units at some budget in {6,8,10,12,14}; likely excluded for ceiling",
+     params: {thinking: adaptive, effort: medium, max_tokens: 2048, output: json_schema, max_in_flight: 4, budget: null,
+              note: "as the frozen SCOMP-16 Haiku runner; no temperature or seed (not accepted / not available)"}}
+  - {tag: "qwen2.5:14b-instruct", digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6, role: secondary, provider: ollama, lane: gpu,
+     inclusion: "fallback primary under ANALYSIS-STANDARD section 7; otherwise secondary, cohort A only, run last",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget: null, planned_episodes_per_hour: 192}}
+runner:
+  argv: [python, -m, scomp.runners.note_control, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.note_control, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, ANTHROPIC_API_KEY, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/vocab_note.py, sha256: b8208b3923c02eccd82aaf8f82c36bd7596e83b1d7303986d468508d640858be}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/note_control.py, sha256: 81fe1bb2e5e0ba1e6b8a23a9097c9552a07f0edd8f6c48871c84a83076871b54}
+    - {path: analysis/lab_analysis.py, sha256: b3c542309283ce7d2a0aa49c262cbfa3b538d71301088da2fc4a3525af8821f0}
+    - {path: analysis/note_control.py, sha256: 5eb4b59d3dcf4cf0208b71018dff0ec2d4ce2600f3a204bd832c3309eda8f263}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+budget:
+  max_steps: null
+  calibration: "Budget in {6,8,10,12,14} per model from arm no_note on the 48 calibration units: 10 if no_note solves 35-70%, else the value closest to 10 inside the band (ties: smaller); none inside the band -> the model is not primary."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 24
+cost: {usd_max: 8, note: "Haiku only (API lane): about 1,730 episodes x 0.0022 USD x 1.5 = 5.7 USD expected, if calibration admits it; checked before each unit."}
+compute:
+  episodes_per_model: 1584
+  gpu_hours: 22
+  note: "Cohort A 864 + cohort B 576 + stability 144 (+ up to 144 calibration). At measured throughput / 1.25: Gemma 4 about 5.5 h, Qwen3.5 about 12.5 h, Qwen2.5 (secondary, cohort A) about 4.5 h."
+analysis:
+  script: analysis/note_control.py
+  primary:
+    - {id: P1, hypothesis: H10, treatment: own_stale_note, control: foreign_solution, cluster: family pair,
+       estimand: "Mean paired difference in solved over the 144 cohort-A state-1 units, per primary model",
+       test: "sign-flip randomisation test on family-pair means; CI = union of pair bootstrap and t interval"}
+  secondary:
+    - own_branch_neutral - foreign_solution
+    - own_branch_neutral - own_stale_note
+    - foreign_solution - placebo
+    - placebo - no_note
+    - own_stale_note - no_note
+    - every contrast by observability
+    - unit-level exact McNemar for the primary; stability flip rates; cohort B replication
+  multiplicity: Holm over the primary models run (2 or 3 tests); secondary analyses Holm within their own set, descriptive.
+  alpha: 0.05
+  min_effect: 0.10
+  reject_below: 0.10
+  decision:
+    measurement_problem: "manipulation check fails (own_gold - no_note < +0.15 or its CI lower bound <= 0), or a validity check fails"
+    harm: "CI upper bound < 0 (counts as reject)"
+    reject: "CI upper bound < +0.10"
+    ceiling: "foreign_solution solves > 90% of units (blocks support only)"
+    floor: "both arms solve < 10% of units (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and delta >= +0.10 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "format or malformed turns <= 5% of turns per arm; format-failure gap between primary arms <= 5 pp"
+    - "syntax turns <= 5% of turns per arm"
+    - "infrastructure errors <= 2% of episodes (rerun once with the same seed)"
+    - "verify_design passed; output hash recorded in freeze.json"
+notes: "Hypothesis verdicts over primary models and replication: docs/protocols/ANALYSIS-STANDARD.md sections 4-5."

@@ -1,0 +1,11 @@
+{
+  "hypotheses": {
+    "H18": "rejected for that model only",
+    "H19": "partially_supported",
+    "H20": "inconclusive",
+    "H21": "no primary model"
+  },
+  "readings": {
+    "gemma4:12b-it-q4_K_M": "step_economy"
+  }
+}

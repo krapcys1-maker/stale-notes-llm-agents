@@ -1,0 +1,140 @@
+{
+  "experiment_id": "SCOMP-LIST-ORDER",
+  "mode": "calibration",
+  "models": [
+    {
+      "model": "gemma4:12b-it-q4_K_M",
+      "run": "results/raw/scomp-list-order-cal-gemma4-20261212-v1",
+      "episodes": 24,
+      "seconds_per_episode": 17.191204166666665,
+      "projected_main_hours": 1.8337284444444444,
+      "pooled": {
+        "O1": {
+          "n": 24,
+          "correct_commit": 0.8333333333333334,
+          "solved": 0.7916666666666666
+        }
+      },
+      "cells": {
+        "gen|gate_explicit_vfirst": {
+          "live_turns": 131,
+          "format_share": 0.0,
+          "syntax_share": 0.0,
+          "truncated_turns": 0,
+          "context_overflow_turns": 0
+        },
+        "gen|gate_explicit_vsecond": {
+          "live_turns": 143,
+          "format_share": 0.02097902097902098,
+          "syntax_share": 0.0,
+          "truncated_turns": 3,
+          "context_overflow_turns": 0
+        }
+      },
+      "episode_format_failure": {
+        "gen|gate_explicit_vfirst": {
+          "episodes": 12,
+          "failed": 0,
+          "length": 0,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.0
+        },
+        "gen|gate_explicit_vsecond": {
+          "episodes": 12,
+          "failed": 2,
+          "length": 2,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:9b-q4_K_M",
+      "run": "results/raw/scomp-list-order-cal-qwen35-20261212-v1",
+      "episodes": 48,
+      "seconds_per_episode": 39.083075,
+      "projected_main_hours": 4.168861333333333,
+      "pooled": {
+        "O1": {
+          "n": 24,
+          "correct_commit": 0.5833333333333334,
+          "solved": 0.5833333333333334
+        },
+        "O2": {
+          "n": 24,
+          "correct_commit": 0.875,
+          "solved": 0.875
+        }
+      },
+      "cells": {
+        "gen|gate_explicit_vfirst": {
+          "live_turns": 139,
+          "format_share": 0.007194244604316547,
+          "syntax_share": 0.0,
+          "truncated_turns": 1,
+          "context_overflow_turns": 0
+        },
+        "gen|gate_explicit_vsecond": {
+          "live_turns": 105,
+          "format_share": 0.0,
+          "syntax_share": 0.0,
+          "truncated_turns": 0,
+          "context_overflow_turns": 0
+        },
+        "gen|symmetric_vfirst": {
+          "live_turns": 172,
+          "format_share": 0.0,
+          "syntax_share": 0.011627906976744186,
+          "truncated_turns": 0,
+          "context_overflow_turns": 0
+        },
+        "gen|symmetric_vsecond": {
+          "live_turns": 172,
+          "format_share": 0.005813953488372093,
+          "syntax_share": 0.0,
+          "truncated_turns": 1,
+          "context_overflow_turns": 0
+        }
+      },
+      "episode_format_failure": {
+        "gen|gate_explicit_vfirst": {
+          "episodes": 12,
+          "failed": 1,
+          "length": 1,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.08333333333333333
+        },
+        "gen|gate_explicit_vsecond": {
+          "episodes": 12,
+          "failed": 0,
+          "length": 0,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.0
+        },
+        "gen|symmetric_vfirst": {
+          "episodes": 12,
+          "failed": 0,
+          "length": 0,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.0
+        },
+        "gen|symmetric_vsecond": {
+          "episodes": 12,
+          "failed": 1,
+          "length": 1,
+          "refusal": 0,
+          "other_json": 0,
+          "share": 0.08333333333333333
+        }
+      }
+    }
+  ],
+  "projected_hours": 6.002589777777778,
+  "problems": [],
+  "go": true
+}

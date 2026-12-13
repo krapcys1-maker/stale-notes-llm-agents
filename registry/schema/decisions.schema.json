@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decisions.schema.json",
+  "title": "Research decisions registry (kind/status vocabulary matches the lab coordinator's decisions table)",
+  "type": "object",
+  "required": ["schema", "decisions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "question", "status", "created_at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/decision_id"},
+          "kind": {"enum": ["scientific", "plan", "next_stage", "review_gate", "halt", "incomplete_experiment"]},
+          "question": {"$ref": "common.schema.json#/$defs/text"},
+          "options": {"type": "array", "items": {"type": "string"}},
+          "verdict": {"type": "string"},
+          "rationale": {"type": "string"},
+          "requires_owner": {"type": "boolean"},
+          "status": {"enum": ["pending", "approved", "rejected", "auto_approved", "superseded"]},
+          "created_at": {"$ref": "common.schema.json#/$defs/date"},
+          "decided_at": {"$ref": "common.schema.json#/$defs/date"},
+          "decided_by": {"type": "string"},
+          "refs": {
+            "type": "array",
+            "description": "Hypothesis, experiment, evidence or decision ids this decision concerns.",
+            "items": {"type": "string"}
+          },
+          "superseded_by": {"$ref": "common.schema.json#/$defs/decision_id"}
+        }
+      }
+    }
+  }
+}

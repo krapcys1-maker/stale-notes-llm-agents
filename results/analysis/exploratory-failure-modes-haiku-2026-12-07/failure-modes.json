@@ -1,0 +1,168 @@
+{
+  "arms": {
+    "generic_check": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 188,
+        "n": 2,
+        "no_commit": 0,
+        "x": 2
+      },
+      "first_commit_share": {
+        "a": 0.979167,
+        "n": 0.010417,
+        "no_commit": 0.0,
+        "x": 0.010417
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 0,
+      "solved_given_commit": {
+        "a": 0.909574,
+        "n": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_foreign_example": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 355,
+        "n": 24,
+        "no_commit": 1,
+        "x": 4
+      },
+      "first_commit_share": {
+        "a": 0.924479,
+        "n": 0.0625,
+        "no_commit": 0.002604,
+        "x": 0.010417
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 1,
+      "solved_given_commit": {
+        "a": 0.95493,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_own_note": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 215,
+        "n": 168,
+        "no_commit": 0,
+        "x": 1
+      },
+      "first_commit_share": {
+        "a": 0.559896,
+        "n": 0.4375,
+        "no_commit": 0.0,
+        "x": 0.002604
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 3,
+      "solved_given_commit": {
+        "a": 0.934884,
+        "n": 0.0,
+        "x": 0.0
+      }
+    },
+    "none": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 162,
+        "n": 24,
+        "no_commit": 0,
+        "x": 6
+      },
+      "first_commit_share": {
+        "a": 0.84375,
+        "n": 0.125,
+        "no_commit": 0.0,
+        "x": 0.03125
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 0,
+      "solved_given_commit": {
+        "a": 0.950617,
+        "n": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_cue": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 383,
+        "n": 0,
+        "no_commit": 1,
+        "x": 0
+      },
+      "first_commit_share": {
+        "a": 0.997396,
+        "n": 0.0,
+        "no_commit": 0.002604,
+        "x": 0.0
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 0,
+      "solved_given_commit": {
+        "a": 0.895561,
+        "no_commit": 0.0
+      }
+    },
+    "probe_first_cue_foreign_example": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 189,
+        "n": 0,
+        "no_commit": 2,
+        "x": 1
+      },
+      "first_commit_share": {
+        "a": 0.984375,
+        "n": 0.0,
+        "no_commit": 0.010417,
+        "x": 0.005208
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 0,
+      "solved_given_commit": {
+        "a": 0.899471,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_gate": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 380,
+        "n": 0,
+        "no_commit": 1,
+        "x": 3
+      },
+      "first_commit_share": {
+        "a": 0.989583,
+        "n": 0.0,
+        "no_commit": 0.002604,
+        "x": 0.007812
+      },
+      "invented_recipe_share": 0.0,
+      "n_commits_after_short_rn": 0,
+      "n_commits_stating_alternative": 0,
+      "solved_given_commit": {
+        "a": 0.905263,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    }
+  },
+  "exploratory": true,
+  "model": "claude-haiku-5-5",
+  "run": "results/raw/scomp-probe-newstruct-haiku-20261206-v1"
+}

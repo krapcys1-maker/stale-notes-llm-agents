@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence.schema.json",
+  "title": "Evidence registry: links between hypotheses and experiment results",
+  "type": "object",
+  "required": ["schema", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "hypothesis", "experiment", "direction", "summary", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/evidence_id"},
+          "hypothesis": {"$ref": "common.schema.json#/$defs/hypothesis_id"},
+          "experiment": {"$ref": "common.schema.json#/$defs/experiment_id"},
+          "result": {"type": "string", "description": "Label of the experiment result this evidence cites, if one."},
+          "direction": {
+            "description": "confounded = the contrast moves in the predicted direction but a known alternative cause explains it.",
+            "enum": ["supports", "refutes", "inconclusive", "uninformative", "confounded"]
+          },
+          "summary": {"$ref": "common.schema.json#/$defs/text"},
+          "date": {"$ref": "common.schema.json#/$defs/date"},
+          "retracted": {"type": "string", "description": "Reason, if this evidence was later found invalid. Never delete evidence."}
+        }
+      }
+    }
+  }
+}

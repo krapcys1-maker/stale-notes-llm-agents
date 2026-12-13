@@ -1,0 +1,123 @@
+# Pre-registered configuration, FROZEN 2026-12-08 before any data (revision 2: gemma4:31b-it-q4_K_M added as a
+# secondary model under D-044, ef5d366; revision 1 of 2026-12-07 after the review: 3c07617, registered on OSF
+# https://osf.io/afkwg; revision 0: 92e45e7). Validated by registry/schema/config.schema.json. Frozen after the
+# independent reviews (protocol sections 11-13): every hash filled; a frozen config is never edited.
+# Environment, units, prompt, decoding, per-step seeds and step budget rule are SCOMP-PROBE-NEWSTRUCT's, reused
+# unchanged (pinned below with the hashes of the NEWSTRUCT freeze); each model's budget_s is its NEWSTRUCT calibrated s.
+schema: 1
+id: SCOMP-CONDITIONAL-REVEAL
+status: frozen
+protocol: docs/protocols/SCOMP-CONDITIONAL-REVEAL.md
+standard: docs/protocols/ANALYSIS-STANDARD.md
+depends_on: [SCOMP-PROBE-NEWSTRUCT]
+hypotheses: [H14]
+environment:
+  name: scomp-workshop-probe
+  version: "1"
+  generator: {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+  reference: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py
+units:
+  file: configs/units/SCOMP-PROBE-NEWSTRUCT.A.units.jsonl
+  sha256: 2e7fea22d9056dcaf8cca092dd95741c6de2d81a707a72beacd07772c158ad69
+  count: 288
+  design: >-
+    NEWSTRUCT cohort A, unchanged: 96 families x 3 states (feasible, infeasible_visible, infeasible_unknown); r_n
+    unknown in every state, its draw succeeds iff feasible.
+cohorts:
+  - {id: cohort_b, role: replication, file: configs/units/SCOMP-PROBE-NEWSTRUCT.B.units.jsonl, sha256: 9927440bc3f90f9a313e7d07df1d38be6e3e286ddf94b867dd77625de5ec9352, count: 288,
+     design: "NEWSTRUCT cohort B, unchanged; the same seven arms (replication)."}
+arms:
+  - {name: probe_first_cue, role: baseline, description: "Never-show: NEWSTRUCT's probe_first_cue, identical inputs (generic check + PROBE-FIRST directive, no procedure). Parent of reveal_own and reveal_foreign."}
+  - {name: probe_first_gate, role: control, description: "Always-show: NEWSTRUCT's probe_first_gate, identical inputs (directive + the stored procedure from the first turn)."}
+  - {name: reveal_own, role: treatment, description: "Conditional reveal: probe_first_cue's episode replayed to the first valid draw of r_n, then the stored procedure revealed in the answering user message (protocol 3.2); a copy of the parent when there is no trigger."}
+  - {name: reveal_foreign, role: placebo, description: "As reveal_own, but the paired family's procedure under the foreign-example header is revealed after the same trigger."}
+  - {name: template_first, role: treatment, description: "Directive + branch-neutral step template from the first turn (the note's steps with the branch-specific names withheld; protocol 3.3, D-038). Parent of template_reveal."}
+  - {name: template_reveal, role: treatment, description: "Full routing policy: template_first's episode replayed to the first valid draw of r_n, then the stored procedure revealed."}
+  - {name: gate_explicit, role: treatment, description: "probe_first_gate + the branch-explicit sentence after the directive (names the note's step-1 product not to craft after a failed probe and every other branch's step-1 product; protocol 3.4, D-031)."}
+prompt:
+  syntax_block: true
+  syntax_decision: D-016 (SCOMP-SYNTAX-CONTROL 4.3, results/analysis/syntax-control-2026-12-06/syntax-control.json)
+  note: "Shared prompt of ANALYSIS-STANDARD section 7 with the syntax block, as in SCOMP-PROBE-NEWSTRUCT."
+seeds:
+  rule: "Ollama seed per call from (family, state, step) only, NEWSTRUCT's derivation (prefix scomp-probe-newstruct), identical across arms; forked arms keep the parent's recorded answers up to the trigger and use the same per-step seeds after it."
+models:
+  - {tag: "gemma4:12b-it-q4_K_M", digest: 6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b, role: primary, provider: ollama, lane: gpu,
+     inclusion: "primary; s = 2 from its NEWSTRUCT calibration (admitted); parts A and B; rented RTX 5090 lane (D-039, D-041) with the within-lane repeat check of protocol 7.4",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, parts: [A, B], calibration: results/raw/scomp-probe-newstruct-cal-gemma4-20261206-v2}}
+  - {tag: "qwen3.5:9b-q4_K_M", digest: 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90, role: secondary, provider: ollama, lane: gpu,
+     inclusion: "secondary, part A only, local RTX 3060 after its NEWSTRUCT run; s = 2 from its NEWSTRUCT calibration (admitted); outside the Holm family, no verdict",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, parts: [A], calibration: results/raw/scomp-probe-newstruct-cal-qwen35-20261206-v2}}
+  - {tag: "gemma4:31b-it-q4_K_M", digest: 17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97, role: secondary, provider: ollama, lane: gpu,
+     inclusion: "secondary under D-044, outside the Holm family, no verdict; not admitted by its NEWSTRUCT calibration (too easy at s = 2, 1, 0), run at s = 2 as in SCOMP-NEWSTRUCT-SCALE; starts only if the ceiling rule of protocol section 6 leaves room; parts A then B under the cost rule of section 10; rented RTX 5090 lane with its own within-lane repeat",
+     params: {temperature: 0, num_ctx: 8192, num_predict: 1024, budget_s: 2, parts: [A, B], calibration: results/raw/scomp-probe-newstruct-cal-gemma4-31b-20261207-v1, decision: D-044}}
+runner:
+  argv: [python, -m, scomp.runners.conditional_reveal, run, --root, "{run_dir}"]
+  episodes_argv: [python, -m, scomp.runners.conditional_reveal, episodes, --batch, "{batch}", --out, "{out}", --model, "{model}"]
+  cwd: .
+  env: [OLLAMA_HOST, SCOMP_RUNS_DIR]
+  pins:
+    - {path: code/gemini-scomp15-integrated-ablation-20261205/pliki/scripts/scomp15_integrated/env.py, sha256: 7d903ea3f53d62bd815463964285706b441c40619ca16b6ffce60d45eaf45d01}
+    - {path: scomp/envs/workshop_2hop.py, sha256: 1768dd790d9b73f79193c47cf9399a69fb73ce85df40fa9c5a61b6fff6d3829b}
+    - {path: scomp/envs/vocab_2hop.py, sha256: fcf56dcb4c4d80537eac9155ca6c18c42672a8613c7fe89675cf13e4d3e34ea9}
+    - {path: scomp/envs/workshop_probe.py, sha256: d61d9d3b8a35184ad7bb83d75a1c5e57ea1b44ebc19685e62f38284108b5e425}
+    - {path: scomp/memory/gate.py, sha256: 3c196f3f82a658e3f21d8179459b80de0f8f230c4278aab80d4ac3b3334d140d}
+    - {path: scomp/runners/common.py, sha256: 2fd711a4aad382cd8eccca22f6d7cc710907d4e4ec36556de195f67a40c8d1e0}
+    - {path: scomp/runners/syntax_control.py, sha256: 22a717696e6ff6b345658c04ec4fd4dc77206fc7b3e2437a6cad42e6727bc982}
+    - {path: scomp/runners/lab.py, sha256: 8b20a1c9054f184d1640dfab30abccae647faaa42ddc5402e2fe929df4c30bb6}
+    - {path: scomp/runners/openrouter.py, sha256: ccd39326aad1eaf67a0ca2e38ff3b94781f91c41361ab07737e882856b20e7e4}
+    - {path: scomp/runners/probe_newstruct.py, sha256: 05f1959afd3fd1d346ec995b0106004b2b4a2929a5c98e0950a628a610428464}
+    - {path: scomp/runners/conditional_reveal.py, sha256: bb414ae62ac38c2e7602b371d689ece6ff2a1103d00e600ad2c6d5c96efba543}
+    - {path: analysis/clustered.py, sha256: a0dada90859395fc22dd90f02e84025090b4c4e1b21b71935dfb2b0d34ab0937}
+    - {path: analysis/conditional_reveal.py, sha256: ae7fe800da16c550075a9b522ce95a71e5760fc2cf0721e57a4f159eafb9c16c}
+budget:
+  max_steps: null
+  calibration: "No calibration: budget = L*_safe + s with each model's NEWSTRUCT calibrated s (params.budget_s)."
+batch_size: 24
+timeout_s: 600
+retries: 1
+max_hours: 30
+cost: {usd_max: 0, note: "No paid model calls. The rented GPU hours come from the D-039 cap (30 USD), not from this budget (D-041)."}
+compute:
+  episodes_per_model: 4032
+  gpu_hours: 12
+  note: "Records: 576 units x 7 arms = 4032 (parts A and B); model calls: 4 full arms x 576 = 2304 episodes plus at most 3 x 192 partial forked episodes (feasible units with a trigger), plus 96 within-lane repeat episodes; forked records without a trigger are copies. Gemma 4 12B on the rented RTX 5090 (D-041); Qwen3.5 part A on the local RTX 3060."
+analysis:
+  script: analysis/conditional_reveal.py
+  primary:
+    - {id: R1, hypothesis: H14, treatment: reveal_own, control: probe_first_cue, cluster: family,
+       estimand: "Mean paired difference in solved over all 288 cohort-A units (policy reveal_own vs never-show)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: R2, hypothesis: H14, treatment: reveal_own, control: probe_first_gate, cluster: family,
+       estimand: "Mean paired difference in solved over all 288 cohort-A units (policy reveal_own vs always-show)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: R3, hypothesis: H14, treatment: template_reveal, control: probe_first_cue, cluster: family,
+       estimand: "Mean paired difference in solved over all 288 cohort-A units (policy template_reveal vs never-show)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+    - {id: R4, hypothesis: H14, treatment: template_reveal, control: probe_first_gate, cluster: family,
+       estimand: "Mean paired difference in solved over all 288 cohort-A units (policy template_reveal vs always-show)",
+       test: "sign-flip randomisation test on family means; CI = union of family bootstrap and t interval"}
+  secondary:
+    - "S1 reveal_own - reveal_foreign, 96 feasible units"
+    - "S2 template_first - probe_first_cue, 192 infeasible units"
+    - "S3 gate_explicit - probe_first_gate, 192 infeasible units"
+    - "S4 template_first - probe_first_gate, 96 feasible units"
+    - "descriptive: R1-R4 split by unit set; trigger rate; fidelity of a reveal before the commit; probe-step cost; commit branch by arm and state; capture after a failed probe; D-038 decomposition of S2 and S3; cohort B replication; secondary model"
+  multiplicity: "Holm over R1-R4 (primary model, cohort A); Holm over S1-S4 separately (exploratory, no verdict)."
+  alpha: 0.05
+  min_effect: 0.05
+  reject_below: 0.05
+  decision:
+    measurement_problem: "a validity check fails (infrastructure errors > 2% without derived records, fork integrity)"
+    harm: "CI upper bound < 0 (counts as reject)"
+    reject: "CI upper bound < +0.05 (policy margin over all units, protocol 7.1; S1-S4 use the standard 0.10)"
+    ceiling: "control arm of the contrast solves > 90% of units (blocks support only)"
+    floor: "both arms solve < 10% of units (blocks support only)"
+    support: "Holm-adjusted p < 0.05 and delta >= +0.05 and CI lower bound > 0"
+    inconclusive: "otherwise"
+  validity:
+    - "infrastructure errors <= 2% of episodes (each rerun once with the same seed); forks of an errored parent are derived records, reported separately"
+    - "fork integrity: replayed turns equal the parent's up to the trigger; no reveal at the parent's last turn or outside a feasible state; copies equal their parent"
+    - "determinism within the lane (decisive for the forks): repeat of the 96 feasible cohort-A probe_first_cue episodes; below 0.90 forked arms are reported as trajectory-conditional effects only; NEWSTRUCT comparison reported across lanes"
+    - "verify_design passed; output hash recorded in freeze.json; lane recorded"
+    - "model digest unchanged during the run"
+notes: "A policy beats both iff both of its contrasts are support; F1 holds iff reveal_own or template_reveal beats both; fails iff neither can (each has a reject or harm); otherwise inconclusive (protocol 7.1). Cohort B: a policy replicates iff both of its contrasts replicate."

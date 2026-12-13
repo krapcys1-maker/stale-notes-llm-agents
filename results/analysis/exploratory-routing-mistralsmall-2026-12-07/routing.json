@@ -1,0 +1,75 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.069444,
+            0.131944
+          ],
+          "delta": 0.100694
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            0.034722,
+            0.173611
+          ],
+          "delta": 0.104167
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            0.020833,
+            0.100694
+          ],
+          "delta": 0.059028
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.604167,
+        "gate": 0.600694,
+        "oracle_unit": 0.774306,
+        "probe_reveal": 0.704861,
+        "visible_drop": 0.659722
+      },
+      "units": 288
+    },
+    "cohort_b": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.059028,
+            0.118056
+          ],
+          "delta": 0.086806
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            0.03125,
+            0.163194
+          ],
+          "delta": 0.097222
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            0.013889,
+            0.090278
+          ],
+          "delta": 0.052083
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.635417,
+        "gate": 0.625,
+        "oracle_unit": 0.795139,
+        "probe_reveal": 0.722222,
+        "visible_drop": 0.677083
+      },
+      "units": 288
+    }
+  },
+  "exploratory": true,
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "run": "results/raw/scomp-probe-newstruct-mistralsmall-20261206-v1"
+}

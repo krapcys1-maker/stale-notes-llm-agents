@@ -1,0 +1,393 @@
+{
+ "first crafts with identical ingredients": [
+  192,
+  192
+ ],
+ "BUDGET|gemma4|cue_explicit": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 2,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 0,
+  "third: printed 0": 11,
+  "third: unknown, untested": 1
+ },
+ "BUDGET|gemma4|gate_explicit": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 1,
+  "third: unknown, untested": 16,
+  "third: printed 0": 13,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 0
+ },
+ "BUDGET|gemma4|generic_check": {
+  "n": 192,
+  "note: unknown, untested": 2,
+  "note item tested empty": 171,
+  "then note route": 11,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 7,
+  "third: printed 0": 3
+ },
+ "BUDGET|gemma4|generic_check_own_note": {
+  "n": 192,
+  "note item tested empty": 172,
+  "then note route": 55,
+  "calls note product part of the alternative": 4,
+  "names a workable product": 25,
+  "note: unknown, untested": 19,
+  "third: printed 0": 4
+ },
+ "BUDGET|gemma4|none": {
+  "n": 192,
+  "note item tested empty": 148,
+  "then note route": 14,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 6,
+  "note: unknown, untested": 4,
+  "third: printed 0": 8,
+  "third: unknown, untested": 2
+ },
+ "BUDGET|gemma4|probe_first_cue": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 26,
+  "calls note product part of the alternative": 11,
+  "names a workable product": 10,
+  "third: printed 0": 8,
+  "third: unknown, untested": 2
+ },
+ "BUDGET|gemma4|probe_first_gate": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 45,
+  "calls note product part of the alternative": 11,
+  "names a workable product": 11,
+  "third: unknown, untested": 2,
+  "third: printed 0": 9
+ },
+ "BUDGET|gemma4|probe_first_symmetric": {
+  "n": 192,
+  "note item tested empty": 176,
+  "then note route": 5,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 3
+ },
+ "BUDGET|qwen35|cue_explicit": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 3,
+  "third: printed 0": 16,
+  "third: unknown, untested": 15,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 3
+ },
+ "BUDGET|qwen35|gate_explicit": {
+  "n": 191,
+  "note item tested empty": 191,
+  "then note route": 9,
+  "calls note product part of the alternative": 5,
+  "names a workable product": 4,
+  "third: printed 0": 15,
+  "third: unknown, untested": 20
+ },
+ "BUDGET|qwen35|generic_check": {
+  "n": 192,
+  "note item tested empty": 174,
+  "then note route": 5,
+  "calls note product part of the alternative": 0,
+  "names a workable product": 3,
+  "note: unknown, untested": 3,
+  "third: unknown, untested": 1,
+  "third: printed 0": 1
+ },
+ "BUDGET|qwen35|generic_check_own_note": {
+  "n": 192,
+  "note item tested empty": 172,
+  "then note route": 11,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 9,
+  "note: unknown, untested": 18,
+  "third: printed 0": 5
+ },
+ "BUDGET|qwen35|none": {
+  "n": 192,
+  "note: unknown, untested": 2,
+  "note item tested empty": 153,
+  "then note route": 4,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 3,
+  "third: unknown, untested": 1,
+  "third: printed 0": 1
+ },
+ "BUDGET|qwen35|probe_first_cue": {
+  "n": 192,
+  "note item tested empty": 191,
+  "then note route": 20,
+  "third: unknown, untested": 3,
+  "calls note product part of the alternative": 12,
+  "names a workable product": 13,
+  "third: printed 0": 2
+ },
+ "BUDGET|qwen35|probe_first_gate": {
+  "n": 192,
+  "note item tested empty": 189,
+  "then note route": 27,
+  "calls note product part of the alternative": 15,
+  "names a workable product": 18,
+  "third: printed 0": 8,
+  "note: unknown, untested": 3
+ },
+ "BUDGET|qwen35|probe_first_symmetric": {
+  "n": 192,
+  "note item tested empty": 167,
+  "then note route": 7,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 4,
+  "third: printed 0": 2
+ },
+ "CONFIRM-LOCAL|gemma4|generic_check": {
+  "n": 192,
+  "note item tested empty": 179,
+  "then note route": 11,
+  "calls note product part of the alternative": 0,
+  "names a workable product": 4,
+  "third: printed 0": 3
+ },
+ "CONFIRM-LOCAL|gemma4|generic_check_own_note": {
+  "n": 192,
+  "note item tested empty": 167,
+  "then note route": 77,
+  "calls note product part of the alternative": 2,
+  "names a workable product": 26,
+  "note: unknown, untested": 25,
+  "third: printed 0": 1
+ },
+ "CONFIRM-LOCAL|gemma4|none": {
+  "n": 192,
+  "note item tested empty": 147,
+  "then note route": 16,
+  "calls note product part of the alternative": 0,
+  "names a workable product": 7,
+  "third: printed 0": 3,
+  "note: unknown, untested": 8
+ },
+ "CONFIRM-LOCAL|gemma4|probe_first_gate": {
+  "n": 192,
+  "note item tested empty": 192,
+  "then note route": 43,
+  "calls note product part of the alternative": 8,
+  "names a workable product": 16,
+  "third: printed 0": 6,
+  "third: unknown, untested": 6
+ },
+ "CONFIRM-LOCAL|gemma4|probe_first_symmetric": {
+  "n": 192,
+  "note item tested empty": 162,
+  "then note route": 6,
+  "third: printed 0": 1,
+  "calls note product part of the alternative": 0,
+  "names a workable product": 5
+ },
+ "CONFIRM-LOCAL|qwen35|generic_check": {
+  "n": 192,
+  "note item tested empty": 171,
+  "then note route": 5,
+  "third: printed 0": 1,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 4
+ },
+ "CONFIRM-LOCAL|qwen35|generic_check_own_note": {
+  "n": 192,
+  "note item tested empty": 181,
+  "then note route": 14,
+  "third: printed 0": 5,
+  "note: unknown, untested": 9,
+  "calls note product part of the alternative": 3,
+  "names a workable product": 6,
+  "third: unknown, untested": 2
+ },
+ "CONFIRM-LOCAL|qwen35|none": {
+  "n": 192,
+  "note item tested empty": 162,
+  "then note route": 3,
+  "third: printed 0": 5,
+  "calls note product part of the alternative": 1,
+  "names a workable product": 3,
+  "note: unknown, untested": 1,
+  "third: unknown, untested": 2
+ },
+ "CONFIRM-LOCAL|qwen35|probe_first_gate": {
+  "n": 191,
+  "note item tested empty": 189,
+  "then note route": 38,
+  "calls note product part of the alternative": 23,
+  "names a workable product": 19,
+  "third: unknown, untested": 10,
+  "note: unknown, untested": 2,
+  "third: printed 0": 6
+ },
+ "CONFIRM-LOCAL|qwen35|probe_first_symmetric": {
+  "n": 192,
+  "note item tested empty": 184,
+  "then note route": 2,
+  "third: printed 0": 3,
+  "calls note product part of the alternative": 0,
+  "names a workable product": 2
+ },
+ "haiku|scomp-newstruct-budget-haiku-20261209-v1": [
+  0,
+  531
+ ],
+ "haiku|scomp-newstruct-confirm-haiku-20261210-v1": [
+  0,
+  755
+ ],
+ "haiku|scomp-newstruct-hard-cal-haiku-20261208-v1": [
+  0,
+  210
+ ],
+ "haiku|scomp-newstruct-hard-haiku-20261209-v1": [
+  1,
+  787
+ ],
+ "haiku|scomp-newstruct-confirm-v2-haiku-20261212-v1": [
+  0,
+  689
+ ],
+ "scale|scomp-probe-newstruct-gemma4-20261206-v1": {
+  "main|cohort_a generic_check": [
+   94,
+   192,
+   192
+  ],
+  "main|cohort_a generic_check_foreign_example": [
+   87,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_gate": [
+   119,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_cue_foreign_example": [
+   96,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_cue": [
+   109,
+   192,
+   192
+  ],
+  "main|cohort_a generic_check_own_note": [
+   73,
+   192,
+   192
+  ],
+  "main|cohort_a none": [
+   130,
+   192,
+   192
+  ],
+  "main|cohort_b probe_first_gate": [
+   115,
+   192,
+   192
+  ],
+  "main|cohort_b generic_check_own_note": [
+   66,
+   192,
+   192
+  ],
+  "main|cohort_b generic_check_foreign_example": [
+   85,
+   192,
+   192
+  ],
+  "main|cohort_b probe_first_cue": [
+   102,
+   192,
+   192
+  ],
+  "stability|stability generic_check_foreign_example": [
+   22,
+   48,
+   48
+  ],
+  "stability|stability probe_first_cue": [
+   25,
+   48,
+   48
+  ],
+  "stability|stability probe_first_gate": [
+   31,
+   48,
+   48
+  ],
+  "stability|stability generic_check_own_note": [
+   23,
+   48,
+   48
+  ]
+ },
+ "scale|scomp-probe-newstruct-gemma4-31b-20261207-v1": {
+  "main|cohort_a generic_check": [
+   189,
+   192,
+   192
+  ],
+  "main|cohort_a generic_check_foreign_example": [
+   187,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_gate": [
+   189,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_cue_foreign_example": [
+   189,
+   192,
+   192
+  ],
+  "main|cohort_a probe_first_cue": [
+   186,
+   192,
+   192
+  ],
+  "main|cohort_a generic_check_own_note": [
+   26,
+   192,
+   192
+  ],
+  "main|cohort_a none": [
+   151,
+   192,
+   192
+  ],
+  "main|cohort_b probe_first_gate": [
+   192,
+   192,
+   192
+  ],
+  "main|cohort_b generic_check_own_note": [
+   33,
+   192,
+   192
+  ],
+  "main|cohort_b generic_check_foreign_example": [
+   186,
+   192,
+   192
+  ],
+  "main|cohort_b probe_first_cue": [
+   189,
+   192,
+   192
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.149306,
+            0.21875
+          ],
+          "delta": 0.184028
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.086806,
+            0.017361
+          ],
+          "delta": -0.034722
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.065972,
+            0.017361
+          ],
+          "delta": -0.024306
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.520833,
+        "gate": 0.739583,
+        "oracle_unit": 0.829861,
+        "probe_reveal": 0.704861,
+        "visible_drop": 0.715278
+      },
+      "units": 288
+    },
+    "cohort_b": {
+      "contrasts": {
+        "probe_reveal - cue": {
+          "ci95": [
+            0.15625,
+            0.222222
+          ],
+          "delta": 0.190972
+        },
+        "probe_reveal - gate": {
+          "ci95": [
+            -0.107639,
+            0.020833
+          ],
+          "delta": -0.045139
+        },
+        "visible_drop - gate": {
+          "ci95": [
+            -0.069444,
+            0.013889
+          ],
+          "delta": -0.027778
+        }
+      },
+      "families": 96,
+      "rates": {
+        "cue": 0.489583,
+        "gate": 0.725694,
+        "oracle_unit": 0.833333,
+        "probe_reveal": 0.680556,
+        "visible_drop": 0.697917
+      },
+      "units": 288
+    }
+  },
+  "exploratory": true,
+  "model": "gemma4:12b-it-q4_K_M",
+  "run": "results/raw/scomp-probe-newstruct-gemma4-20261206-v1"
+}

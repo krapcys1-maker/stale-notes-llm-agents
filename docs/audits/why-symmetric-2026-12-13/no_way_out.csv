@@ -1,0 +1,5 @@
+experiment,model,note_route,candidates,other_route,other_candidates
+BUDGET,gemma4,45,3,146,3
+BUDGET,qwen35,27,2,156,56
+CONFIRM-LOCAL,gemma4,43,2,148,4
+CONFIRM-LOCAL,qwen35,38,9,149,60

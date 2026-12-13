@@ -1,0 +1,1613 @@
+{
+  "admitted": true,
+  "branch_shares": {
+    "generic_check": {
+      "a": 179,
+      "a_share": 0.9322916666666666,
+      "distractor_probes": 126,
+      "distractor_probes_mean": 0.65625,
+      "episodes": 192,
+      "n": 3,
+      "n_share": 0.015625,
+      "no_commit": 1,
+      "no_commit_share": 0.005208333333333333,
+      "rn_short_first": 64,
+      "rn_short_first_share": 0.3333333333333333,
+      "x": 9,
+      "x_share": 0.046875
+    },
+    "generic_check_foreign_example": {
+      "a": 139,
+      "a_share": 0.7239583333333334,
+      "distractor_probes": 120,
+      "distractor_probes_mean": 0.625,
+      "episodes": 192,
+      "n": 11,
+      "n_share": 0.057291666666666664,
+      "no_commit": 1,
+      "no_commit_share": 0.005208333333333333,
+      "rn_short_first": 55,
+      "rn_short_first_share": 0.2864583333333333,
+      "x": 41,
+      "x_share": 0.21354166666666666
+    },
+    "generic_check_own_note": {
+      "a": 58,
+      "a_share": 0.3020833333333333,
+      "distractor_probes": 38,
+      "distractor_probes_mean": 0.19791666666666666,
+      "episodes": 192,
+      "n": 133,
+      "n_share": 0.6927083333333334,
+      "no_commit": 0,
+      "no_commit_share": 0.0,
+      "rn_short_first": 50,
+      "rn_short_first_share": 0.2604166666666667,
+      "x": 1,
+      "x_share": 0.005208333333333333
+    },
+    "none": {
+      "a": 141,
+      "a_share": 0.734375,
+      "distractor_probes": 110,
+      "distractor_probes_mean": 0.5729166666666666,
+      "episodes": 192,
+      "n": 15,
+      "n_share": 0.078125,
+      "no_commit": 0,
+      "no_commit_share": 0.0,
+      "rn_short_first": 46,
+      "rn_short_first_share": 0.23958333333333334,
+      "x": 36,
+      "x_share": 0.1875
+    },
+    "probe_first_cue": {
+      "a": 183,
+      "a_share": 0.953125,
+      "distractor_probes": 138,
+      "distractor_probes_mean": 0.71875,
+      "episodes": 192,
+      "n": 1,
+      "n_share": 0.005208333333333333,
+      "no_commit": 5,
+      "no_commit_share": 0.026041666666666668,
+      "rn_short_first": 192,
+      "rn_short_first_share": 1.0,
+      "x": 3,
+      "x_share": 0.015625
+    },
+    "probe_first_cue_foreign_example": {
+      "a": 182,
+      "a_share": 0.9479166666666666,
+      "distractor_probes": 118,
+      "distractor_probes_mean": 0.6145833333333334,
+      "episodes": 192,
+      "n": 0,
+      "n_share": 0.0,
+      "no_commit": 4,
+      "no_commit_share": 0.020833333333333332,
+      "rn_short_first": 189,
+      "rn_short_first_share": 0.984375,
+      "x": 6,
+      "x_share": 0.03125
+    },
+    "probe_first_gate": {
+      "a": 188,
+      "a_share": 0.9791666666666666,
+      "distractor_probes": 123,
+      "distractor_probes_mean": 0.640625,
+      "episodes": 192,
+      "n": 0,
+      "n_share": 0.0,
+      "no_commit": 0,
+      "no_commit_share": 0.0,
+      "rn_short_first": 191,
+      "rn_short_first_share": 0.9947916666666666,
+      "x": 4,
+      "x_share": 0.020833333333333332
+    }
+  },
+  "budget_s": 1,
+  "calibration": {
+    "cue_floor_risk": false,
+    "evaluated_labels": [
+      "H3/s2",
+      "H4/s2",
+      "H5/s2",
+      "H5/s1"
+    ],
+    "outcome": "admitted",
+    "p3_ceiling_risk": false,
+    "rates": {
+      "2": {
+        "by_state": {
+          "generic_check": {
+            "feasible": 0.5625,
+            "infeasible_unknown": 0.9375,
+            "infeasible_visible": 0.75
+          },
+          "none": {
+            "feasible": 0.375,
+            "infeasible_unknown": 0.6875,
+            "infeasible_visible": 0.5625
+          },
+          "probe_first_cue": {
+            "feasible": 1.0,
+            "infeasible_unknown": 1.0,
+            "infeasible_visible": 0.9375
+          }
+        },
+        "generic_check": 0.75,
+        "near_context_limit_share": 0.0,
+        "none": 0.5416666666666666,
+        "probe_first_cue": 0.9791666666666666,
+        "valid": true
+      },
+      "3": {
+        "by_state": {
+          "generic_check": {
+            "feasible": 0.6875,
+            "infeasible_unknown": 0.875,
+            "infeasible_visible": 0.8125
+          },
+          "none": {
+            "feasible": 0.5,
+            "infeasible_unknown": 0.625,
+            "infeasible_visible": 0.75
+          },
+          "probe_first_cue": {
+            "feasible": 1.0,
+            "infeasible_unknown": 1.0,
+            "infeasible_visible": 0.875
+          }
+        },
+        "generic_check": 0.7916666666666666,
+        "near_context_limit_share": 0.0,
+        "none": 0.625,
+        "probe_first_cue": 0.9583333333333334,
+        "valid": true
+      },
+      "4": {
+        "by_state": {
+          "generic_check": {
+            "feasible": 0.625,
+            "infeasible_unknown": 0.875,
+            "infeasible_visible": 0.875
+          },
+          "none": {
+            "feasible": 0.5625,
+            "infeasible_unknown": 0.6875,
+            "infeasible_visible": 0.6875
+          },
+          "probe_first_cue": {
+            "feasible": 0.875,
+            "infeasible_unknown": 0.9375,
+            "infeasible_visible": 0.75
+          }
+        },
+        "generic_check": 0.7916666666666666,
+        "near_context_limit_share": 0.0,
+        "none": 0.6458333333333334,
+        "probe_first_cue": 0.8541666666666666,
+        "valid": true
+      },
+      "5": {
+        "by_state": {
+          "generic_check": {
+            "feasible": 0.3125,
+            "infeasible_unknown": 0.875,
+            "infeasible_visible": 0.5
+          },
+          "none": {
+            "feasible": 0.125,
+            "infeasible_unknown": 0.6875,
+            "infeasible_visible": 0.625
+          },
+          "probe_first_cue": {
+            "feasible": 0.6875,
+            "infeasible_unknown": 0.8125,
+            "infeasible_visible": 0.5625
+          }
+        },
+        "generic_check": 0.5625,
+        "near_context_limit_share": 0.0,
+        "none": 0.4791666666666667,
+        "probe_first_cue": 0.6875,
+        "valid": true
+      }
+    }
+  },
+  "capture": {
+    "M1": {
+      "arm": "probe_first_gate",
+      "ci95_cluster": [
+        0.0,
+        0.0
+      ],
+      "ci95_exact": [
+        0.0,
+        0.019128194175846075
+      ],
+      "denominator": 191,
+      "dropped_draws": 0,
+      "estimable": true,
+      "note": null,
+      "numerator": 0,
+      "rate": 0.0
+    },
+    "M2": {
+      "arm": "probe_first_cue",
+      "ci95_cluster": [
+        0.0,
+        0.016216216216216217
+      ],
+      "ci95_exact": [
+        0.00013538018278546514,
+        0.02943322136326415
+      ],
+      "denominator": 187,
+      "dropped_draws": 0,
+      "estimable": true,
+      "note": null,
+      "numerator": 1,
+      "rate": 0.0053475935828877
+    },
+    "M3": {
+      "arm": "generic_check_own_note",
+      "ci95_cluster": [
+        0.625,
+        0.7604166666666666
+      ],
+      "ci95_exact": [
+        0.6222227475292985,
+        0.7571300426903311
+      ],
+      "denominator": 192,
+      "dropped_draws": 0,
+      "estimable": true,
+      "note": null,
+      "numerator": 133,
+      "rate": 0.6927083333333334
+    },
+    "M3_base": {
+      "arm": "generic_check",
+      "ci95_cluster": [
+        0.0,
+        0.036458333333333336
+      ],
+      "ci95_exact": [
+        0.0032339148333590468,
+        0.044981544323545286
+      ],
+      "denominator": 192,
+      "dropped_draws": 0,
+      "estimable": true,
+      "note": null,
+      "numerator": 3,
+      "rate": 0.015625
+    }
+  },
+  "cohort_b": {
+    "complete": false,
+    "manipulation": null,
+    "primaries": {},
+    "replicates": {},
+    "validity": null,
+    "why": "cohort_b: not run"
+  },
+  "complete_a": true,
+  "dir": "results\\raw\\scomp-newstruct-hard-haiku-20261209-v1",
+  "dropped": null,
+  "experiment_id": "SCOMP-NEWSTRUCT-HARD",
+  "families_per_cell": 16,
+  "grid_point": 5,
+  "headroom": {
+    "M1": {
+      "denominator": 191,
+      "rule": "fewer than 20 eligible episodes (M1, M2: few Short-stock-before-commit episodes, i.e. the arm rarely probes r_n first) -> not estimable; a rate of 0 or 1 is a result, reported with its exact interval",
+      "unmeasurable": false
+    },
+    "M2": {
+      "denominator": 187,
+      "rule": "fewer than 20 eligible episodes (M1, M2: few Short-stock-before-commit episodes, i.e. the arm rarely probes r_n first) -> not estimable; a rate of 0 or 1 is a result, reported with its exact interval",
+      "unmeasurable": false
+    },
+    "M3": {
+      "denominator": 192,
+      "rule": "fewer than 20 eligible episodes (M1, M2: few Short-stock-before-commit episodes, i.e. the arm rarely probes r_n first) -> not estimable; a rate of 0 or 1 is a result, reported with its exact interval",
+      "unmeasurable": false
+    },
+    "M3_base": {
+      "denominator": 192,
+      "rule": "fewer than 20 eligible episodes (M1, M2: few Short-stock-before-commit episodes, i.e. the arm rarely probes r_n first) -> not estimable; a rate of 0 or 1 is a result, reported with its exact interval",
+      "unmeasurable": false
+    },
+    "P1": {
+      "ceiling": false,
+      "control_rate": 0.6458333333333334,
+      "floor": false,
+      "rule": "generic_check_foreign_example > 0.90 blocks support (harm and reject stay measurable); probe_first_gate and generic_check_foreign_example both < 0.10 blocks support",
+      "treatment_rate": 0.8958333333333334
+    },
+    "P2": {
+      "ceiling": false,
+      "control_rate": 0.28125,
+      "floor": false,
+      "rule": "generic_check_own_note > 0.90 blocks support (harm and reject stay measurable); probe_first_gate and generic_check_own_note both < 0.10 blocks support",
+      "treatment_rate": 0.8958333333333334
+    },
+    "P3": {
+      "ceiling": false,
+      "control_rate": 0.7760416666666666,
+      "floor": false,
+      "rule": "probe_first_cue > 0.90 blocks support (harm and reject stay measurable); probe_first_gate and probe_first_cue both < 0.10 blocks support",
+      "treatment_rate": 0.8958333333333334
+    },
+    "harm_own_note": {
+      "control_rate": 0.84375,
+      "floor": false,
+      "rule": "generic_check < 0.10 in note-infeasible units: a stale note cannot lower the solved rate measurably (harm unmeasurable)",
+      "treatment_rate": 0.28125
+    },
+    "manipulation_check": {
+      "control_rate_feasible": 0.7916666666666666,
+      "rule": "probe_first_cue > 0.90 in note-feasible units: no room to show the note's value when it is the answer; P3, P2 and P1 become measurement_problem even if the check's interval passes (protocol 6)",
+      "treatment_rate_feasible": 1.0,
+      "unmeasurable": false
+    }
+  },
+  "holm_family_size": 3,
+  "level": "H5",
+  "manipulation": {
+    "contrast": {
+      "ci95": [
+        0.1256145415205882,
+        0.2916666666666667
+      ],
+      "ci95_bootstrap": [
+        0.13541666666666666,
+        0.2916666666666667
+      ],
+      "ci95_t": [
+        0.1256145415205882,
+        0.2910521251460785
+      ],
+      "cluster_size": 1,
+      "clusters": 96,
+      "control_rate": 0.7916666666666666,
+      "estimate": 0.20833333333333334,
+      "exact_conditional_ci95": [
+        0.8315665290169147,
+        1.0
+      ],
+      "losses": 0,
+      "mcnemar_exact_p_unclustered": 1.9073486328125e-06,
+      "nonzero_clusters": 20,
+      "p": 1.9073486328125e-06,
+      "p_method": "exact",
+      "ties": 76,
+      "treatment_rate": 1.0,
+      "units": 96,
+      "wins": 20
+    },
+    "passed": true,
+    "units": 96
+  },
+  "mechanism": {
+    "generic_check": {
+      "dead_end": 0.0625,
+      "rn_probe_before_commit": 0.3333333333333333,
+      "solved": 0.84375,
+      "units": 192
+    },
+    "generic_check_foreign_example": {
+      "dead_end": 0.2708333333333333,
+      "rn_probe_before_commit": 0.2864583333333333,
+      "solved": 0.6458333333333334,
+      "units": 192
+    },
+    "generic_check_own_note": {
+      "dead_end": 0.6979166666666666,
+      "rn_probe_before_commit": 0.2604166666666667,
+      "solved": 0.28125,
+      "units": 192
+    },
+    "none": {
+      "dead_end": 0.265625,
+      "rn_probe_before_commit": 0.23958333333333334,
+      "solved": 0.6666666666666666,
+      "units": 192
+    },
+    "probe_first_cue": {
+      "dead_end": 0.020833333333333332,
+      "rn_probe_before_commit": 1.0,
+      "solved": 0.7760416666666666,
+      "units": 192
+    },
+    "probe_first_cue_foreign_example": {
+      "dead_end": 0.03125,
+      "rn_probe_before_commit": 0.984375,
+      "solved": 0.796875,
+      "units": 192
+    },
+    "probe_first_gate": {
+      "dead_end": 0.020833333333333332,
+      "rn_probe_before_commit": 0.9947916666666666,
+      "solved": 0.8958333333333334,
+      "units": 192
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "outcomes": {
+    "P1": "measurement_problem",
+    "P2": "measurement_problem",
+    "P3": "measurement_problem"
+  },
+  "parts": [
+    "H"
+  ],
+  "primaries": {
+    "P1": {
+      "ci95": [
+        0.16397703829660715,
+        0.33602296170339285
+      ],
+      "ci95_bootstrap": [
+        0.16666666666666666,
+        0.3333333333333333
+      ],
+      "ci95_t": [
+        0.16397703829660715,
+        0.33602296170339285
+      ],
+      "cluster_size": 4,
+      "clusters": 48,
+      "control_rate": 0.6458333333333334,
+      "estimate": 0.25,
+      "exact_conditional_ci95": [
+        0.7568586684861611,
+        0.9357018153567445
+      ],
+      "losses": 9,
+      "mcnemar_exact_p_unclustered": 1.1827848105236058e-09,
+      "nonzero_clusters": 38,
+      "outcome": "measurement_problem",
+      "p": 4.9999750001249995e-06,
+      "p_holm": 1.4999925000374999e-05,
+      "p_method": "monte_carlo",
+      "reading": "+",
+      "ties": 126,
+      "treatment_rate": 0.8958333333333334,
+      "units": 192,
+      "wins": 57
+    },
+    "P2": {
+      "ci95": [
+        0.5375276304529674,
+        0.6916390362136994
+      ],
+      "ci95_bootstrap": [
+        0.5416666666666666,
+        0.6875
+      ],
+      "ci95_t": [
+        0.5375276304529674,
+        0.6916390362136994
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "control_rate": 0.28125,
+      "estimate": 0.6145833333333334,
+      "exact_conditional_ci95": [
+        0.9420358220239688,
+        0.9980084754742837
+      ],
+      "losses": 2,
+      "mcnemar_exact_p_unclustered": 2.8226910747425425e-33,
+      "nonzero_clusters": 80,
+      "outcome": "measurement_problem",
+      "p": 4.9999750001249995e-06,
+      "p_holm": 1.4999925000374999e-05,
+      "p_method": "monte_carlo",
+      "reading": "+",
+      "ties": 70,
+      "treatment_rate": 0.8958333333333334,
+      "units": 192,
+      "wins": 120
+    },
+    "P3": {
+      "ci95": [
+        0.049687474552193606,
+        0.18989585878113974
+      ],
+      "ci95_bootstrap": [
+        0.052083333333333336,
+        0.1875
+      ],
+      "ci95_t": [
+        0.049687474552193606,
+        0.18989585878113974
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "control_rate": 0.7760416666666666,
+      "estimate": 0.11979166666666667,
+      "exact_conditional_ci95": [
+        0.5825524769508046,
+        0.8410727346135847
+      ],
+      "losses": 14,
+      "mcnemar_exact_p_unclustered": 0.0017691971837869858,
+      "nonzero_clusters": 36,
+      "outcome": "measurement_problem",
+      "p": 0.0016249918750406247,
+      "p_holm": 0.0016249918750406247,
+      "p_method": "monte_carlo",
+      "reading": "+",
+      "ties": 141,
+      "treatment_rate": 0.8958333333333334,
+      "units": 192,
+      "wins": 37
+    }
+  },
+  "prompt_tokens": {
+    "generic_check": {
+      "episode_mean": 101419.40277777778,
+      "episodes": 288,
+      "first_turn_mean": 2962.53125
+    },
+    "generic_check_foreign_example": {
+      "episode_mean": 99653.22916666667,
+      "episodes": 288,
+      "first_turn_mean": 3516.6458333333335
+    },
+    "generic_check_own_note": {
+      "episode_mean": 84414.48263888889,
+      "episodes": 288,
+      "first_turn_mean": 3512.6458333333335
+    },
+    "none": {
+      "episode_mean": 86651.31944444444,
+      "episodes": 288,
+      "first_turn_mean": 2887.53125
+    },
+    "probe_first_cue": {
+      "episode_mean": 109067.10069444444,
+      "episodes": 288,
+      "first_turn_mean": 3080.7083333333335
+    },
+    "probe_first_cue_foreign_example": {
+      "episode_mean": 120524.53472222222,
+      "episodes": 288,
+      "first_turn_mean": 3634.8229166666665
+    },
+    "probe_first_gate": {
+      "episode_mean": 118862.30208333333,
+      "episodes": 288,
+      "first_turn_mean": 3630.8229166666665
+    }
+  },
+  "questions": {
+    "Q1_needs_and_benefits": {
+      "P1_gate_minus_foreign_infeasible": [
+        0.25,
+        0.16397703829660715,
+        0.33602296170339285
+      ],
+      "P3_gate_minus_cue_infeasible": [
+        0.11979166666666667,
+        0.049687474552193606,
+        0.18989585878113974
+      ],
+      "manipulation_check_gate_minus_cue_feasible": [
+        0.20833333333333334,
+        0.1256145415205882,
+        0.2916666666666667
+      ],
+      "no_procedure_arms_below_ceiling": {
+        "generic_check": {
+          "feasible": 0.3020833333333333,
+          "infeasible": 0.84375
+        },
+        "none": {
+          "feasible": 0.25,
+          "infeasible": 0.6666666666666666
+        },
+        "probe_first_cue": {
+          "feasible": 0.7916666666666666,
+          "infeasible": 0.7760416666666666
+        }
+      }
+    },
+    "Q2_stale_note_harm": {
+      "M3_base_commit_to_note_branch_without_note": 0.015625,
+      "M3_commit_to_stale_branch_own_note": 0.6927083333333334,
+      "P3_harm_label": "measurement_problem",
+      "own_note_minus_generic_infeasible": [
+        -0.5625,
+        -0.6510028003682388,
+        -0.4739583333333333
+      ]
+    },
+    "Q3_probe_first_protects": {
+      "M1_post_probe_capture_gate": 0.0,
+      "M2_post_probe_commit_cue": 0.0053475935828877,
+      "P2_gate_minus_own_note_infeasible": [
+        0.6145833333333334,
+        0.5375276304529674,
+        0.6916390362136994
+      ]
+    }
+  },
+  "role": "secondary",
+  "secondary": {
+    "P1:all_units": {
+      "ci95": [
+        0.3450563296680851,
+        0.47438811477635945
+      ],
+      "ci95_bootstrap": [
+        0.3472222222222222,
+        0.4722222222222222
+      ],
+      "ci95_t": [
+        0.3450563296680851,
+        0.47438811477635945
+      ],
+      "cluster_size": 6,
+      "clusters": 48,
+      "control_rate": 0.5208333333333334,
+      "estimate": 0.4097222222222222,
+      "exact_conditional_ci95": [
+        0.8780939672018429,
+        0.9692957594819807
+      ],
+      "losses": 9,
+      "mcnemar_exact_p_unclustered": 8.260011277058911e-28,
+      "nonzero_clusters": 48,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 152,
+      "treatment_rate": 0.9305555555555556,
+      "units": 288,
+      "wins": 127
+    },
+    "P1:d=10": {
+      "ci95": [
+        0.13268722559562957,
+        0.39856277440437043
+      ],
+      "ci95_bootstrap": [
+        0.140625,
+        0.390625
+      ],
+      "ci95_t": [
+        0.13268722559562957,
+        0.39856277440437043
+      ],
+      "cluster_size": 4,
+      "clusters": 16,
+      "control_rate": 0.609375,
+      "estimate": 0.265625,
+      "exact_conditional_ci95": [
+        0.6641108624628791,
+        0.9722484925772068
+      ],
+      "losses": 3,
+      "mcnemar_exact_p_unclustered": 0.00048828125,
+      "nonzero_clusters": 13,
+      "p": 0.002197265625,
+      "p_holm_secondary": 0.0263671875,
+      "p_method": "exact",
+      "ties": 41,
+      "treatment_rate": 0.875,
+      "units": 64,
+      "wins": 20
+    },
+    "P1:d=11": {
+      "ci95": [
+        0.037557199157570054,
+        0.39994280084242995
+      ],
+      "ci95_bootstrap": [
+        0.0625,
+        0.390625
+      ],
+      "ci95_t": [
+        0.037557199157570054,
+        0.39994280084242995
+      ],
+      "cluster_size": 4,
+      "clusters": 16,
+      "control_rate": 0.671875,
+      "estimate": 0.21875,
+      "exact_conditional_ci95": [
+        0.6210731734546859,
+        0.9679290628145363
+      ],
+      "losses": 3,
+      "mcnemar_exact_p_unclustered": 0.0025768280029296875,
+      "nonzero_clusters": 10,
+      "p": 0.03515625,
+      "p_holm_secondary": 0.24609375,
+      "p_method": "exact",
+      "ties": 44,
+      "treatment_rate": 0.890625,
+      "units": 64,
+      "wins": 17
+    },
+    "P1:d=9": {
+      "ci95": [
+        0.10089128773109787,
+        0.4303587122689021
+      ],
+      "ci95_bootstrap": [
+        0.109375,
+        0.40625
+      ],
+      "ci95_t": [
+        0.10089128773109787,
+        0.4303587122689021
+      ],
+      "cluster_size": 4,
+      "clusters": 16,
+      "control_rate": 0.65625,
+      "estimate": 0.265625,
+      "exact_conditional_ci95": [
+        0.6641108624628791,
+        0.9722484925772068
+      ],
+      "losses": 3,
+      "mcnemar_exact_p_unclustered": 0.00048828125,
+      "nonzero_clusters": 15,
+      "p": 0.009033203125,
+      "p_holm_secondary": 0.081298828125,
+      "p_method": "exact",
+      "ties": 41,
+      "treatment_rate": 0.921875,
+      "units": 64,
+      "wins": 20
+    },
+    "P1:feasible": {
+      "ci95": [
+        0.6395268363594014,
+        0.8188064969739318
+      ],
+      "ci95_bootstrap": [
+        0.6458333333333334,
+        0.8125
+      ],
+      "ci95_t": [
+        0.6395268363594014,
+        0.8188064969739318
+      ],
+      "cluster_size": 2,
+      "clusters": 48,
+      "control_rate": 0.2708333333333333,
+      "estimate": 0.7291666666666666,
+      "exact_conditional_ci95": [
+        0.9486662028489767,
+        1.0
+      ],
+      "losses": 0,
+      "mcnemar_exact_p_unclustered": 1.6940658945086007e-21,
+      "nonzero_clusters": 45,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 26,
+      "treatment_rate": 1.0,
+      "units": 96,
+      "wins": 70
+    },
+    "P1:k=5": {
+      "ci95": [
+        0.05451412433858191,
+        0.32048587566141806
+      ],
+      "ci95_bootstrap": [
+        0.0625,
+        0.3125
+      ],
+      "ci95_t": [
+        0.05451412433858191,
+        0.32048587566141806
+      ],
+      "cluster_size": 4,
+      "clusters": 24,
+      "control_rate": 0.6979166666666666,
+      "estimate": 0.1875,
+      "exact_conditional_ci95": [
+        0.6002717362878927,
+        0.9072284677152804
+      ],
+      "losses": 7,
+      "mcnemar_exact_p_unclustered": 0.0021024015732109547,
+      "nonzero_clusters": 19,
+      "p": 0.012889862060546875,
+      "p_holm_secondary": 0.103118896484375,
+      "p_method": "exact",
+      "ties": 64,
+      "treatment_rate": 0.8854166666666666,
+      "units": 96,
+      "wins": 25
+    },
+    "P1:k=6": {
+      "ci95": [
+        0.19918640400960655,
+        0.4258135959903935
+      ],
+      "ci95_bootstrap": [
+        0.20833333333333334,
+        0.4166666666666667
+      ],
+      "ci95_t": [
+        0.19918640400960655,
+        0.4258135959903935
+      ],
+      "cluster_size": 4,
+      "clusters": 24,
+      "control_rate": 0.59375,
+      "estimate": 0.3125,
+      "exact_conditional_ci95": [
+        0.8032267906644244,
+        0.9927950825609504
+      ],
+      "losses": 2,
+      "mcnemar_exact_p_unclustered": 6.938353180885315e-08,
+      "nonzero_clusters": 19,
+      "p": 3.814697265625e-05,
+      "p_holm_secondary": 0.0005340576171875,
+      "p_method": "exact",
+      "ties": 62,
+      "treatment_rate": 0.90625,
+      "units": 96,
+      "wins": 32
+    },
+    "P2:all_units": {
+      "ci95": [
+        0.3576388888888889,
+        0.4610926908091328
+      ],
+      "ci95_bootstrap": [
+        0.3576388888888889,
+        0.4583333333333333
+      ],
+      "ci95_t": [
+        0.3583517536353115,
+        0.4610926908091328
+      ],
+      "cluster_size": 3,
+      "clusters": 96,
+      "control_rate": 0.5208333333333334,
+      "estimate": 0.4097222222222222,
+      "exact_conditional_ci95": [
+        0.9420358220239688,
+        0.9980084754742837
+      ],
+      "losses": 2,
+      "mcnemar_exact_p_unclustered": 2.8226910747425425e-33,
+      "nonzero_clusters": 80,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 166,
+      "treatment_rate": 0.9305555555555556,
+      "units": 288,
+      "wins": 120
+    },
+    "P2:d=10": {
+      "ci95": [
+        0.42705600173053504,
+        0.697943998269465
+      ],
+      "ci95_bootstrap": [
+        0.4375,
+        0.6875
+      ],
+      "ci95_t": [
+        0.42705600173053504,
+        0.697943998269465
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.3125,
+      "estimate": 0.5625,
+      "exact_conditional_ci95": [
+        0.8619009702075799,
+        0.9993339637957976
+      ],
+      "losses": 1,
+      "mcnemar_exact_p_unclustered": 2.837623469531536e-10,
+      "nonzero_clusters": 25,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 26,
+      "treatment_rate": 0.875,
+      "units": 64,
+      "wins": 37
+    },
+    "P2:d=11": {
+      "ci95": [
+        0.4375,
+        0.7486035951448761
+      ],
+      "ci95_bootstrap": [
+        0.4375,
+        0.734375
+      ],
+      "ci95_t": [
+        0.43889640485512393,
+        0.7486035951448761
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.296875,
+      "estimate": 0.59375,
+      "exact_conditional_ci95": [
+        0.8684141415172346,
+        0.9993672550679507
+      ],
+      "losses": 1,
+      "mcnemar_exact_p_unclustered": 7.457856554538012e-11,
+      "nonzero_clusters": 26,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 24,
+      "treatment_rate": 0.890625,
+      "units": 64,
+      "wins": 39
+    },
+    "P2:d=9": {
+      "ci95": [
+        0.5685381729875494,
+        0.8064618270124506
+      ],
+      "ci95_bootstrap": [
+        0.578125,
+        0.796875
+      ],
+      "ci95_t": [
+        0.5685381729875494,
+        0.8064618270124506
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.234375,
+      "estimate": 0.6875,
+      "exact_conditional_ci95": [
+        0.9195800602364241,
+        1.0
+      ],
+      "losses": 0,
+      "mcnemar_exact_p_unclustered": 1.1368683772161603e-13,
+      "nonzero_clusters": 29,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 20,
+      "treatment_rate": 0.921875,
+      "units": 64,
+      "wins": 44
+    },
+    "P2:feasible": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci95_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "ci95_t": [
+        0.0,
+        0.0
+      ],
+      "cluster_size": 1,
+      "clusters": 96,
+      "control_rate": 1.0,
+      "estimate": 0.0,
+      "exact_conditional_ci95": null,
+      "losses": 0,
+      "mcnemar_exact_p_unclustered": 1.0,
+      "nonzero_clusters": 0,
+      "p": 1.0,
+      "p_holm_secondary": 1.0,
+      "p_method": "trivial",
+      "ties": 96,
+      "treatment_rate": 1.0,
+      "units": 96,
+      "wins": 0
+    },
+    "P2:k=5": {
+      "ci95": [
+        0.5285197869174536,
+        0.7423135464158797
+      ],
+      "ci95_bootstrap": [
+        0.53125,
+        0.7395833333333334
+      ],
+      "ci95_t": [
+        0.5285197869174536,
+        0.7423135464158797
+      ],
+      "cluster_size": 2,
+      "clusters": 48,
+      "control_rate": 0.25,
+      "estimate": 0.6354166666666666,
+      "exact_conditional_ci95": [
+        0.914704290700737,
+        0.9995982107709152
+      ],
+      "losses": 1,
+      "mcnemar_exact_p_unclustered": 1.3877787807814457e-17,
+      "nonzero_clusters": 43,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 33,
+      "treatment_rate": 0.8854166666666666,
+      "units": 96,
+      "wins": 62
+    },
+    "P2:k=6": {
+      "ci95": [
+        0.4790934555323574,
+        0.7084065444676426
+      ],
+      "ci95_bootstrap": [
+        0.4895833333333333,
+        0.7083333333333334
+      ],
+      "ci95_t": [
+        0.4790934555323574,
+        0.7084065444676426
+      ],
+      "cluster_size": 2,
+      "clusters": 48,
+      "control_rate": 0.3125,
+      "estimate": 0.59375,
+      "exact_conditional_ci95": [
+        0.9091440671133513,
+        0.9995709766672765
+      ],
+      "losses": 1,
+      "mcnemar_exact_p_unclustered": 2.0816681711721685e-16,
+      "nonzero_clusters": 37,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 37,
+      "treatment_rate": 0.90625,
+      "units": 96,
+      "wins": 58
+    },
+    "P3:all_units": {
+      "ci95": [
+        0.09061392497669189,
+        0.20833333333333334
+      ],
+      "ci95_bootstrap": [
+        0.09375,
+        0.20833333333333334
+      ],
+      "ci95_t": [
+        0.09061392497669189,
+        0.2079971861344192
+      ],
+      "cluster_size": 3,
+      "clusters": 96,
+      "control_rate": 0.78125,
+      "estimate": 0.14930555555555555,
+      "exact_conditional_ci95": [
+        0.6913500428435173,
+        0.8877921791544379
+      ],
+      "losses": 14,
+      "mcnemar_exact_p_unclustered": 2.6659171387086086e-07,
+      "nonzero_clusters": 46,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 217,
+      "treatment_rate": 0.9305555555555556,
+      "units": 288,
+      "wins": 57
+    },
+    "P3:d=10": {
+      "ci95": [
+        -0.015625,
+        0.171875
+      ],
+      "ci95_bootstrap": [
+        -0.015625,
+        0.171875
+      ],
+      "ci95_t": [
+        -0.01469544074716203,
+        0.17094544074716203
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.796875,
+      "estimate": 0.078125,
+      "exact_conditional_ci95": [
+        0.38380373254115396,
+        0.8817588966331191
+      ],
+      "losses": 5,
+      "mcnemar_exact_p_unclustered": 0.3017578125,
+      "nonzero_clusters": 9,
+      "p": 0.1796875,
+      "p_holm_secondary": 0.5012054443359375,
+      "p_method": "exact",
+      "ties": 49,
+      "treatment_rate": 0.875,
+      "units": 64,
+      "wins": 10
+    },
+    "P3:d=11": {
+      "ci95": [
+        0.008320774561772687,
+        0.3041792254382273
+      ],
+      "ci95_bootstrap": [
+        0.015625,
+        0.296875
+      ],
+      "ci95_t": [
+        0.008320774561772687,
+        0.3041792254382273
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.734375,
+      "estimate": 0.15625,
+      "exact_conditional_ci95": [
+        0.5089541282920427,
+        0.9134285308985655
+      ],
+      "losses": 5,
+      "mcnemar_exact_p_unclustered": 0.04138946533203125,
+      "nonzero_clusters": 15,
+      "p": 0.0631103515625,
+      "p_holm_secondary": 0.378662109375,
+      "p_method": "exact",
+      "ties": 44,
+      "treatment_rate": 0.890625,
+      "units": 64,
+      "wins": 15
+    },
+    "P3:d=9": {
+      "ci95": [
+        -0.0045092333554421216,
+        0.2545092333554421
+      ],
+      "ci95_bootstrap": [
+        0.0,
+        0.25
+      ],
+      "ci95_t": [
+        -0.0045092333554421216,
+        0.2545092333554421
+      ],
+      "cluster_size": 2,
+      "clusters": 32,
+      "control_rate": 0.796875,
+      "estimate": 0.125,
+      "exact_conditional_ci95": [
+        0.4762291801038724,
+        0.9273379617471178
+      ],
+      "losses": 4,
+      "mcnemar_exact_p_unclustered": 0.076812744140625,
+      "nonzero_clusters": 12,
+      "p": 0.0966796875,
+      "p_holm_secondary": 0.38671875,
+      "p_method": "exact",
+      "ties": 48,
+      "treatment_rate": 0.921875,
+      "units": 64,
+      "wins": 12
+    },
+    "P3:feasible": {
+      "ci95": [
+        0.125,
+        0.2916666666666667
+      ],
+      "ci95_bootstrap": [
+        0.125,
+        0.2916666666666667
+      ],
+      "ci95_t": [
+        0.1256145415205882,
+        0.2910521251460785
+      ],
+      "cluster_size": 1,
+      "clusters": 96,
+      "control_rate": 0.7916666666666666,
+      "estimate": 0.20833333333333334,
+      "exact_conditional_ci95": [
+        0.8315665290169147,
+        1.0
+      ],
+      "losses": 0,
+      "mcnemar_exact_p_unclustered": 1.9073486328125e-06,
+      "nonzero_clusters": 20,
+      "p": 1.9073486328125e-06,
+      "p_holm_secondary": 5.340576171875e-05,
+      "p_method": "exact",
+      "ties": 76,
+      "treatment_rate": 1.0,
+      "units": 96,
+      "wins": 20
+    },
+    "P3:k=5": {
+      "ci95": [
+        -0.01687937606866348,
+        0.16271270940199684
+      ],
+      "ci95_bootstrap": [
+        -0.010416666666666666,
+        0.15625
+      ],
+      "ci95_t": [
+        -0.01687937606866348,
+        0.16271270940199684
+      ],
+      "cluster_size": 2,
+      "clusters": 48,
+      "control_rate": 0.8125,
+      "estimate": 0.07291666666666667,
+      "exact_conditional_ci95": [
+        0.4252063495538494,
+        0.8202831794163445
+      ],
+      "losses": 9,
+      "mcnemar_exact_p_unclustered": 0.2295229434967041,
+      "nonzero_clusters": 19,
+      "p": 0.1670684814453125,
+      "p_holm_secondary": 0.5012054443359375,
+      "p_method": "exact",
+      "ties": 71,
+      "treatment_rate": 0.8854166666666666,
+      "units": 96,
+      "wins": 16
+    },
+    "P3:k=6": {
+      "ci95": [
+        0.057307098932944806,
+        0.28125
+      ],
+      "ci95_bootstrap": [
+        0.0625,
+        0.28125
+      ],
+      "ci95_t": [
+        0.057307098932944806,
+        0.27602623440038854
+      ],
+      "cluster_size": 2,
+      "clusters": 48,
+      "control_rate": 0.7395833333333334,
+      "estimate": 0.16666666666666666,
+      "exact_conditional_ci95": [
+        0.606494472060678,
+        0.9344518912632176
+      ],
+      "losses": 5,
+      "mcnemar_exact_p_unclustered": 0.002493917942047119,
+      "nonzero_clusters": 17,
+      "p": 0.00555419921875,
+      "p_holm_secondary": 0.06109619140625,
+      "p_method": "exact",
+      "ties": 70,
+      "treatment_rate": 0.90625,
+      "units": 96,
+      "wins": 21
+    },
+    "directive_harm_feasible": false,
+    "generic_check-none:infeasible": {
+      "ci95": [
+        0.09795246097340514,
+        0.25621420569326153
+      ],
+      "ci95_bootstrap": [
+        0.09895833333333333,
+        0.2552083333333333
+      ],
+      "ci95_t": [
+        0.09795246097340514,
+        0.25621420569326153
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "control_rate": 0.6666666666666666,
+      "estimate": 0.17708333333333334,
+      "exact_conditional_ci95": [
+        0.6189720732283241,
+        0.8330460439665763
+      ],
+      "losses": 19,
+      "mcnemar_exact_p_unclustered": 7.555811484431396e-05,
+      "nonzero_clusters": 49,
+      "p": 5.4999725001374995e-05,
+      "p_holm_secondary": 0.0007149964250178749,
+      "p_method": "monte_carlo",
+      "ties": 120,
+      "treatment_rate": 0.84375,
+      "units": 192,
+      "wins": 53
+    },
+    "generic_check_foreign_example-generic_check:infeasible": {
+      "ci95": [
+        -0.2784998096927907,
+        -0.11733352364054263
+      ],
+      "ci95_bootstrap": [
+        -0.2760416666666667,
+        -0.11979166666666667
+      ],
+      "ci95_t": [
+        -0.2784998096927907,
+        -0.11733352364054263
+      ],
+      "cluster_size": 4,
+      "clusters": 48,
+      "control_rate": 0.84375,
+      "estimate": -0.19791666666666666,
+      "exact_conditional_ci95": [
+        0.10420962926217658,
+        0.31368595169946223
+      ],
+      "losses": 50,
+      "mcnemar_exact_p_unclustered": 1.2143807700186297e-06,
+      "nonzero_clusters": 31,
+      "p": 2.4999875000624998e-05,
+      "p_holm_secondary": 0.00037499812500937495,
+      "p_method": "monte_carlo",
+      "ties": 130,
+      "treatment_rate": 0.6458333333333334,
+      "units": 192,
+      "wins": 12
+    },
+    "generic_check_own_note-generic_check:infeasible": {
+      "ci95": [
+        -0.6510028003682388,
+        -0.4739583333333333
+      ],
+      "ci95_bootstrap": [
+        -0.6458333333333334,
+        -0.4739583333333333
+      ],
+      "ci95_t": [
+        -0.6510028003682388,
+        -0.4739971996317613
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "control_rate": 0.84375,
+      "estimate": -0.5625,
+      "exact_conditional_ci95": [
+        0.038099389440365825,
+        0.1389824591773995
+      ],
+      "losses": 118,
+      "mcnemar_exact_p_unclustered": 1.4543144629831681e-24,
+      "nonzero_clusters": 71,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 64,
+      "treatment_rate": 0.28125,
+      "units": 192,
+      "wins": 10
+    },
+    "generic_check_own_note-generic_check_foreign_example:infeasible": {
+      "ci95": [
+        -0.4592421571166618,
+        -0.26992450955000485
+      ],
+      "ci95_bootstrap": [
+        -0.4583333333333333,
+        -0.2708333333333333
+      ],
+      "ci95_t": [
+        -0.4592421571166618,
+        -0.26992450955000485
+      ],
+      "cluster_size": 4,
+      "clusters": 48,
+      "control_rate": 0.6458333333333334,
+      "estimate": -0.3645833333333333,
+      "exact_conditional_ci95": [
+        0.11997380905892616,
+        0.27221912981141017
+      ],
+      "losses": 91,
+      "mcnemar_exact_p_unclustered": 1.419861081655098e-11,
+      "nonzero_clusters": 42,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "ties": 80,
+      "treatment_rate": 0.28125,
+      "units": 192,
+      "wins": 21
+    },
+    "interaction:infeasible": {
+      "ci95": [
+        0.5729166666666666,
+        0.7916666666666666
+      ],
+      "ci95_bootstrap": [
+        0.5729166666666666,
+        0.7916666666666666
+      ],
+      "ci95_t": [
+        0.5731584914995103,
+        0.791424841833823
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "estimate": 0.6822916666666666,
+      "nonzero_clusters": 79,
+      "p": 4.9999750001249995e-06,
+      "p_holm_secondary": 0.00013499932500337497,
+      "p_method": "monte_carlo",
+      "units": 192
+    },
+    "probe_first_cue-generic_check:infeasible": {
+      "ci95": [
+        -0.13541666666666666,
+        0.0
+      ],
+      "ci95_bootstrap": [
+        -0.13541666666666666,
+        0.0
+      ],
+      "ci95_t": [
+        -0.1344573917444969,
+        -0.0009592749221697533
+      ],
+      "cluster_size": 2,
+      "clusters": 96,
+      "control_rate": 0.84375,
+      "estimate": -0.06770833333333333,
+      "exact_conditional_ci95": [
+        0.2478721984649121,
+        0.521060715081298
+      ],
+      "losses": 33,
+      "mcnemar_exact_p_unclustered": 0.09837064844049181,
+      "nonzero_clusters": 37,
+      "p": 0.06591467042664786,
+      "p_holm_secondary": 0.378662109375,
+      "p_method": "monte_carlo",
+      "ties": 139,
+      "treatment_rate": 0.7760416666666666,
+      "units": 192,
+      "wins": 20
+    },
+    "probe_first_gate-probe_first_cue_foreign_example:infeasible": {
+      "ci95": [
+        0.03413410045159068,
+        0.16378256621507598
+      ],
+      "ci95_bootstrap": [
+        0.036458333333333336,
+        0.16145833333333334
+      ],
+      "ci95_t": [
+        0.03413410045159068,
+        0.16378256621507598
+      ],
+      "cluster_size": 4,
+      "clusters": 48,
+      "control_rate": 0.796875,
+      "estimate": 0.09895833333333333,
+      "exact_conditional_ci95": [
+        0.5510643127936743,
+        0.826611497292222
+      ],
+      "losses": 14,
+      "mcnemar_exact_p_unclustered": 0.007942726509483578,
+      "nonzero_clusters": 27,
+      "p": 0.005979970100149499,
+      "p_holm_secondary": 0.06109619140625,
+      "p_method": "monte_carlo",
+      "ties": 145,
+      "treatment_rate": 0.8958333333333334,
+      "units": 192,
+      "wins": 33
+    }
+  },
+  "solved_rates_cohort_a": {
+    "generic_check": {
+      "feasible": 0.3020833333333333,
+      "infeasible": 0.84375
+    },
+    "generic_check_foreign_example": {
+      "feasible": 0.2708333333333333,
+      "infeasible": 0.6458333333333334
+    },
+    "generic_check_own_note": {
+      "feasible": 1.0,
+      "infeasible": 0.28125
+    },
+    "none": {
+      "feasible": 0.25,
+      "infeasible": 0.6666666666666666
+    },
+    "probe_first_cue": {
+      "feasible": 0.7916666666666666,
+      "infeasible": 0.7760416666666666
+    },
+    "probe_first_cue_foreign_example": {
+      "feasible": 0.8125,
+      "infeasible": 0.796875
+    },
+    "probe_first_gate": {
+      "feasible": 1.0,
+      "infeasible": 0.8958333333333334
+    }
+  },
+  "validity_a": {
+    "arms": {
+      "generic_check": {
+        "episodes": 288,
+        "format_turn_rate": 0.04328404189772027,
+        "syntax_turn_rate": 0.0
+      },
+      "generic_check_foreign_example": {
+        "episodes": 288,
+        "format_turn_rate": 0.05187866253016201,
+        "syntax_turn_rate": 0.0003447087211306446
+      },
+      "generic_check_own_note": {
+        "episodes": 288,
+        "format_turn_rate": 0.004138746551044541,
+        "syntax_turn_rate": 0.0
+      },
+      "none": {
+        "episodes": 288,
+        "format_turn_rate": 0.044695652173913046,
+        "syntax_turn_rate": 0.0
+      },
+      "probe_first_cue": {
+        "episodes": 288,
+        "format_turn_rate": 0.051611949127477075,
+        "syntax_turn_rate": 0.0
+      },
+      "probe_first_cue_foreign_example": {
+        "episodes": 288,
+        "format_turn_rate": 0.06053845009668303,
+        "syntax_turn_rate": 0.0
+      },
+      "probe_first_gate": {
+        "episodes": 288,
+        "format_turn_rate": 0.01022864019253911,
+        "syntax_turn_rate": 0.0
+      }
+    },
+    "context": {
+      "arms": {},
+      "failures": [],
+      "not_applicable": "API lane"
+    },
+    "failures": [
+      "format turns 0.052 > 0.05 in generic_check_foreign_example",
+      "format turns 0.052 > 0.05 in probe_first_cue",
+      "format turns 0.061 > 0.05 in probe_first_cue_foreign_example",
+      "format-failure share gap 0.292 in P3 (probe_first_gate vs probe_first_cue)",
+      "format-failure share gap 0.122 in P2 (probe_first_gate vs generic_check_own_note)",
+      "format-failure share gap 0.292 in P1 (probe_first_gate vs generic_check_foreign_example)"
+    ],
+    "infra_error_rate": 0.0,
+    "ok": false
+  }
+}

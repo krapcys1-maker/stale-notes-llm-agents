@@ -1,0 +1,243 @@
+{
+  "cohorts": {
+    "cohort_a": {
+      "X1": {
+        "ci95": [
+          -0.171875,
+          0.1875
+        ],
+        "estimate": 0.015625,
+        "families": 64,
+        "label": "inconclusive",
+        "p": 1.0,
+        "p_holm": 1.0,
+        "predicted_sign": "-",
+        "test": "depth-label permutation (d=5 vs d=3 families)"
+      },
+      "X1_slope_supplementary": 0.007812499999999998,
+      "X2": {
+        "ci95": [
+          0.010416666666666666,
+          0.14583333333333334
+        ],
+        "estimate": 0.078125,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.0324967503249675,
+        "p_holm": 0.194980501949805,
+        "predicted_sign": "+"
+      },
+      "X3": {
+        "ci95": [
+          -0.19791666666666666,
+          0.125
+        ],
+        "estimate": -0.041666666666666664,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.7097290270972902,
+        "p_holm": 1.0,
+        "predicted_sign": "-"
+      },
+      "X3b": {
+        "ci95": [
+          -0.052083333333333336,
+          0.19791666666666666
+        ],
+        "estimate": 0.07291666666666667,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.30386961303869614,
+        "p_holm": 1.0,
+        "predicted_sign": "-"
+      },
+      "X4a": {
+        "ci95": [
+          -0.3385416666666667,
+          -0.10416666666666667
+        ],
+        "estimate": -0.21875,
+        "families": 96,
+        "label": "consistent",
+        "p": 0.0006999300069993001,
+        "p_holm": 0.004899510048995101,
+        "predicted_sign": "-"
+      },
+      "X4b": {
+        "ci95": [
+          -1.28125,
+          -0.6197916666666666
+        ],
+        "estimate": -0.9427083333333334,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X5": {
+        "ci95": [
+          -0.12687031987487365,
+          0.042896299164933954
+        ],
+        "estimate": -0.04054669703872437,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.37616238376162386,
+        "p_holm": 1.0,
+        "predicted_sign": "+",
+        "test": "permutation of p within depth strata"
+      },
+      "amendment1": {
+        "X5a": {
+          "ci95": [
+            -0.13310116545695846,
+            0.041315293374986004
+          ],
+          "companion_D_coef_p": 0.028465346534653473,
+          "estimate": -0.044709158415841645,
+          "families": 96,
+          "label": "inconclusive",
+          "p": 0.3250674932506749,
+          "p_holm": 0.6501349865013498,
+          "predicted_sign": "+"
+        },
+        "X5b": {
+          "ci95": [
+            -0.11458333333333334,
+            0.16666666666666666
+          ],
+          "descriptive_k3_decoy_mean_C": 0.0,
+          "estimate": 0.02083333333333333,
+          "families": 72,
+          "k2_mean_C": 0.10416666666666667,
+          "label": "inconclusive",
+          "p": 0.8459154084591541,
+          "p_holm": 0.8459154084591541,
+          "predicted_sign": "+"
+        }
+      }
+    },
+    "cohort_b": {
+      "X1": {
+        "ci95": [
+          -0.46875,
+          0.0
+        ],
+        "estimate": -0.234375,
+        "families": 64,
+        "label": "inconclusive",
+        "p": 0.08299170082991701,
+        "p_holm": 0.49795020497950204,
+        "predicted_sign": "-",
+        "test": "depth-label permutation (d=5 vs d=3 families)"
+      },
+      "X1_slope_supplementary": -0.1171875,
+      "X2": {
+        "ci95": [
+          -0.020833333333333332,
+          0.15625
+        ],
+        "estimate": 0.06770833333333333,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.1658834116588341,
+        "p_holm": 0.6635336466353364,
+        "predicted_sign": "+"
+      },
+      "X3": {
+        "ci95": [
+          -0.1875,
+          0.125
+        ],
+        "estimate": -0.03125,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.795920407959204,
+        "p_holm": 1.0,
+        "predicted_sign": "-"
+      },
+      "X3b": {
+        "ci95": [
+          -0.041666666666666664,
+          0.20833333333333334
+        ],
+        "estimate": 0.08333333333333333,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.24877512248775122,
+        "p_holm": 0.7463253674632536,
+        "predicted_sign": "-"
+      },
+      "X4a": {
+        "ci95": [
+          -0.5208333333333334,
+          -0.2916666666666667
+        ],
+        "estimate": -0.4010416666666667,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X4b": {
+        "ci95": [
+          -1.7916666666666667,
+          -1.2239583333333333
+        ],
+        "estimate": -1.5052083333333333,
+        "families": 96,
+        "label": "consistent",
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.0007999200079992001,
+        "predicted_sign": "-"
+      },
+      "X5": {
+        "ci95": [
+          -0.0008321210857362444,
+          0.18136599277100415
+        ],
+        "estimate": 0.08619024625784645,
+        "families": 96,
+        "label": "inconclusive",
+        "p": 0.11138886111388861,
+        "p_holm": 0.5569443055694431,
+        "predicted_sign": "+",
+        "test": "permutation of p within depth strata"
+      },
+      "amendment1": {
+        "X5a": {
+          "ci95": [
+            -0.0014343056284313004,
+            0.17969919911220433
+          ],
+          "companion_D_coef_p": -0.07105775470473719,
+          "estimate": 0.08460415314730702,
+          "families": 96,
+          "label": "inconclusive",
+          "p": 0.13358664133586642,
+          "p_holm": 0.26717328267173285,
+          "predicted_sign": "+"
+        },
+        "X5b": {
+          "ci95": [
+            -0.2916666666666667,
+            0.041666666666666664
+          ],
+          "descriptive_k3_decoy_mean_C": 0.125,
+          "estimate": -0.125,
+          "families": 72,
+          "k2_mean_C": 0.08333333333333333,
+          "label": "inconclusive",
+          "p": 0.30016998300169984,
+          "p_holm": 0.30016998300169984,
+          "predicted_sign": "+"
+        }
+      }
+    }
+  },
+  "exploratory": true,
+  "model": "gemma4:12b-it-q4_K_M",
+  "run": "results/raw/scomp-probe-newstruct-gemma4-20261206-v1"
+}

@@ -1,0 +1,683 @@
+# Export for the public release; only the experiments of the preprint. Operational notes, run directories and costs are left out.
+hypotheses:
+- id: H1
+  statement: A stale procedure in memory (contradicting the current state) harms the agent when actions irreversibly commit
+    resources.
+  status: partially_supported
+  scope: SCOMP workshop simulator, models without a command-syntax problem (Qwen3.5, Gemma 4). Not observed for Haiku under
+    scarcity (SCOMP-7-CODEX); reversed for Qwen2.5, for which any note helps as a syntax example.
+  summary: In state 1 an unfiltered stale note is worse than no note (pooled 19 W / 45 L over four runs; post hoc, non-independent
+    units). SCOMP-2 shows that the agent copies the note, which makes its contrast near-tautological.
+  history:
+  - date: 2026-12-06
+    status: supported
+    note: Imported from the coordinator's hypothesis table.
+    evidence:
+    - E-001
+    - E-002
+    - E-003
+  - date: 2026-12-06
+    status: partially_supported
+    note: 'Scientific audit and re-analysis: harm holds in state 1 for Qwen3.5 and Gemma 4 only; no harm for Haiku (SCOMP-7-CODEX);
+      benefit for Qwen2.5 (syntax). E-002 retracted (measurement-problem experiment).'
+    evidence:
+    - E-026
+    - E-032
+- id: H3
+  statement: A third gate state, "check first" for unknown state or low verifier confidence, improves results over plain memory.
+  status: partially_supported
+  scope: 'Only the unknown-state branch (PROBE-FIRST) in partially observed state-1 cells: 12 families per run, one template,
+    the template on which the mechanism was developed. The low-confidence branch is not supported.'
+  summary: 'PROBE-FIRST vs unfiltered memory in partial state 1: 25/5 pooled; vs no memory 14/5 (p = 0.064). Low-confidence
+    routing alone (SCOMP-12 calibrated vs noisy 3-way): 2/0. SCOMP-10, 11 and 12 do not survive programme-wide Holm. An independent
+    test on new structures is pre-registered (SCOMP-PROBE-NEWSTRUCT, H12 and H13).'
+  history:
+  - date: 2026-12-06
+    status: supported
+    note: Imported; SCOMP-10, 11, 12 with CI > 0, SCOMP-9 and SCOMP-13 inconclusive.
+    evidence:
+    - E-005
+    - E-006
+    - E-007
+    - E-008
+    - E-009
+  - date: 2026-12-06
+    status: partially_supported
+    note: 'Re-analysis: the headline gains mix the gold note (state 0), drop/warn recovery (visible) and probing (partial);
+      only the probing component is a gain specific to H3. E-008 retracted and split into E-027/E-028.'
+    evidence:
+    - E-027
+    - E-028
+    - E-034
+- id: H4
+  statement: For weaker models, warning while keeping the note as a template beats hiding the note.
+  status: partially_supported
+  scope: Qwen2.5 only, descriptive (SCOMP-SYNTAX-CONTROL Part B); Gemma 4 null (14A). Warning beats hiding the note, not showing
+    it unfiltered.
+  summary: 'Under the frozen prompt the drop arm failed by syntax (SCOMP-14B). With an identical syntax rule in every arm,
+    warn-and-adapt 17/36 vs drop 4/36 vs unfiltered 24/36: warning beats hiding but is below the unfiltered note.'
+  history:
+  - date: 2026-12-06
+    status: partially_supported
+    note: Imported; SCOMP-14B +47.2 pp, SCOMP-14A 0.0 pp.
+    evidence:
+    - E-010
+    - E-011
+  - date: 2026-12-06
+    status: confounded
+    note: Re-analysis of failure modes; E-010 retracted.
+    evidence:
+    - E-029
+  - date: 2026-12-06
+    status: partially_supported
+    note: 'SCOMP-SYNTAX-CONTROL Part B (descriptive, Qwen2.5): with the syntax rule warning beats hiding the note (+36 pp),
+      and the drop arm still fails when its syntax errors are removed; warning does not beat the unfiltered note (−19 pp).'
+    evidence:
+    - E-043
+    - E-044
+- id: H5
+  statement: The gate's gain does not come only from the verifier's cue.
+  status: confounded
+  scope: The cue-only arm differs from the gate in instructions and information, and the gate also shows the gold sequence;
+    15C is a syntax effect.
+  summary: In partially observed state-1 cells the note adds to the same PROBE-FIRST directive (23/3 pooled over five runs),
+    but there the stale note differs from the solution in two tokens and acts as a solution template. Whether an own note
+    beats a foreign example is tested in SCOMP-NOTE-CONTROL and SCOMP-PROBE-NEWSTRUCT.
+  history:
+  - date: 2026-12-06
+    status: partially_supported
+    note: Imported; SCOMP-15 ablation.
+    evidence:
+    - E-012
+    - E-013
+    - E-014
+  - date: 2026-12-06
+    status: confounded
+    note: Audit (F-3) and re-analysis; E-014 retracted (syntax).
+    evidence:
+    - E-030
+    - E-035
+- id: H6
+  statement: The procedural note alone yields a gain under identical instructions.
+  status: confounded
+  scope: The literal contrast holds for Mistral (survives programme-wide Holm), but in every environment the note is the verified
+    solution (workshop state 0) or the gold path of a sibling task (ScienceWorld).
+  summary: 'Note-alone gains lie in state 0, where the note is the answer (+23.6 pp, 43/2); in state 1 +8.0 pp (34/20, p =
+    0.076). Not evidence about memory beyond being handed the answer. Retest: SCOMP-NOTE-CONTROL (H10).'
+  history:
+  - date: 2026-12-06
+    status: supported
+    note: Imported; SCOMP-16 and ScienceWorld.
+    evidence:
+    - E-015
+    - E-016
+    - E-017
+    - E-018
+  - date: 2026-12-06
+    status: confounded
+    note: Audit (F-1, F-15, F-16) and re-analysis by state; SCOMP-16 Qwen3.5 (interrupted) registered.
+    evidence:
+    - E-036
+    - E-037
+    - E-038
+- id: H10
+  statement: When the stored procedure is not executable in the current state, showing the agent's own past procedure for
+    this goal solves more units than showing a solved procedure of a different family of the same template, under identical
+    instructions.
+  status: proposed
+  scope: Two-hop workshop template, new disjoint vocabulary, state 1 only; Gemma 4, Qwen3.5 and (if calibration admits it)
+    Claude Haiku.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-NOTE-CONTROL.md
+    experiment: SCOMP-NOTE-CONTROL
+    primary: own_stale_note − foreign_solution, 144 cohort-A state-1 units per model in 72 family-pair clusters, sign-flip
+      randomisation test and union CI, Holm over the primary models (2-3); manipulation check own_gold − no_note.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered from the audit (experiment 2) and the re-analysis; no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Registration revised before any data (protocol revision 2): clustered family-level analysis, cohort-B replication,
+      Haiku as conditional primary model, verdict rules of ANALYSIS-STANDARD. Revision 1 text is in commit bbd2df0.'
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      reject threshold CI upper bound < +10 pp, harm label, ceiling and floor block support only, neutral system-prompt sentence
+      about shown procedures, 48-unit calibration.'
+- id: H11
+  statement: 'The Qwen2.5 floor and most of the gate''s advantage over cue-only in SCOMP-15C are due to command syntax: with
+    an identical one-item-per-get rule in every arm, the gate − cue-only difference shrinks to at most half its size under
+    the frozen prompt.'
+  status: inconclusive
+  summary: With the syntax rule the gate − cue-only gain stays large (+48.6 pp on Part A, +37.5 pp on Part C); how much of
+    the frozen-prompt gain is syntax differs between the parts (D = −4 pp vs −22 pp), so H11 is neither supported nor rejected.
+    The Qwen2.5 none-arm floor rises from 1/72 to 16/72 with the rule.
+  scope: Frozen SCOMP-15 units and arms, Qwen2.5 14B.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-SYNTAX-CONTROL.md
+    experiment: SCOMP-SYNTAX-CONTROL
+    primary: G = E_s − 0.5 × E_f with E = gate − cue under each prompt (and D = E_s − E_f), 72 units in 36 family clusters,
+      union CI and randomisation test of ANALYSIS-STANDARD; replication on 36 new families (Part C).
+    support: Manipulation check passed (syntax turns in none + cue fall ≥ 70%), frozen effect E_f ≥ +20 pp and CI upper bound
+      of G < 0, in Part A and again in Part C.
+    reject: Manipulation check passed, E_f ≥ +20 pp and CI lower bound of G > 0, in Part A and again in Part C.
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered from the audit (experiment 3) and the re-analysis failure modes; no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Registration revised before any data (protocol revision 2): replication on 36 new families (Part C), fresh-call
+      stability re-draw. Revision 1 text is in commit bbd2df0.'
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      symmetric decision statistic G = E_s − 0.5 E_f instead of the point ratio R, standard CI rule.'
+  - date: 2026-12-06
+    status: inconclusive
+    note: SCOMP-SYNTAX-CONTROL completed. Part A rejected H11 (the gate keeps most of its advantage over cue-only under the
+      syntax rule); the Part C replication did not (CI of G includes 0, D below 0), so the pre-registered verdict is inconclusive.
+      In both parts a large gate − cue-only gain remains with syntax errors removed.
+    evidence:
+    - E-042
+- id: H12
+  statement: On new partially observed workshop structures, in units where the stored verified procedure for the goal is not
+    executable, the SCOMP PROBE-FIRST package (stored procedure + state-specific probe directive + generic check instruction)
+    solves more units than the generic check instruction plus a solved example from a different family.
+  status: partially_supported
+  scope: New generator (2-3 branches, depth 3-5, several unknown items with one relevant), disjoint vocabulary; Gemma 4, Qwen3.5
+    and (if calibration admits it) Claude Haiku.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-PROBE-NEWSTRUCT.md
+    experiment: SCOMP-PROBE-NEWSTRUCT
+    primary: P1 = probe_first_gate − generic_check_foreign_example, 192 cohort-A note-infeasible units per model in 48 family-pair
+      clusters, sign-flip randomisation test and union CI, Holm over 6-9 tests; manipulation check in the 96 note-feasible
+      units.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered from the audit (experiment 8) and the re-analysis (component C4c); no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Registration revised before any data (protocol revision 2): clustered family-level analysis, cohort-B replication,
+      Haiku as conditional primary model, verdict rules of ANALYSIS-STANDARD; the treatment arm now uses the matched directive
+      wording (frozen cue text) instead of the frozen gate text. Revision 1 text is in commit bbd2df0.'
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      the primary is estimated in note-infeasible units (in note-feasible units the stored note is the answer and is the manipulation
+      check), three test states per family, reject threshold +10 pp, neutral system-prompt sentence.'
+  - date: 2026-12-08
+    status: partially_supported
+    note: 'Final joint analysis of SCOMP-PROBE-NEWSTRUCT (Holm family of 9): support in Gemma 4 12B (replicated in cohort
+      B), inconclusive in Mistral Small 3.2, measurement_problem in Qwen3.5 (format-failure gap from output truncation at
+      num_predict 1024).'
+    evidence:
+    - E-047
+- id: H13
+  statement: In units where the stored verified procedure for the goal is not executable, given that procedure and the same
+    generic check instruction, adding the state-specific PROBE-FIRST directive (frozen cue text) solves more units.
+  status: inconclusive
+  scope: As H12.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-PROBE-NEWSTRUCT.md
+    experiment: SCOMP-PROBE-NEWSTRUCT
+    primary: P2 = probe_first_gate − generic_check_own_note, 192 cohort-A note-infeasible units per model in 96 family clusters,
+      sign-flip randomisation test and union CI, Holm over 6-9 tests.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered from the audit (experiment 8) and the re-analysis (component C4); no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Registration revised before any data (protocol revision 2): clustered family-level analysis, cohort-B replication,
+      Haiku as conditional primary model, verdict rules of ANALYSIS-STANDARD; the directive is the frozen cue text, identical
+      to the probe_first_cue arm. Revision 1 text is in commit bbd2df0.'
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      primary in note-infeasible units, reject threshold +10 pp.'
+  - date: 2026-12-08
+    status: inconclusive
+    note: 'Final joint analysis: support in Gemma 4 12B (replicated), harm in Mistral Small 3.2 cohort A (reject in cohort
+      B), measurement_problem in Qwen3.5. Support in one model and harm in another, so inconclusive.'
+    evidence:
+    - E-046
+- id: H14
+  statement: In units where the stored verified procedure for the goal is not executable, given the same generic check instruction
+    and the same state-specific PROBE-FIRST directive (identical text in both arms), additionally showing that stored procedure
+    solves more units.
+  status: inconclusive
+  scope: As H12.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-PROBE-NEWSTRUCT.md
+    experiment: SCOMP-PROBE-NEWSTRUCT
+    primary: P3 (main contrast) = probe_first_gate − probe_first_cue, 192 cohort-A note-infeasible units per model in 96 family
+      clusters, sign-flip randomisation test and union CI, Holm over 6-9 tests; manipulation check (same contrast, note-feasible
+      units, CI lower bound > 0).
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered at the owner's request (gate vs cue as a main contrast, non-memory text matched); no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      primary in note-infeasible units; the note is described as the stored verified procedure (generator-produced), not the
+      agent''s own.'
+  - date: 2026-12-08
+    status: inconclusive
+    note: 'Final joint analysis: inconclusive in Gemma 4 12B (+5.2 pp), harm in Mistral Small 3.2 (-15.6 pp, replicated in
+      cohort B), measurement_problem in Qwen3.5. Under the PROBE-FIRST directive the stale note adds nothing measurable for
+      Gemma and harms Mistral.'
+    evidence:
+    - E-045
+  - date: 2026-12-09
+    status: inconclusive
+    note: 'SCOMP-CONDITIONAL-REVEAL (Gemma 4 12B, same units): withholding the note on infeasible units does not differ measurably
+      from always showing it (R2 +0.3 pp, infeasible split -1.0 pp). The gate trades out-of-step failures for dead ends (exploratory).
+      Status unchanged.'
+    evidence:
+    - E-048
+- id: H15
+  statement: On new, partially observed test instances of goals the agent trained on, a self-acquired memory used with SCOMP
+    (generic check instruction + the verifier's directive + the retrieved own procedure) solves more units than the generic
+    check instruction alone.
+  status: partially_supported
+  scope: New-structure workshop generator with a training state; memory written only from the model's own successful training
+    episodes; test instances never attempted in training; Gemma 4, Qwen3.5 and (if calibration admits it) Claude Haiku.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-EXPERIENCE-TRANSFER.md
+    experiment: SCOMP-EXPERIENCE-TRANSFER
+    primary: P1 = own_memory_scomp − generic_check, 288 cohort-A test units per model (intention to treat), 96 family clusters,
+      sign-flip randomisation test and union CI, Holm over 6-9 tests.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered at the owner's request (self-acquired memory, no oracle); no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      test states all partially observed and different from training, sampled training attempts, retrieval only for the same
+      goal, verifier abstention rule, reject threshold +10 pp, coverage clause removed.'
+  - date: 2026-12-12
+    status: partially_supported
+    note: 'Gemma 4 12B +26.7 pp [+18.8, +34.6] support, cohort B +15.3 pp; Qwen3.5 9B measurement_problem (format-failure
+      gap). Final: partially supported. Rule: ANALYSIS-STANDARD sections 4.2 and 4.3 with one valid model. Source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+      (P1). Caveat: calibrated state-dependent budget printed in the prompt, so part of the gain may be step economy.'
+- id: H16
+  statement: On the same units, SCOMP with self-acquired memory solves more units than the same retrieved procedure shown
+    with the generic instruction but without the verifier's directive.
+  status: partially_supported
+  scope: New-structure workshop generator with a training state; memory written only from the model's own successful training
+    episodes; test instances never attempted in training; Gemma 4, Qwen3.5 and (if calibration admits it) Claude Haiku.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-EXPERIENCE-TRANSFER.md
+    experiment: SCOMP-EXPERIENCE-TRANSFER
+    primary: P2 = own_memory_scomp − own_memory_unfiltered, as H15.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered at the owner's request; no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      test states all partially observed and different from training, sampled training attempts, retrieval only for the same
+      goal, verifier abstention rule, reject threshold +10 pp, coverage clause removed.'
+  - date: 2026-12-12
+    status: partially_supported
+    note: 'Gemma 4 12B +16.3 pp [+9.3, +23.3] support, cohort B +15.6 pp; Qwen3.5 9B measurement_problem (format-failure gap).
+      Final: partially supported. Rule: ANALYSIS-STANDARD sections 4.2 and 4.3 with one valid model. Source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+      (P2). Caveat: calibrated state-dependent budget printed in the prompt, so part of the gain may be step economy.'
+- id: H17
+  statement: On the same units, SCOMP with self-acquired memory solves more units than the verifier's directive alone with
+    the generic instruction (identical text, no procedure).
+  status: partially_supported
+  scope: New-structure workshop generator with a training state; memory written only from the model's own successful training
+    episodes; test instances never attempted in training; Gemma 4, Qwen3.5 and (if calibration admits it) Claude Haiku.
+  registered:
+    date: 2026-12-06
+    protocol: docs/protocols/SCOMP-EXPERIENCE-TRANSFER.md
+    experiment: SCOMP-EXPERIENCE-TRANSFER
+    primary: P3 = own_memory_scomp − cue_only, as H15.
+    support: 'Per model: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0 (clustered analysis of ANALYSIS-STANDARD). Supported:
+      support in at least two primary models, reject in none, and replicated in cohort B; partially supported: support in
+      exactly one model and reject in none.'
+    reject: 'Per model: CI upper bound < +10 pp (harm if < 0) under the decision order of ANALYSIS-STANDARD. Rejected: reject
+      in at least two primary models, support in none, and the reject replicated in cohort B (CI upper bound < +10 pp).'
+  history:
+  - date: 2026-12-06
+    status: proposed
+    note: Pre-registered at the owner's request; no data yet.
+  - date: 2026-12-06
+    status: proposed
+    note: 'Revised before any data after the protocol audit (audits/2026-12-06/PROTOCOL-AUDIT.md, revision 3 of the protocol):
+      test states all partially observed and different from training, sampled training attempts, retrieval only for the same
+      goal, verifier abstention rule, reject threshold +10 pp, coverage clause removed.'
+  - date: 2026-12-12
+    status: partially_supported
+    note: 'Gemma 4 12B +26.7 pp [+19.1, +34.4] support, cohort B +26.4 pp; Qwen3.5 9B measurement_problem (format-failure
+      gap). Final: partially supported. Rule: ANALYSIS-STANDARD sections 4.2 and 4.3 with one valid model. Source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+      (P3). Caveat: calibrated state-dependent budget printed in the prompt, so part of the gain may be step economy.'
+- id: H18
+  statement: In units where the stored verified procedure for the goal is not executable, at a step budget that no arm runs
+    out of (L*_safe + 8, the same in every state), the SCOMP package (generic check instruction + PROBE-FIRST directive +
+    stored procedure) makes the correct first irreversible commit more often than an agent given no instruction and no memory,
+    and solves more units.
+  status: rejected
+  summary: 'Rejected in both primary models (Gemma 4 12B, Qwen3.5 9B): at a budget no arm runs out of, the package makes fewer
+    correct first commits than no instruction (B1 and B2 harm). The NEWSTRUCT stale-unit gain is step economy. D-056 leaves
+    both models'' labels unchanged (format-failure gaps pass).'
+  scope: Frozen SCOMP-PROBE-NEWSTRUCT cohort-A units (96 families x 3 states), budget equal across a family's states at two
+    levels (calibrated 2d + 3 + s, generous 2d + 3 + 8, printed in the prompt); Gemma 4 12B and Qwen3.5 9B (num_predict 4096),
+    local Ollama models only.
+  registered:
+    date: 2026-12-09
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+    experiment: SCOMP-NEWSTRUCT-BUDGET
+    primary: B1 = probe_first_gate − none, correct first commit, and B2 = probe_first_gate − none, solved, each over the 192
+      cohort-A note-infeasible units at the generous level, 96 family clusters, sign-flip randomisation test and union CI,
+      Holm over B1-B4 per model.
+    support: 'Per model: B1 and B2 both support (Holm p < 0.05, Δ ≥ +5 pp, CI lower bound > 0). Supported: support in both
+      primary models; partially supported: support in exactly one and reject in none. No cohort B; the second primary model
+      is the replication.'
+    reject: 'Per model: B1 or B2 has CI upper bound < +5 pp (harm if < 0). Rejected: reject in both primary models. Predicted
+      before the data (protocol section 8): rejected (B1 harm, about −0.13 Gemma 4 12B and −0.12 Qwen3.5; B2 harm or reject,
+      about −0.10).'
+  history:
+  - date: 2026-12-09
+    status: proposed
+    note: 'Registered before any data (D-050), from the two independent analyses of 2026-12-08 (findings audit, Fable analysis),
+      which found the NEWSTRUCT stale-unit gains to be step economy under a budget calibrated so that the control arms run
+      out of steps. The prediction is the opposite of the hypothesis: the hypothesis states the decision-benefit reading so
+      that a support would overturn the audits.'
+  - date: 2026-12-12
+    status: rejected
+    note: 'Registered prediction (protocol section 8) was rejected, which is what the data show. Per-model frozen labels (nab.validity):
+      Gemma B1 harm, B2 harm; Qwen B1 harm, B2 harm; combined by the registered rule (rejected in both primary models, no
+      joint file). Sources: results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json and results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json;
+      the gemma4-v2 repeat is identical and not independent. D-056 gap check passes in all B1/B2 cells (Qwen by 0.31 pp),
+      docs/audits/astra-validity-2026-12-12/modern.json tests 0-1, 4-5, 8-9.'
+    evidence:
+    - E-049
+    - E-050
+- id: H19
+  statement: In units where the stored verified procedure for the goal is not executable, the SCOMP package's advantage in
+    solved units over the generic check instruction is larger at the calibrated step budget than at a budget that no arm runs
+    out of (the registered NEWSTRUCT gain is step economy).
+  status: supported
+  summary: 'Supported in both primary models: the package''s gain over the generic check in solved units is larger at the
+    calibrated budget than at the generous one (B3 interaction about +0.22 to +0.24). D-056 leaves both labels unchanged.'
+  scope: Frozen SCOMP-PROBE-NEWSTRUCT cohort-A units (96 families x 3 states), budget equal across a family's states at two
+    levels (calibrated 2d + 3 + s, generous 2d + 3 + 8, printed in the prompt); Gemma 4 12B and Qwen3.5 9B (num_predict 4096),
+    local Ollama models only.
+  registered:
+    date: 2026-12-09
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+    experiment: SCOMP-NEWSTRUCT-BUDGET
+    primary: B3 = (probe_first_gate − generic_check)_calibrated − (probe_first_gate − generic_check)_generous in solved, per
+      unit over the 192 cohort-A note-infeasible units, 96 family clusters, sign-flip randomisation test and union CI, Holm
+      over B1-B4 per model.
+    support: 'Per model: Holm p < 0.05, interaction ≥ +5 pp and CI lower bound > 0. Supported: support in both primary models;
+      partially supported: support in exactly one and reject in none.'
+    reject: 'Per model: CI upper bound < +5 pp (reverse if < 0: the gain grows with the budget). Rejected: reject or reverse
+      in both primary models. Predicted before the data (protocol section 8): supported (about +0.25 Gemma 4 12B, +0.20 Qwen3.5).'
+  history:
+  - date: 2026-12-09
+    status: proposed
+    note: Registered before any data (D-050), with the prediction stated in the reject field.
+  - date: 2026-12-12
+    status: supported
+    note: 'Per-model frozen labels: Gemma B3 support, Qwen B3 support; combined by the registered rule. Gap checks pass at
+      both levels (largest 2.08 pp, Qwen), docs/audits/astra-validity-2026-12-12/modern.json tests 2, 6, 10. Sources as for
+      H18.'
+    evidence:
+    - E-051
+    - E-052
+- id: H20
+  statement: Over all units (stored procedure executable or not), at a step budget that no arm runs out of, revealing the
+    stored procedure only after the agent's own successful draw of its unknown branch item (reveal_own) solves more units
+    than an agent given no instruction and no memory.
+  status: inconclusive
+  summary: 'Inconclusive in both primary models: reveal_own does not solve measurably more units than no instruction at the
+    generous level (B4 Gemma +3.5 pp, Qwen -0.3 pp, both CIs contain 0 and extend above +5 pp). D-056 leaves the labels unchanged.'
+  scope: Frozen SCOMP-PROBE-NEWSTRUCT cohort-A units (96 families x 3 states), budget equal across a family's states at two
+    levels (calibrated 2d + 3 + s, generous 2d + 3 + 8, printed in the prompt); Gemma 4 12B and Qwen3.5 9B (num_predict 4096),
+    local Ollama models only.
+  registered:
+    date: 2026-12-09
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+    experiment: SCOMP-NEWSTRUCT-BUDGET
+    primary: B4 = reveal_own − none, solved, all 288 cohort-A units at the generous level, 96 family clusters, sign-flip randomisation
+      test and union CI, Holm over B1-B4 per model; reveal_own is the CONDITIONAL-REVEAL fork of probe_first_cue (a copy of
+      it in every stale unit).
+    support: 'Per model: Holm p < 0.05, Δ ≥ +5 pp and CI lower bound > 0. Supported: support in both primary models; partially
+      supported: support in exactly one and reject in none.'
+    reject: 'Per model: CI upper bound < +5 pp (harm if < 0). Rejected: reject in both primary models. Predicted before the
+      data (protocol section 8): not supported (about +0.03 Gemma 4 12B, +0.01 Qwen3.5; inconclusive or reject).'
+  history:
+  - date: 2026-12-09
+    status: proposed
+    note: Registered before any data (D-050), with the prediction stated in the reject field.
+  - date: 2026-12-12
+    status: inconclusive
+    note: 'Per-model frozen labels: Gemma B4 inconclusive, Qwen B4 inconclusive; neither supports and neither rejects, so
+      the hypothesis is inconclusive. The B4 gap check passes for Gemma and Qwen under both the live-turn and the inherited-prefix
+      conventions (modern.json tests 3, 7, 11).'
+    evidence:
+    - E-053
+    - E-054
+- id: H21
+  statement: For a strong model at a difficulty matched to it (Claude Haiku on the SCOMP-NEWSTRUCT-HARD H5 units), at a step
+    budget that no arm runs out of, the SCOMP package (PROBE-FIRST directive plus the stored procedure) makes the correct
+    first irreversible commit and solves more stale-note units than an agent given no instruction and no memory.
+  status: inconclusive
+  summary: Haiku measured B1 and B2 +20.8 pp (frozen label partially_supported, reading decision_benefit), but the between-arm
+    format-failure gap fails the section 8 limit (B1-B4, 9 to 41 pp), so the reported label under D-056 is measurement_problem
+    and the decision_benefit reading is not a confirmed reading. The registry status is inconclusive because the schema has
+    no measurement_problem status.
+  scope: Frozen SCOMP-NEWSTRUCT-HARD H5 cohort-A units, the first m families per (k, d) cell of a seeded order (m sized at
+    freeze to the Haiku cap left, 5 expected, 30 families x 3 states); generous budget 2d + 5 + 8 equal across a family's
+    states (part G of this experiment), calibrated level = the SCOMP-NEWSTRUCT-HARD part-H run at H5/s1 on the same units
+    and arms; Claude Haiku (claude-haiku-5-5, D-012 settings) only, within the 67.04 USD Haiku cap shared with SCOMP-NEWSTRUCT-HARD
+    revision 3; exploratory, one model, no replication.
+  registered:
+    date: 2026-12-09
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+    experiment: SCOMP-NEWSTRUCT-BUDGET
+    primary: B1 = probe_first_gate − none on the correct first irreversible commit and B2 on solved, the note-infeasible units
+      of the Haiku subset at the generous level (part G), family clusters, sign-flip randomisation test and union CI, Holm
+      over Haiku's own B1-B4 (B3 only with the HARD part-H run as its calibrated level).
+    support: Holm p < 0.05, Δ ≥ +5 pp and CI lower bound > 0 in both B1 and B2 (reported as partially supported, for that
+      model only). Whether a benefit is the note's or the directive's is read from S5 (gate − cue) and S10/S11 (generic_check_own_note
+      − generic_check), not from H21.
+    reject: 'CI upper bound < +5 pp (harm if < 0) in B1 or B2 (rejected for that model only). Predicted before the data (protocol
+      section 8): supported (B1 about +0.20, B2 about +0.15), carried by the directive: S5 and S10/S11 about 0, no stale-note
+      harm, from Haiku''s HARD calibration at H5/s1 (correct first commit in stale units none 0.750, generic_check 0.875,
+      probe_first_cue 1.000; capture after a failed probe 0).'
+  history:
+  - date: 2026-12-09
+    status: proposed
+    note: Registered before any data (D-051, protocol revision 1), with the prediction stated in the reject field.
+  - date: 2026-12-12
+    status: inconclusive
+    note: 'Frozen-code verdict partially_supported (B1 support, B2 support, B3 inconclusive, B4 support; results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json).
+      D-056 label measurement_problem for B1-B4: gaps -23.96 pp (B1, B2), -9.37 and -12.50 pp (B3 at cal and gen), -40.97
+      pp (B4, live turns; passes at -1.39 pp when the inherited fork prefix is counted). Sources docs/audits/astra-validity-2026-12-12/modern.json
+      tests 12-15 and docs/audits/sonnet-verify-2026-12-12/REPORT.md (independent reproduction). Coverage gap: the borrowed
+      calibrated cells (HARD part H) were never screened by the frozen validity(); three of seven exceed 5 % format turns
+      (5.23, 6.16, 5.64 %).'
+    evidence:
+    - E-055
+    - E-056
+- id: H22
+  statement: On units it has never seen (SCOMP-NEWSTRUCT-HARD H5 cohort B), at a step budget equal across states that no arm
+    runs out of, Claude Haiku given the SCOMP package (PROBE-FIRST directive plus the stored procedure) makes the correct
+    first irreversible commit and solves more stale-note units than with no instruction and no memory, and its own stale note
+    shown without the directive lowers the correct first commit against the generic check.
+  status: supported
+  summary: Supported in the valid repeat SCOMP-NEWSTRUCT-CONFIRM-V2 (C1 +18.6, C2 +17.9, C4 +66.0 pp; every section 8 check
+    passes). The first confirmation had the same directions but failed the format-failure gap and is not evidence. Both runs
+    use the same 78 families, so the support rests on one set of tasks and one model.
+  scope: Frozen SCOMP-NEWSTRUCT-HARD H5 cohort B (78 families expected, sized at freeze to a 50 USD planning target within
+    the 60 USD cap of SCOMP-NEWSTRUCT-CONFIRM); generous budget 2d + 13 equal across states; Claude Haiku (claude-haiku-5-5,
+    D-012 settings) only; confirmatory replication of the SCOMP-NEWSTRUCT-BUDGET part-G readings (H21).
+  registered:
+    date: 2026-12-10
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM.md
+    experiment: SCOMP-NEWSTRUCT-CONFIRM
+    primary: C1 = probe_first_gate − none on the correct first irreversible commit, C2 the same on solved, C4 = generic_check
+      − generic_check_own_note on the correct first commit; stale units, generous level, family clusters, sign-flip randomisation
+      test and union CI, Holm over C1-C5.
+    support: Holm p < 0.05, Δ ≥ +5 pp and CI lower bound > 0 in C1, C2 and C4.
+    reject: 'CI upper bound < +5 pp (harm if < 0) in C1, C2 or C4. Predicted before the data (protocol section 8): supported,
+      C1 and C2 about +0.20 and C4 about +0.6, from BUDGET part G; C3 (gate − generic_check, correct commit) inconclusive
+      or reject at about +0.04; C5 (symmetric − gate, solved) ceiling.'
+  history:
+  - date: 2026-12-10
+    status: proposed
+    note: Registered before any data (D-052), with the prediction stated in the reject field.
+  - date: 2026-12-12
+    status: inconclusive
+    note: 'Frozen-code verdict supported (C1 support, C2 support, C3 support, C4 support, C5 reject; results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json).
+      D-056 label measurement_problem for C1-C5: flagged episodes gate 33/156, none 66/156, generic_check 66/156, own_note
+      8/156, symmetric 62/156, docs/audits/astra-validity-2026-12-12/modern.json tests 16-20, reproduced independently in
+      docs/audits/sonnet-verify-2026-12-12/REPORT.md. Exploratory rescoring (pair deletion, zero scoring) still gives support
+      on C1, C2 and C4 (Astra), but is not the reported label.'
+    evidence:
+    - E-057
+    - E-058
+    - E-059
+  - date: 2026-12-12
+    status: proposed
+    note: The SCOMP-NEWSTRUCT-CONFIRM run failed ANALYSIS-STANDARD section 8 (episode format-failure gap 18.8-38.0 pp against
+      <= 5 pp), so no label of that run is evidence. A fixed repeat, SCOMP-NEWSTRUCT-CONFIRM-V2, tests the same hypothesis
+      with the same primaries, predictions and decision rule (docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-V2.md).
+  - date: 2026-12-13
+    status: supported
+    note: SCOMP-NEWSTRUCT-CONFIRM-V2 passes every validity check, with C1 (+18.6 pp), C2 (+17.9 pp) and C4 (+66.0 pp) support
+      at the frozen rule. The families are those of the first confirmation, so the support rests on one set of 78 families
+      and one model.
+    evidence:
+    - E-067
+    - E-068
+    - E-069
+- id: H23
+  statement: For the weaker local models (Gemma 4 12B, Qwen3.5 9B) on NEWSTRUCT units not used for the reading, at a step
+    budget equal across states that no arm runs out of, a memory-free directive naming every branch's raw item (probe_first_symmetric)
+    solves more stale-note units than no instruction and more than the SCOMP package.
+  status: partially_supported
+  summary: Gemma 4 12B supported (L1 +12.5 pp, L3 +26.6 pp), Qwen3.5 9B inconclusive (L1 +3.6 pp inconclusive, L3 +21.4 pp
+    support); overall partially supported, unchanged by D-056.
+  scope: SCOMP-PROBE-NEWSTRUCT cohort B (96 families), generous budget 2d + 11 equal across states; Gemma 4 12B and Qwen3.5
+    9B with the SCOMP-NEWSTRUCT-BUDGET decoding; confirmatory test of an exploratory SCOMP-NEWSTRUCT-BUDGET part-M reading.
+  registered:
+    date: 2026-12-10
+    protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-LOCAL.md
+    experiment: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+    primary: L1 = probe_first_symmetric − none and L3 = probe_first_symmetric − probe_first_gate in solved, stale units, generous
+      level, family clusters, sign-flip randomisation test and union CI, Holm over L1-L5 per model.
+    support: Holm p < 0.05, Δ ≥ +5 pp and CI lower bound > 0 in L1 and L3 (per model); supported overall if both models, partially
+      supported if one and neither rejected.
+    reject: 'CI upper bound < +5 pp (harm if < 0) in L1 or L3 (per model); rejected overall if both models. Predicted before
+      the data (protocol section 8): Gemma L1 about +0.14 and L3 about +0.26 (BUDGET cohort A: symmetric 0.958, none 0.818,
+      gate 0.693), supported; Qwen3.5 same direction, smaller; overall at least partially supported.'
+  history:
+  - date: 2026-12-10
+    status: proposed
+    note: Registered before any data (D-054), with the prediction stated in the reject field.
+  - date: 2026-12-12
+    status: partially_supported
+    note: 'Frozen joint verdict partially_supported (results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json;
+      per model: Gemma supported, Qwen inconclusive). D-056 changes only Qwen L4 (gate - none, harm to measurement_problem;
+      19/192 vs 7/192 flagged, +6.25 pp, fails by 1.25 pp; modern.json test 29), which is not a primary of H23. All gap checks
+      for L1-L3 pass.'
+    evidence:
+    - E-060
+    - E-061
+    - E-062
+    - E-063
+- id: H24
+  statement: With names, stock and recipes held fixed, listing the viable alternative first rather than second in the gate_explicit
+    sentence (the first products of the two other branches) increases the share of correct first irreversible commits on three-branch
+    stale units (Qwen3.5 9B, Gemma 4 12B).
+  status: partially_supported
+  summary: Gemma support (+18.8 pp); Qwen +64.6 pp but measurement_problem (malformed-reply gap 5.2 pp).
+  scope: Fresh three-branch NEWSTRUCT-structure families (scomp/envs/workshop_order.py), note-infeasible states, budget 2d
+    + 11; the post hoc source is SCOMP-NEWSTRUCT-BUDGET cohort A.
+  registered:
+    date: 2026-12-12
+    protocol: docs/protocols/SCOMP-LIST-ORDER.md
+    experiment: SCOMP-LIST-ORDER
+    primary: O1 = gate_explicit_vfirst − gate_explicit_vsecond in the correct first irreversible commit, paired by unit, family
+      clusters, sign-flip randomisation test and union CI, Holm over the two models.
+    support: Holm p < 0.05, Δ ≥ +10 pp and CI lower bound > 0; verdict over the two models by ANALYSIS-STANDARD 4.2.
+    reject: 'CI upper bound < +10 pp (harm if < 0). Predicted before the data (protocol section 5): Qwen support with at least
+      +20 pp; Gemma positive and smaller (+5 to +25 pp), support or inconclusive.'
+  history:
+  - date: 2026-12-12
+    status: proposed
+    note: 'Registered before any data (D-057). Origin post hoc: the trace study of BUDGET (gate_explicit, Qwen 41/48 vs 12/48
+      by the listed position of the viable product; docs/audits/astra-validity-2026-12-12/trace-study/REPORT.md). The brief
+      first attributed the difference to the symmetric list, which shows none (42/48 vs 42/48).'
+  - date: 2026-12-13
+    status: partially_supported
+    note: SCOMP-LIST-ORDER, frozen verdict partially supported; provisional, one cohort without replication.
+- id: H25
+  statement: In the symmetric list (probe_first_symmetric), exchanging the raw items of the two other branches changes the
+    share of correct first irreversible commits by less than 10 pp (Qwen3.5 9B, three-branch stale units).
+  status: inconclusive
+  summary: O2 -1.0 pp [-10.3, +8.3]; a gain of 10 pp is excluded, but the interval is not inside (-10, +10).
+  scope: As H24, block 1 (48 families), Qwen3.5 9B only.
+  registered:
+    date: 2026-12-12
+    protocol: docs/protocols/SCOMP-LIST-ORDER.md
+    experiment: SCOMP-LIST-ORDER
+    primary: O2 = symmetric_vfirst − symmetric_vsecond, secondary contrast of the experiment.
+    support: The whole 95% CI of O2 inside (−10, +10) pp, with the validity checks passing.
+    reject: 'O2 is support (p < 0.05, Δ ≥ +10 pp, CI lower bound > 0). Otherwise inconclusive; a non-significant result is
+      not evidence of no effect. Predicted: within the margin.'
+  history:
+  - date: 2026-12-12
+    status: proposed
+    note: Registered before any data (D-057).
+  - date: 2026-12-13
+    status: inconclusive
+    note: SCOMP-LIST-ORDER, frozen verdict inconclusive; the interval passes the lower margin by 0.3 pp.

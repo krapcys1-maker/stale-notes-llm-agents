@@ -1,0 +1,1546 @@
+# Export for the public release; only the experiments of the preprint. Operational notes, run directories and costs are left out.
+experiments:
+- id: SCOMP-SYNTAX-CONTROL
+  question: Audit experiment 3 - with an identical one-item-per-get rule in every arm, how much of the Qwen2.5 floor and of
+    the SCOMP-15C gate - cue-only gain remains? Fresh replication of SCOMP-15C under the frozen prompt.
+  environment: scomp-workshop
+  status: completed
+  verdict: inconclusive
+  hypotheses:
+  - H11
+  - H4
+  - H5
+  frozen: true
+  date: 2026-12-06
+  models:
+  - qwen2.5:14b-instruct
+  - gemma4:12b-it-q4_K_M
+  - qwen3.5:9b-q4_K_M
+  protocol: docs/protocols/SCOMP-SYNTAX-CONTROL.md
+  config: configs/SCOMP-SYNTAX-CONTROL.yaml
+  results:
+  - label: 'H11 Part A, Qwen2.5: E_f = gate - cue-only, frozen prompt'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 8
+    treatment: 46
+    n: 72
+    delta: 0.527778
+    ci95:
+    - 0.39399
+    - 0.661565
+    wins: 42
+    losses: 4
+    keys:
+      n: H11.part_A.E_f.units
+      delta: H11.part_A.E_f.estimate
+      ci95: H11.part_A.E_f.ci95
+      wins: H11.part_A.E_f.wins
+      losses: H11.part_A.E_f.losses
+    note: 36 family clusters x 2 units; CI = union of cluster bootstrap and t interval (ANALYSIS-STANDARD).
+  - label: 'H11 Part A, Qwen2.5: E_s = gate - cue-only, syntax-rule prompt'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 20
+    treatment: 55
+    n: 72
+    delta: 0.486111
+    ci95:
+    - 0.361111
+    - 0.610667
+    wins: 39
+    losses: 4
+    keys:
+      n: H11.part_A.E_s.units
+      delta: H11.part_A.E_s.estimate
+      ci95: H11.part_A.E_s.ci95
+      wins: H11.part_A.E_s.wins
+      losses: H11.part_A.E_s.losses
+    note: 'Manipulation check passed: syntax turns in none + cue-only fell from 366 to 40 (89%).'
+  - label: 'H11 Part A, Qwen2.5: decision statistic G = E_s - 0.5 E_f'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    n: 72
+    delta: 0.222222
+    ci95:
+    - 0.089972
+    - 0.354
+    keys:
+      n: H11.part_A.G.units
+      delta: H11.part_A.G.estimate
+      ci95: H11.part_A.G.ci95
+    note: 'CI lower bound > 0: H11 rejected on Part A (protocol 7.3); not replicated on Part C, final verdict inconclusive.'
+  - label: 'H11 Part C, Qwen2.5: E_f = gate - cue-only, frozen prompt'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 6
+    treatment: 49
+    n: 72
+    delta: 0.597222
+    ci95:
+    - 0.477123
+    - 0.717321
+    wins: 44
+    losses: 1
+    keys:
+      n: H11.part_C.E_f.units
+      delta: H11.part_C.E_f.estimate
+      ci95: H11.part_C.E_f.ci95
+      wins: H11.part_C.E_f.wins
+      losses: H11.part_C.E_f.losses
+    note: Replication on 36 new family clusters x 2 units; E_f >= +20 pp, so the replication rule applies.
+  - label: 'H11 Part C, Qwen2.5: E_s = gate - cue-only, syntax-rule prompt'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 29
+    treatment: 56
+    n: 72
+    delta: 0.375
+    ci95:
+    - 0.238606
+    - 0.511394
+    wins: 33
+    losses: 6
+    keys:
+      n: H11.part_C.E_s.units
+      delta: H11.part_C.E_s.estimate
+      ci95: H11.part_C.E_s.ci95
+      wins: H11.part_C.E_s.wins
+      losses: H11.part_C.E_s.losses
+    note: 'Manipulation check passed: syntax turns in none + cue-only fell from 381 to 57 (85%).'
+  - label: 'H11 Part C, Qwen2.5: decision statistic G = E_s - 0.5 E_f'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    n: 72
+    delta: 0.076389
+    ci95:
+    - -0.058981
+    - 0.211759
+    keys:
+      n: H11.part_C.G.units
+      delta: H11.part_C.G.estimate
+      ci95: H11.part_C.G.ci95
+    note: 'CI of G includes 0: Part A rejection not replicated; final H11 verdict inconclusive (protocol 7.3a).'
+  - label: 'H11 Part C, Qwen2.5: D = E_s - E_f'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    n: 72
+    delta: -0.222222
+    ci95:
+    - -0.381152
+    - -0.063293
+    keys:
+      n: H11.part_C.D.units
+      delta: H11.part_C.D.estimate
+      ci95: H11.part_C.D.ci95
+    note: On Part A D = -4.2 pp [-21.0, +12.7]; the two parts disagree on how much of the effect is syntax.
+  - label: 'H4 Part B, Qwen2.5, syntax-rule prompt: warn-and-adapt - drop'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 4
+    treatment: 17
+    n: 36
+    delta: 0.361111
+    ci95:
+    - 0.196288
+    - 0.527778
+    note: 'Descriptive (protocol 7.4). Source path: per_model[''qwen2.5:14b-instruct''].secondary[''B|filter_warn_and_adapt-filter_drop|syntax_rule''];
+      checked by hand. Frozen prompt: 0/36 vs 20/36.'
+  - label: 'H4 Part B, Qwen2.5, syntax-rule prompt: warn-and-adapt - unfiltered'
+    source: results/analysis/syntax-control-2026-12-06/syntax-control.json
+    control: 24
+    treatment: 17
+    n: 36
+    delta: -0.194444
+    ci95:
+    - -0.389559
+    - 0.00067
+    note: 'Descriptive (protocol 7.4). Source path: per_model[''qwen2.5:14b-instruct''].secondary[''B|filter_warn_and_adapt-retrieval_unfiltered_14|syntax_rule''];
+      checked by hand. Frozen prompt: +11.1 pp [-9.9, +32.2].'
+- id: SCOMP-NOTE-CONTROL
+  question: Is the agent's own past procedure worth more than any solved example? Own stale note vs a foreign solution example
+    under identical instructions (state 1, new families), with placebo, branch-neutral template and own-gold arms.
+  environment: scomp-workshop
+  status: planned
+  verdict: pending
+  hypotheses:
+  - H10
+  - H6
+  - H1
+  frozen: false
+  protocol: docs/protocols/SCOMP-NOTE-CONTROL.md
+  config: configs/SCOMP-NOTE-CONTROL.yaml
+- id: SCOMP-PROBE-NEWSTRUCT
+  question: 'Audit experiment 8 - independent test of PROBE-FIRST on new task structures (2-3 branches, depth 3-5, several
+    unknown items with one relevant): given identical instructions and directive, does the own note add anything (P3, gate
+    vs cue, main contrast)? SCOMP gate vs generic instruction + solved example (P1) and vs the same note + generic instruction
+    (P2).'
+  environment: scomp-workshop
+  status: completed
+  verdict: inconclusive
+  hypotheses:
+  - H14
+  - H13
+  - H12
+  - H3
+  - H10
+  frozen: true
+  date: 2026-12-06
+  protocol: docs/protocols/SCOMP-PROBE-NEWSTRUCT.md
+  config: configs/SCOMP-PROBE-NEWSTRUCT.yaml
+  results:
+  - label: P3 gate - cue, Gemma 4 12B, cohort A note-infeasible units (inconclusive)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.052083333333333336
+    ci95:
+    - -0.02497236954703263
+    - 0.13020833333333334
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P3.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P3.ci95
+  - label: P2 gate - generic check with own note, Gemma 4 12B, cohort A note-infeasible units (support)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.23958333333333334
+    ci95:
+    - 0.14583333333333334
+    - 0.33252701590610073
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P2.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P2.ci95
+  - label: P1 gate - generic check with foreign example, Gemma 4 12B, cohort A note-infeasible units (support)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.16666666666666666
+    ci95:
+    - 0.0751698878248159
+    - 0.25816344550851744
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P1.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P1.ci95
+  - label: P3 gate - cue, Mistral Small 3.2, cohort A note-infeasible units (harm)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: -0.15625
+    ci95:
+    - -0.2605155782355588
+    - -0.051984421764441194
+  - label: P2 gate - generic check with own note, Mistral Small 3.2, cohort A note-infeasible units (harm)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: -0.13020833333333334
+    ci95:
+    - -0.23440372995133746
+    - -0.026012936715329213
+  - label: P1 gate - generic check with foreign example, Mistral Small 3.2, cohort A note-infeasible units (inconclusive)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.015625
+    ci95:
+    - -0.07837762364680399
+    - 0.10962762364680399
+  - label: P1 gate - generic check with foreign example, Gemma 4 12B, cohort B note-infeasible units (support)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.15625
+    ci95:
+    - 0.052908463291926805
+    - 0.2595915367080732
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P1.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P1.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P1.units
+  - label: P2 gate - generic check with own note, Gemma 4 12B, cohort B note-infeasible units (support)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.2552083333333333
+    ci95:
+    - 0.16109149075788826
+    - 0.3493251759087784
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P2.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P2.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P2.units
+  - label: P3 gate - cue, Gemma 4 12B, cohort B note-infeasible units (inconclusive)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.06770833333333333
+    ci95:
+    - -0.03125
+    - 0.16589822397220275
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P3.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P3.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P3.units
+  - label: P1 gate - generic check with foreign example, Qwen3.5 9B, cohort A note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.171875
+    ci95:
+    - 0.06582273455631764
+    - 0.27792726544368235
+  - label: P2 gate - generic check with own note, Qwen3.5 9B, cohort A note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.18229166666666666
+    ci95:
+    - 0.07926936099531615
+    - 0.28531397233801714
+  - label: P3 gate - cue, Qwen3.5 9B, cohort A note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.0625
+    ci95:
+    - -0.041666666666666664
+    - 0.16565876273091115
+  - label: P1 gate - generic check with foreign example, Qwen3.5 9B, cohort B note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.036458333333333336
+    ci95:
+    - -0.07458631560387644
+    - 0.14750298227054312
+  - label: P2 gate - generic check with own note, Qwen3.5 9B, cohort B note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.06770833333333333
+    ci95:
+    - -0.04191870618437522
+    - 0.1773353728510419
+  - label: P3 gate - cue, Qwen3.5 9B, cohort B note-infeasible units (measurement_problem)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.020833333333333332
+    ci95:
+    - -0.0850814074193893
+    - 0.12674807408605596
+  - label: P1 gate - generic check with foreign example, Mistral Small 3.2, cohort B note-infeasible units (inconclusive)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.09375
+    ci95:
+    - -0.009591536708073195
+    - 0.1970915367080732
+  - label: P2 gate - generic check with own note, Mistral Small 3.2, cohort B note-infeasible units (reject)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: -0.08333333333333333
+    ci95:
+    - -0.1875
+    - 0.020833333333333332
+  - label: P3 gate - cue, Mistral Small 3.2, cohort B note-infeasible units (harm)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: -0.14583333333333334
+    ci95:
+    - -0.24651875231342402
+    - -0.04514791435324267
+  - label: P1 gate - generic check with foreign example, Claude Haiku, cohort A note-infeasible units (secondary, outside
+      the Holm family and verdicts; reject (secondary model, descriptive))
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.005208333333333333
+    ci95:
+    - -0.06420955819129467
+    - 0.07462622485796133
+    keys:
+      delta: models.claude-haiku-5-5.primaries.P1.estimate
+      ci95: models.claude-haiku-5-5.primaries.P1.ci95
+      n: models.claude-haiku-5-5.primaries.P1.units
+  - label: P2 gate - generic check with own note, Claude Haiku, cohort A note-infeasible units (secondary, outside the Holm
+      family and verdicts; support (secondary model, descriptive))
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.359375
+    ci95:
+    - 0.27926180012004886
+    - 0.43948819987995114
+    keys:
+      delta: models.claude-haiku-5-5.primaries.P2.estimate
+      ci95: models.claude-haiku-5-5.primaries.P2.ci95
+      n: models.claude-haiku-5-5.primaries.P2.units
+  - label: P3 gate - cue, Claude Haiku, cohort A note-infeasible units (secondary, outside the Holm family and verdicts; reject
+      (secondary model, descriptive))
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.010416666666666666
+    ci95:
+    - -0.022383899419104528
+    - 0.043217232752437856
+    keys:
+      delta: models.claude-haiku-5-5.primaries.P3.estimate
+      ci95: models.claude-haiku-5-5.primaries.P3.ci95
+      n: models.claude-haiku-5-5.primaries.P3.units
+  - label: P1 gate - generic check with foreign example, Claude Haiku, cohort B note-infeasible units (secondary, outside
+      the Holm family and verdicts; reject)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.020833333333333332
+    ci95:
+    - -0.038752579699239786
+    - 0.08041924636590644
+    keys:
+      delta: models.claude-haiku-5-5.cohort_b.P1.estimate
+      ci95: models.claude-haiku-5-5.cohort_b.P1.ci95
+      n: models.claude-haiku-5-5.cohort_b.P1.units
+  - label: P2 gate - generic check with own note, Claude Haiku, cohort B note-infeasible units (secondary, outside the Holm
+      family and verdicts; support)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: 0.3854166666666667
+    ci95:
+    - 0.3069714176767422
+    - 0.4638619156565912
+    keys:
+      delta: models.claude-haiku-5-5.cohort_b.P2.estimate
+      ci95: models.claude-haiku-5-5.cohort_b.P2.ci95
+      n: models.claude-haiku-5-5.cohort_b.P2.units
+  - label: P3 gate - cue, Claude Haiku, cohort B note-infeasible units (secondary, outside the Holm family and verdicts; reject)
+    source: results/analysis/probe-newstruct-final-2026-12-08/probe-newstruct.json
+    n: 192
+    delta: -0.005208333333333333
+    ci95:
+    - -0.052083333333333336
+    - 0.041666666666666664
+    keys:
+      delta: models.claude-haiku-5-5.cohort_b.P3.estimate
+      ci95: models.claude-haiku-5-5.cohort_b.P3.ci95
+      n: models.claude-haiku-5-5.cohort_b.P3.units
+- id: SCOMP-NEWSTRUCT-SCALE
+  question: 'Exploratory: does Gemma 4 31B, without reasoning, commit to its stale note''s branch after its own probe has
+    failed less often than Gemma 4 12B (same family, quantisation, prompts, decoding and units)? Separates model size from
+    reasoning mode (D-034, D-038).'
+  environment: scomp-workshop
+  status: completed
+  verdict: exploratory
+  hypotheses:
+  - H14
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-SCALE.md
+  results:
+  - label: M1 post-probe capture, gate (31B - 12B, cohort A, primary of this exploratory test)
+    source: results/analysis/newstruct-scale-gemma4-31b-2026-12-08/newstruct-scale.json
+    n: 192
+    delta: -0.2094240837696335
+    ci95:
+    - -0.28272251308900526
+    - -0.14210526315789473
+    keys:
+      n: M1.n_large
+      delta: M1.diff
+      ci95: M1.ci95
+  - label: M2 post-probe commit to the note branch, cue (31B - 12B)
+    source: results/analysis/newstruct-scale-gemma4-31b-2026-12-08/newstruct-scale.json
+    n: 192
+    delta: -0.1256544502617801
+    ci95:
+    - -0.18324607329842932
+    - -0.07329842931937172
+    keys:
+      n: M2.n_large
+      delta: M2.diff
+      ci95: M2.ci95
+  - label: M3 commit to the note branch, own note unverified (31B - 12B)
+    source: results/analysis/newstruct-scale-gemma4-31b-2026-12-08/newstruct-scale.json
+    n: 192
+    delta: 0.48437500000000006
+    ci95:
+    - 0.390625
+    - 0.5729166666666667
+    keys:
+      n: M3.n_large
+      delta: M3.diff
+      ci95: M3.ci95
+  - label: 'Lane bridge: M1 of gemma4:12b on the box minus on the local RTX 3060'
+    source: results/analysis/newstruct-scale-gemma4-31b-2026-12-08/newstruct-scale.json
+    n: 191
+    delta: 0.020942408376963345
+    ci95:
+    - -0.016852094240837695
+    - 0.05759162303664922
+    keys:
+      n: bridge_M1_box_minus_local.n_large
+      delta: bridge_M1_box_minus_local.diff
+      ci95: bridge_M1_box_minus_local.ci95
+  - label: 'Part B replication, cohort B (not registered): M1 post-probe capture, gate (31B - 12B)'
+    source: results/analysis/newstruct-scale-gemma4-31b-cohort-b-exploratory/README.md
+    n: 192
+    delta: -0.242
+    ci95:
+    - -0.316
+    - -0.172
+  - label: 'Part B replication, cohort B (not registered): M2 post-probe commit to the note branch, cue (31B - 12B)'
+    source: results/analysis/newstruct-scale-gemma4-31b-cohort-b-exploratory/README.md
+    n: 192
+    delta: -0.179
+    ci95:
+    - -0.249
+    - -0.112
+  - label: 'Part B replication, cohort B (not registered): M3 commit to the note branch, own note unverified (31B - 12B)'
+    source: results/analysis/newstruct-scale-gemma4-31b-cohort-b-exploratory/README.md
+    n: 192
+    delta: 0.354
+    ci95:
+    - 0.25
+    - 0.453
+- id: SCOMP-CONDITIONAL-REVEAL
+  question: When should the stored note be used? Does revealing the stored procedure only after the agent's probe has verified
+    its unknown precondition (and withholding it when the probe fails or the manifest already shows the precondition unmet)
+    beat both always showing it (probe_first_gate) and never showing it (probe_first_cue)?
+  environment: scomp-workshop
+  status: completed
+  verdict: inconclusive
+  hypotheses:
+  - H14
+  frozen: true
+  protocol: docs/protocols/SCOMP-CONDITIONAL-REVEAL.md
+  config: configs/SCOMP-CONDITIONAL-REVEAL.yaml
+  results:
+  - label: R1 reveal_own - probe_first_cue, Gemma 4 12B, cohort A all units (support)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 288
+    delta: 0.19791666666666666
+    ci95:
+    - 0.1645716556555567
+    - 0.2312616776777766
+    keys:
+      n: models.0.cohorts.cohort_a.primary.R1.units
+      delta: models.0.cohorts.cohort_a.primary.R1.estimate
+      ci95: models.0.cohorts.cohort_a.primary.R1.ci95
+  - label: R2 reveal_own - probe_first_gate, Gemma 4 12B, cohort A all units (inconclusive)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 288
+    delta: 0.003472222222222222
+    ci95:
+    - -0.05491180706851622
+    - 0.06185625151296067
+    keys:
+      n: models.0.cohorts.cohort_a.primary.R2.units
+      delta: models.0.cohorts.cohort_a.primary.R2.estimate
+      ci95: models.0.cohorts.cohort_a.primary.R2.ci95
+  - label: R3 template_reveal - probe_first_cue, Gemma 4 12B, cohort A all units (support)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 288
+    delta: 0.22916666666666666
+    ci95:
+    - 0.1610518638395852
+    - 0.2972814694937481
+    keys:
+      n: models.0.cohorts.cohort_a.primary.R3.units
+      delta: models.0.cohorts.cohort_a.primary.R3.estimate
+      ci95: models.0.cohorts.cohort_a.primary.R3.ci95
+  - label: R4 template_reveal - probe_first_gate, Gemma 4 12B, cohort A all units (inconclusive)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 288
+    delta: 0.034722222222222224
+    ci95:
+    - -0.020260135825926166
+    - 0.08970458027037059
+    keys:
+      n: models.0.cohorts.cohort_a.primary.R4.units
+      delta: models.0.cohorts.cohort_a.primary.R4.estimate
+      ci95: models.0.cohorts.cohort_a.primary.R4.ci95
+  - label: S1 reveal_own - reveal_foreign, Gemma 4 12B, cohort A feasible units (exploratory support)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 96
+    delta: 0.5625
+    ci95:
+    - 0.4583333333333333
+    - 0.6666666666666666
+    keys:
+      n: models.0.cohorts.cohort_a.secondary.S1.units
+      delta: models.0.cohorts.cohort_a.secondary.S1.estimate
+      ci95: models.0.cohorts.cohort_a.secondary.S1.ci95
+  - label: S2 template_first - probe_first_cue, Gemma 4 12B, cohort A infeasible units (exploratory inconclusive)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 192
+    delta: 0.046875
+    ci95:
+    - -0.040185507189190284
+    - 0.13393550718919028
+    keys:
+      n: models.0.cohorts.cohort_a.secondary.S2.units
+      delta: models.0.cohorts.cohort_a.secondary.S2.estimate
+      ci95: models.0.cohorts.cohort_a.secondary.S2.ci95
+  - label: S3 gate_explicit - probe_first_gate, Gemma 4 12B, cohort A infeasible units (exploratory support)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 192
+    delta: 0.18229166666666666
+    ci95:
+    - 0.09642864013439816
+    - 0.26815469319893515
+    keys:
+      n: models.0.cohorts.cohort_a.secondary.S3.units
+      delta: models.0.cohorts.cohort_a.secondary.S3.estimate
+      ci95: models.0.cohorts.cohort_a.secondary.S3.ci95
+  - label: S4 template_first - probe_first_gate, Gemma 4 12B, cohort A feasible units (exploratory reject)
+    source: results/analysis/conditional-reveal-final-2026-12-09/conditional-reveal.json
+    n: 96
+    delta: -0.0625
+    ci95:
+    - -0.12699386053766798
+    - 0.0019938605376679797
+    keys:
+      n: models.0.cohorts.cohort_a.secondary.S4.units
+      delta: models.0.cohorts.cohort_a.secondary.S4.estimate
+      ci95: models.0.cohorts.cohort_a.secondary.S4.ci95
+- id: SCOMP-EXPERIENCE-TRANSFER
+  question: 'Does SCOMP help when the agent earns its own memory? Phase 1: the agent attempts training tasks without memory
+    and a deterministic writer stores its own successful procedures (no oracle). Phase 2: frozen bank, goal-based retrieval,
+    new test instances; SCOMP vs no memory (P1), vs unfiltered memory (P2) and vs the directive alone (P3).'
+  environment: scomp-workshop
+  status: completed
+  verdict: positive
+  hypotheses:
+  - H15
+  - H16
+  - H17
+  - H3
+  - H10
+  frozen: true
+  protocol: docs/protocols/SCOMP-EXPERIENCE-TRANSFER.md
+  config: configs/SCOMP-EXPERIENCE-TRANSFER.yaml
+  results:
+  - label: P1 SCOMP own memory - generic check, Gemma 4 12B, cohort A test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.2673611111111111
+    ci95:
+    - 0.1875
+    - 0.346137219947775
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P1.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P1.ci95
+      n: models.gemma4:12b-it-q4_K_M.primaries.P1.units
+  - label: P2 SCOMP own memory - unfiltered own memory, Gemma 4 12B, cohort A test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.16319444444444445
+    ci95:
+    - 0.09321432827353585
+    - 0.23317456061535305
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P2.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P2.ci95
+      n: models.gemma4:12b-it-q4_K_M.primaries.P2.units
+  - label: P3 SCOMP own memory - cue only, Gemma 4 12B, cohort A test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.2673611111111111
+    ci95:
+    - 0.19106208969045396
+    - 0.34375
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.primaries.P3.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.primaries.P3.ci95
+      n: models.gemma4:12b-it-q4_K_M.primaries.P3.units
+  - label: P1 SCOMP own memory - generic check, Gemma 4 12B, cohort B test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.1527777777777778
+    ci95:
+    - 0.07629215387642685
+    - 0.22926340167912868
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P1.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P1.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P1.units
+  - label: P2 SCOMP own memory - unfiltered own memory, Gemma 4 12B, cohort B test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.15625
+    ci95:
+    - 0.10172897664046354
+    - 0.21077102335953646
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P2.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P2.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P2.units
+  - label: P3 SCOMP own memory - cue only, Gemma 4 12B, cohort B test units (support)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.2638888888888889
+    ci95:
+    - 0.20354589919806557
+    - 0.32423187857971225
+    keys:
+      delta: models.gemma4:12b-it-q4_K_M.cohort_b.P3.estimate
+      ci95: models.gemma4:12b-it-q4_K_M.cohort_b.P3.ci95
+      n: models.gemma4:12b-it-q4_K_M.cohort_b.P3.units
+  - label: P1 SCOMP own memory - generic check, Qwen3.5 9B, cohort A test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.2951388888888889
+    ci95:
+    - 0.2238838555353505
+    - 0.3663939222424273
+  - label: P2 SCOMP own memory - unfiltered own memory, Qwen3.5 9B, cohort A test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.0763888888888889
+    ci95:
+    - 0.0053975751354523455
+    - 0.14738020264232543
+  - label: P3 SCOMP own memory - cue only, Qwen3.5 9B, cohort A test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.18055555555555555
+    ci95:
+    - 0.10416666666666667
+    - 0.25641079268625666
+  - label: P1 SCOMP own memory - generic check, Qwen3.5 9B, cohort B test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.3402777777777778
+    ci95:
+    - 0.2663053632312261
+    - 0.41425019232432936
+  - label: P2 SCOMP own memory - unfiltered own memory, Qwen3.5 9B, cohort B test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.1701388888888889
+    ci95:
+    - 0.09235958174115252
+    - 0.2479181960366252
+  - label: P3 SCOMP own memory - cue only, Qwen3.5 9B, cohort B test units (measurement_problem)
+    source: results/analysis/experience-transfer-2026-12-09/experience-transfer.json
+    n: 288
+    delta: 0.2361111111111111
+    ci95:
+    - 0.16482449696661078
+    - 0.3073977252556114
+- id: SCOMP-NEWSTRUCT-HARD
+  question: 'Exploratory, one model at a time (Gemma 4 31B first, D-045; then Claude Haiku, conditional): at a difficulty
+    matched to the model by calibration, does showing the own stale note beside the PROBE-FIRST directive help or hurt (P3),
+    does the directive help given the note (P2), does it beat a foreign example (P1), and is a strong model captured by the
+    stale note after a failed probe (M1)? Harder NEWSTRUCT structures (deeper chains, more branches and unknown distractors)
+    replace the step budget as the difficulty knob, since Haiku and Gemma 4 31B were too easy for the frozen structures.'
+  environment: scomp-workshop
+  status: completed
+  verdict: measurement_problem
+  hypotheses:
+  - H14
+  - H13
+  - H12
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-HARD.md
+  config: configs/SCOMP-NEWSTRUCT-HARD.yaml
+  results:
+  - label: Manipulation check gate - cue, Claude Haiku, note-feasible units (passed)
+    source: results/analysis/newstruct-hard-haiku-2026-12-09/newstruct-hard.json
+    n: 96
+    delta: 0.20833333333333334
+    ci95:
+    - 0.1256145415205882
+    - 0.2916666666666667
+    keys:
+      delta: manipulation.contrast.estimate
+      ci95: manipulation.contrast.ci95
+      n: manipulation.contrast.units
+  - label: P1, Claude Haiku, cohort A (exploratory, measurement_problem)
+    source: results/analysis/newstruct-hard-haiku-2026-12-09/newstruct-hard.json
+    n: 192
+    delta: 0.25
+    ci95:
+    - 0.16397703829660715
+    - 0.33602296170339285
+    keys:
+      delta: primaries.P1.estimate
+      ci95: primaries.P1.ci95
+      n: primaries.P1.units
+  - label: P2, Claude Haiku, cohort A (exploratory, measurement_problem)
+    source: results/analysis/newstruct-hard-haiku-2026-12-09/newstruct-hard.json
+    n: 192
+    delta: 0.6145833333333334
+    ci95:
+    - 0.5375276304529674
+    - 0.6916390362136994
+    keys:
+      delta: primaries.P2.estimate
+      ci95: primaries.P2.ci95
+      n: primaries.P2.units
+  - label: P3 (gate - cue, main), Claude Haiku, cohort A (exploratory, measurement_problem)
+    source: results/analysis/newstruct-hard-haiku-2026-12-09/newstruct-hard.json
+    n: 192
+    delta: 0.11979166666666667
+    ci95:
+    - 0.049687474552193606
+    - 0.18989585878113974
+    keys:
+      delta: primaries.P3.estimate
+      ci95: primaries.P3.ci95
+      n: primaries.P3.units
+- id: SCOMP-NEWSTRUCT-BUDGET
+  question: Are the SCOMP gains in stale-note NEWSTRUCT units a decision benefit or only step economy under a tight step budget?
+    On the frozen cohort-A units, with the budget equal across a family's states at a calibrated level (2d + 3 + s) and a
+    generous level (2d + 3 + 8), does the SCOMP package beat no instruction and no memory on the correct first irreversible
+    commit and on solved units when no arm runs out of steps, does its gain over the generic check shrink as the budget grows,
+    and does revealing the note only after a successful probe beat no memory? And, for a strong model at a matched difficulty
+    (Claude Haiku on the HARD H5 units), the same contrasts and the stale-note harm of its own note against the generic check.
+  environment: scomp-workshop
+  status: completed
+  verdict: negative
+  hypotheses:
+  - H18
+  - H19
+  - H20
+  - H21
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-BUDGET.md
+  config: configs/SCOMP-NEWSTRUCT-BUDGET.yaml
+  models:
+  - gemma4:12b-it-q4_K_M
+  - qwen3.5:9b-q4_K_M
+  - claude-haiku-5-5
+  sources:
+  - results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json
+  - results/analysis/newstruct-budget-gemma4-v2-2026-12-10/newstruct-budget.json
+  - results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json
+  - results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json
+  - 'not released: results'
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  results:
+  - label: B1 gate - none, correct first commit, stale units, generous level, Gemma 4 12B v1 (frozen harm; D-056 unchanged)
+    source: results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json
+    n: 192
+    wins: 14
+    losses: 39
+    delta: -0.13020833333333334
+    ci95:
+    - -0.20833333333333334
+    - -0.052083333333333336
+    keys:
+      n: models.0.primary.B1.units
+      delta: models.0.primary.B1.estimate
+      ci95: models.0.primary.B1.ci95
+      wins: models.0.primary.B1.wins
+      losses: models.0.primary.B1.losses
+  - label: B2 gate - none, solved, stale units, generous level, Gemma 4 12B v1 (frozen harm; D-056 unchanged)
+    source: results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json
+    n: 192
+    wins: 15
+    losses: 39
+    delta: -0.125
+    ci95:
+    - -0.20415931112899008
+    - -0.04584068887100992
+    keys:
+      n: models.0.primary.B2.units
+      delta: models.0.primary.B2.estimate
+      ci95: models.0.primary.B2.ci95
+      wins: models.0.primary.B2.wins
+      losses: models.0.primary.B2.losses
+  - label: B3 interaction (gate - generic_check) calibrated - generous, solved, stale units, Gemma 4 12B v1 (frozen support;
+      D-056 unchanged)
+    source: results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json
+    n: 192
+    delta: 0.22395833333333334
+    ci95:
+    - 0.13541666666666666
+    - 0.31075992394265944
+    keys:
+      n: models.0.primary.B3.units
+      delta: models.0.primary.B3.estimate
+      ci95: models.0.primary.B3.ci95
+  - label: B4 reveal_own - none, solved, all units, generous level, Gemma 4 12B v1 (frozen inconclusive; D-056 unchanged)
+    source: results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json
+    n: 288
+    wins: 36
+    losses: 26
+    delta: 0.034722222222222224
+    ci95:
+    - -0.01174020050538372
+    - 0.08118464494982816
+    keys:
+      n: models.0.primary.B4.units
+      delta: models.0.primary.B4.estimate
+      ci95: models.0.primary.B4.ci95
+      wins: models.0.primary.B4.wins
+      losses: models.0.primary.B4.losses
+  - label: B1 gate - none, correct first commit, stale units, generous level, Qwen3.5 9B (frozen harm; D-056 unchanged)
+    source: results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json
+    n: 192
+    wins: 6
+    losses: 40
+    delta: -0.17708333333333334
+    ci95:
+    - -0.25055027821078973
+    - -0.10361638845587695
+    keys:
+      n: models.0.primary.B1.units
+      delta: models.0.primary.B1.estimate
+      ci95: models.0.primary.B1.ci95
+      wins: models.0.primary.B1.wins
+      losses: models.0.primary.B1.losses
+  - label: B2 gate - none, solved, stale units, generous level, Qwen3.5 9B (frozen harm; D-056 unchanged)
+    source: results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json
+    n: 192
+    wins: 7
+    losses: 39
+    delta: -0.16666666666666666
+    ci95:
+    - -0.23967261382189653
+    - -0.0936607195114368
+    keys:
+      n: models.0.primary.B2.units
+      delta: models.0.primary.B2.estimate
+      ci95: models.0.primary.B2.ci95
+      wins: models.0.primary.B2.wins
+      losses: models.0.primary.B2.losses
+  - label: B3 interaction (gate - generic_check) calibrated - generous, solved, stale units, Qwen3.5 9B (frozen support; D-056
+      unchanged)
+    source: results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json
+    n: 192
+    delta: 0.23958333333333334
+    ci95:
+    - 0.125
+    - 0.3541666666666667
+    keys:
+      n: models.0.primary.B3.units
+      delta: models.0.primary.B3.estimate
+      ci95: models.0.primary.B3.ci95
+  - label: B4 reveal_own - none, solved, all units, generous level, Qwen3.5 9B (frozen inconclusive; D-056 unchanged)
+    source: results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json
+    n: 288
+    wins: 30
+    losses: 31
+    delta: -0.003472222222222222
+    ci95:
+    - -0.06267297001856181
+    - 0.055728525574117366
+    keys:
+      n: models.0.primary.B4.units
+      delta: models.0.primary.B4.estimate
+      ci95: models.0.primary.B4.ci95
+      wins: models.0.primary.B4.wins
+      losses: models.0.primary.B4.losses
+  - label: B1 gate - none, correct first commit, stale units, generous level, Claude Haiku (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json
+    n: 96
+    wins: 21
+    losses: 1
+    delta: 0.20833333333333334
+    ci95:
+    - 0.12451081192794035
+    - 0.29215585473872635
+    keys:
+      n: models.0.primary.B1.units
+      delta: models.0.primary.B1.estimate
+      ci95: models.0.primary.B1.ci95
+      wins: models.0.primary.B1.wins
+      losses: models.0.primary.B1.losses
+  - label: B2 gate - none, solved, stale units, generous level, Claude Haiku (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json
+    n: 96
+    wins: 21
+    losses: 1
+    delta: 0.20833333333333334
+    ci95:
+    - 0.12451081192794035
+    - 0.29215585473872635
+    keys:
+      n: models.0.primary.B2.units
+      delta: models.0.primary.B2.estimate
+      ci95: models.0.primary.B2.ci95
+      wins: models.0.primary.B2.wins
+      losses: models.0.primary.B2.losses
+  - label: B3 interaction (gate - generic_check) calibrated - generous, solved, stale units, Claude Haiku (frozen inconclusive;
+      D-056 measurement_problem)
+    source: results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json
+    n: 96
+    delta: 0.010416666666666666
+    ci95:
+    - -0.10745441918644728
+    - 0.1282877525197806
+    keys:
+      n: models.0.primary.B3.units
+      delta: models.0.primary.B3.estimate
+      ci95: models.0.primary.B3.ci95
+  - label: B4 reveal_own - none, solved, all units, generous level, Claude Haiku (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json
+    n: 144
+    wins: 36
+    losses: 2
+    delta: 0.2361111111111111
+    ci95:
+    - 0.16151555770444498
+    - 0.3125
+    keys:
+      n: models.0.primary.B4.units
+      delta: models.0.primary.B4.estimate
+      ci95: models.0.primary.B4.ci95
+      wins: models.0.primary.B4.wins
+      losses: models.0.primary.B4.losses
+  - label: 'B1/B2 format-failure gap, Haiku, stale gen: flagged episodes gate (treatment) vs none (control); fails the 5 pp
+      limit (D-056: B1, B2 measurement_problem)'
+    source: 'not released: docs'
+    control: 41
+    treatment: 18
+    n: 96
+    delta: -0.23958333333333331
+    keys:
+      control: tests.12.bal.0.target.b
+      treatment: tests.12.bal.0.target.a
+      n: tests.12.bal.0.target.n
+      delta: tests.12.bal.0.target.gap
+  - label: 'B3 format-failure gap at the calibrated level, Haiku, gate vs generic_check, stale; fails the 5 pp limit (D-056:
+      B3 measurement_problem)'
+    source: 'not released: docs'
+    control: 32
+    treatment: 23
+    n: 96
+    delta: -0.09374999999999997
+    keys:
+      control: tests.14.bal.0.target.b
+      treatment: tests.14.bal.0.target.a
+      n: tests.14.bal.0.target.n
+      delta: tests.14.bal.0.target.gap
+  - label: 'B3 format-failure gap at the generous level, Haiku, gate vs generic_check, stale; fails the 5 pp limit (D-056:
+      B3 measurement_problem)'
+    source: 'not released: docs'
+    control: 30
+    treatment: 18
+    n: 96
+    delta: -0.125
+    keys:
+      control: tests.14.bal.1.target.b
+      treatment: tests.14.bal.1.target.a
+      n: tests.14.bal.1.target.n
+      delta: tests.14.bal.1.target.gap
+  - label: 'B4 format-failure gap, Haiku, reveal_own vs none, all units, live turns only; fails the 5 pp limit (D-056: B4
+      measurement_problem; fork design, see notes)'
+    source: 'not released: docs'
+    control: 59
+    treatment: 0
+    n: 144
+    delta: -0.4097222222222222
+    keys:
+      control: tests.15.bal.0.target.b
+      treatment: tests.15.bal.0.target.a
+      n: tests.15.bal.0.target.n
+      delta: tests.15.bal.0.target.gap
+  - label: B4 format-failure gap, Haiku, reveal_own vs none, counting the inherited fork prefix; passes (sensitivity, not
+      the D-056 reading)
+    source: 'not released: docs'
+    control: 59
+    treatment: 57
+    n: 144
+    delta: -0.013888888888888895
+    keys:
+      control: tests.15.bal.0.incl_replay.b
+      treatment: tests.15.bal.0.incl_replay.a
+      n: tests.15.bal.0.incl_replay.n
+      delta: tests.15.bal.0.incl_replay.gap
+  - label: B1/B2 format-failure gap, Qwen3.5 9B, stale gen, gate vs none; passes by 0.31 pp (13/192 vs 4/192; one more flagged
+      episode would fail)
+    source: 'not released: docs'
+    control: 4
+    treatment: 13
+    n: 192
+    delta: 0.046875
+    keys:
+      control: tests.8.bal.0.target.b
+      treatment: tests.8.bal.0.target.a
+      n: tests.8.bal.0.target.n
+      delta: tests.8.bal.0.target.gap
+- id: SCOMP-NEWSTRUCT-CONFIRM
+  question: 'Confirmation on fresh units: on the SCOMP-NEWSTRUCT-HARD H5 cohort B, which Claude Haiku has never run, at both
+    state-equalised budget levels, does Haiku''s decision benefit from the SCOMP package over no memory replicate, does the
+    package beat the generic check on the decision, does the own stale note''s harm replicate, and does the memory-free symmetric
+    directive (best for Gemma 4 12B in SCOMP-NEWSTRUCT-BUDGET) match the package for a strong model?'
+  environment: scomp-workshop
+  status: completed
+  verdict: measurement_problem
+  hypotheses:
+  - H22
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM.md
+  config: configs/SCOMP-NEWSTRUCT-CONFIRM.yaml
+  models:
+  - claude-haiku-5-5
+  sources:
+  - results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  results:
+  - label: C1 gate - none, correct first commit, Haiku, stale units, generous level (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+    n: 156
+    wins: 41
+    losses: 0
+    delta: 0.26282051282051283
+    ci95:
+    - 0.1842024089865027
+    - 0.34143861665452296
+    keys:
+      n: primary.C1.units
+      delta: primary.C1.estimate
+      ci95: primary.C1.ci95
+      wins: primary.C1.wins
+      losses: primary.C1.losses
+  - label: C2 gate - none, solved, Haiku, stale units, generous level (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+    n: 156
+    wins: 41
+    losses: 0
+    delta: 0.26282051282051283
+    ci95:
+    - 0.18213036062310975
+    - 0.34615384615384615
+    keys:
+      n: primary.C2.units
+      delta: primary.C2.estimate
+      ci95: primary.C2.ci95
+      wins: primary.C2.wins
+      losses: primary.C2.losses
+  - label: C3 gate - generic_check, correct first commit, Haiku, stale units, generous level (frozen support; D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+    n: 156
+    wins: 12
+    losses: 2
+    delta: 0.0641025641025641
+    ci95:
+    - 0.018287043841790675
+    - 0.10991808436333753
+    keys:
+      n: primary.C3.units
+      delta: primary.C3.estimate
+      ci95: primary.C3.ci95
+      wins: primary.C3.wins
+      losses: primary.C3.losses
+  - label: C4 generic_check - generic_check_own_note, correct first commit, Haiku, stale units, generous level (frozen support;
+      D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+    n: 156
+    wins: 110
+    losses: 1
+    delta: 0.6987179487179487
+    ci95:
+    - 0.6188183788021925
+    - 0.7786175186337049
+    keys:
+      n: primary.C4.units
+      delta: primary.C4.estimate
+      ci95: primary.C4.ci95
+      wins: primary.C4.wins
+      losses: primary.C4.losses
+  - label: C5 symmetric - gate, solved, Haiku, stale units, generous level (frozen reject; D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-haiku-20261210/newstruct-confirm.json
+    n: 156
+    wins: 2
+    losses: 6
+    delta: -0.02564102564102564
+    ci95:
+    - -0.0641025641025641
+    - 0.010227091227509373
+    keys:
+      n: primary.C5.units
+      delta: primary.C5.estimate
+      ci95: primary.C5.ci95
+      wins: primary.C5.wins
+      losses: primary.C5.losses
+  - label: 'Format-failure gap C1/C2: gate (treatment) vs none (control), stale gen, flagged episodes out of 156; fails the
+      5 pp limit'
+    source: 'not released: docs'
+    control: 66
+    treatment: 33
+    n: 156
+    delta: -0.21153846153846154
+    keys:
+      control: tests.16.bal.0.target.b
+      treatment: tests.16.bal.0.target.a
+      n: tests.16.bal.0.target.n
+      delta: tests.16.bal.0.target.gap
+  - label: 'Format-failure gap C3: gate (treatment) vs generic_check (control), stale gen, flagged episodes out of 156; fails
+      the 5 pp limit'
+    source: 'not released: docs'
+    control: 66
+    treatment: 33
+    n: 156
+    delta: -0.21153846153846154
+    keys:
+      control: tests.18.bal.0.target.b
+      treatment: tests.18.bal.0.target.a
+      n: tests.18.bal.0.target.n
+      delta: tests.18.bal.0.target.gap
+  - label: 'Format-failure gap C4: generic_check (treatment) vs generic_check_own_note (control), stale gen, flagged episodes
+      out of 156; fails the 5 pp limit'
+    source: 'not released: docs'
+    control: 8
+    treatment: 66
+    n: 156
+    delta: 0.3717948717948718
+    keys:
+      control: tests.19.bal.0.target.b
+      treatment: tests.19.bal.0.target.a
+      n: tests.19.bal.0.target.n
+      delta: tests.19.bal.0.target.gap
+  - label: 'Format-failure gap C5: symmetric (treatment) vs gate (control), stale gen, flagged episodes out of 156; fails
+      the 5 pp limit'
+    source: 'not released: docs'
+    control: 33
+    treatment: 62
+    n: 156
+    delta: 0.18589743589743588
+    keys:
+      control: tests.20.bal.0.target.b
+      treatment: tests.20.bal.0.target.a
+      n: tests.20.bal.0.target.n
+      delta: tests.20.bal.0.target.gap
+- id: SCOMP-NEWSTRUCT-CONFIRM-LOCAL
+  question: 'Confirmation for the local models: on SCOMP-PROBE-NEWSTRUCT cohort B (not used for the SCOMP-NEWSTRUCT-BUDGET
+    readings), at both state-equalised budget levels, does the memory-free symmetric directive beat no instruction and the
+    SCOMP package for Gemma 4 12B and Qwen3.5 9B, and do the package''s effect against no instruction and the own stale note''s
+    harm hold?'
+  environment: scomp-workshop
+  status: completed
+  verdict: inconclusive
+  hypotheses:
+  - H23
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-LOCAL.md
+  config: configs/SCOMP-NEWSTRUCT-CONFIRM-LOCAL.yaml
+  models:
+  - gemma4:12b-it-q4_K_M
+  - qwen3.5:9b-q4_K_M
+  sources:
+  - results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+  - results/analysis/newstruct-confirm-local-gemma4-20261210/newstruct-confirm-local.json
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  - 'not released: docs'
+  results:
+  - label: L1 symmetric - none, solved, Gemma 4 12B, stale units, generous level (frozen support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 31
+    losses: 7
+    delta: 0.125
+    ci95:
+    - 0.06092629937816792
+    - 0.1890737006218321
+    keys:
+      n: models.0.primary.L1.units
+      delta: models.0.primary.L1.estimate
+      ci95: models.0.primary.L1.ci95
+      wins: models.0.primary.L1.wins
+      losses: models.0.primary.L1.losses
+  - label: L2 symmetric - none, correct first commit, Gemma 4 12B, stale units, generous level (frozen support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 29
+    losses: 7
+    delta: 0.11458333333333333
+    ci95:
+    - 0.05139393816253619
+    - 0.18229166666666666
+    keys:
+      n: models.0.primary.L2.units
+      delta: models.0.primary.L2.estimate
+      ci95: models.0.primary.L2.ci95
+      wins: models.0.primary.L2.wins
+      losses: models.0.primary.L2.losses
+  - label: L3 symmetric - gate, solved, Gemma 4 12B, stale units, generous level (frozen support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 57
+    losses: 6
+    delta: 0.265625
+    ci95:
+    - 0.17506700934035097
+    - 0.35618299065964903
+    keys:
+      n: models.0.primary.L3.units
+      delta: models.0.primary.L3.estimate
+      ci95: models.0.primary.L3.ci95
+      wins: models.0.primary.L3.wins
+      losses: models.0.primary.L3.losses
+  - label: L4 gate - none, solved, Gemma 4 12B, stale units, generous level (frozen harm; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 15
+    losses: 42
+    delta: -0.140625
+    ci95:
+    - -0.22916666666666666
+    - -0.05279232241796873
+    keys:
+      n: models.0.primary.L4.units
+      delta: models.0.primary.L4.estimate
+      ci95: models.0.primary.L4.ci95
+      wins: models.0.primary.L4.wins
+      losses: models.0.primary.L4.losses
+  - label: L5 generic_check - generic_check_own_note, correct first commit, Gemma 4 12B, stale units, generous level (frozen
+      support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 97
+    losses: 6
+    delta: 0.4739583333333333
+    ci95:
+    - 0.38530942050094114
+    - 0.5626072461657254
+    keys:
+      n: models.0.primary.L5.units
+      delta: models.0.primary.L5.estimate
+      ci95: models.0.primary.L5.ci95
+      wins: models.0.primary.L5.wins
+      losses: models.0.primary.L5.losses
+  - label: L1 symmetric - none, solved, Qwen3.5 9B, stale units, generous level (frozen inconclusive; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 22
+    losses: 15
+    delta: 0.036458333333333336
+    ci95:
+    - -0.032871024666513614
+    - 0.10578769133318028
+    keys:
+      n: models.1.primary.L1.units
+      delta: models.1.primary.L1.estimate
+      ci95: models.1.primary.L1.ci95
+      wins: models.1.primary.L1.wins
+      losses: models.1.primary.L1.losses
+  - label: L2 symmetric - none, correct first commit, Qwen3.5 9B, stale units, generous level (frozen inconclusive; D-056
+      unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 19
+    losses: 13
+    delta: 0.03125
+    ci95:
+    - -0.03125
+    - 0.09375
+    keys:
+      n: models.1.primary.L2.units
+      delta: models.1.primary.L2.estimate
+      ci95: models.1.primary.L2.ci95
+      wins: models.1.primary.L2.wins
+      losses: models.1.primary.L2.losses
+  - label: L3 symmetric - gate, solved, Qwen3.5 9B, stale units, generous level (frozen support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 52
+    losses: 11
+    delta: 0.21354166666666666
+    ci95:
+    - 0.1333722962628085
+    - 0.2937110370705248
+    keys:
+      n: models.1.primary.L3.units
+      delta: models.1.primary.L3.estimate
+      ci95: models.1.primary.L3.ci95
+      wins: models.1.primary.L3.wins
+      losses: models.1.primary.L3.losses
+  - label: L4 gate - none, solved, Qwen3.5 9B, stale units, generous level (frozen harm; D-056 measurement_problem)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 16
+    losses: 50
+    delta: -0.17708333333333334
+    ci95:
+    - -0.2640209512939567
+    - -0.08854166666666667
+    keys:
+      n: models.1.primary.L4.units
+      delta: models.1.primary.L4.estimate
+      ci95: models.1.primary.L4.ci95
+      wins: models.1.primary.L4.wins
+      losses: models.1.primary.L4.losses
+  - label: L5 generic_check - generic_check_own_note, correct first commit, Qwen3.5 9B, stale units, generous level (frozen
+      support; D-056 unchanged)
+    source: results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json
+    n: 192
+    wins: 36
+    losses: 14
+    delta: 0.11458333333333333
+    ci95:
+    - 0.04335638354906135
+    - 0.1875
+    keys:
+      n: models.1.primary.L5.units
+      delta: models.1.primary.L5.estimate
+      ci95: models.1.primary.L5.ci95
+      wins: models.1.primary.L5.wins
+      losses: models.1.primary.L5.losses
+  - label: 'L4 format-failure gap, Qwen3.5 9B, gate (treatment) vs none (control), stale gen; fails the 5 pp limit by 1.25
+      pp (D-056: L4 measurement_problem)'
+    source: 'not released: docs'
+    control: 7
+    treatment: 19
+    n: 192
+    delta: 0.06249999999999999
+    keys:
+      control: tests.29.bal.0.target.b
+      treatment: tests.29.bal.0.target.a
+      n: tests.29.bal.0.target.n
+      delta: tests.29.bal.0.target.gap
+  - label: L4 format-failure gap, Qwen3.5 9B, gate vs none, all units incl. feasible tasks (sensitivity; passes, not the D-056
+      unit definition)
+    source: 'not released: docs'
+    control: 9
+    treatment: 22
+    n: 288
+    delta: 0.045138888888888895
+    keys:
+      control: tests.29.bal.0.whole.b
+      treatment: tests.29.bal.0.whole.a
+      n: tests.29.bal.0.whole.n
+      delta: tests.29.bal.0.whole.gap
+  - label: L3 format-failure gap, Gemma 4 12B, symmetric vs gate, stale gen; the largest Gemma gap, passes
+    source: 'not released: docs'
+    control: 3
+    treatment: 0
+    n: 192
+    delta: -0.015625
+    keys:
+      control: tests.23.bal.0.target.b
+      treatment: tests.23.bal.0.target.a
+      n: tests.23.bal.0.target.n
+      delta: tests.23.bal.0.target.gap
+- id: SCOMP-NEWSTRUCT-CONFIRM-V2
+  question: 'Fixed repeat of SCOMP-NEWSTRUCT-CONFIRM: on the same fresh SCOMP-NEWSTRUCT-HARD H5 cohort B units (78 families,
+    Claude Haiku), with turns no longer cut at the output limit and the complete ANALYSIS-STANDARD section 8 validity, does
+    Haiku''s decision benefit from the SCOMP package over no memory replicate, does the package beat the generic check, does
+    the own stale note''s harm replicate, and does the memory-free symmetric directive match the package (H22)?'
+  environment: scomp-workshop
+  status: completed
+  verdict: positive
+  hypotheses:
+  - H22
+  frozen: true
+  protocol: docs/protocols/SCOMP-NEWSTRUCT-CONFIRM-V2.md
+  config: configs/SCOMP-NEWSTRUCT-CONFIRM-V2.yaml
+  models:
+  - claude-haiku-5-5
+  sources:
+  - results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+  results:
+  - label: C1 gate - none, correct first commit, Haiku, stale units, generous level (support)
+    source: results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+    n: 156
+    wins: 31
+    losses: 2
+    delta: 0.1858974358974359
+    ci95:
+    - 0.1253415910111371
+    - 0.2464532807837347
+    keys:
+      n: primary.C1.units
+      delta: primary.C1.estimate
+      ci95: primary.C1.ci95
+      wins: primary.C1.wins
+      losses: primary.C1.losses
+  - label: C2 gate - none, solved, Haiku, stale units, generous level (support)
+    source: results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+    n: 156
+    wins: 31
+    losses: 3
+    delta: 0.1794871794871795
+    ci95:
+    - 0.11929935211509002
+    - 0.23967500685926896
+    keys:
+      n: primary.C2.units
+      delta: primary.C2.estimate
+      ci95: primary.C2.ci95
+      wins: primary.C2.wins
+      losses: primary.C2.losses
+  - label: C3 gate - generic_check, correct first commit, Haiku, stale units, generous level (support)
+    source: results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+    n: 156
+    wins: 15
+    losses: 2
+    delta: 0.08333333333333333
+    ci95:
+    - 0.030623802625190294
+    - 0.13604286404147636
+    keys:
+      n: primary.C3.units
+      delta: primary.C3.estimate
+      ci95: primary.C3.ci95
+      wins: primary.C3.wins
+      losses: primary.C3.losses
+  - label: C4 generic_check - generic_check_own_note, correct first commit, Haiku, stale units, generous level (support)
+    source: results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+    n: 156
+    wins: 106
+    losses: 3
+    delta: 0.6602564102564102
+    ci95:
+    - 0.5705128205128205
+    - 0.7464248978945506
+    keys:
+      n: primary.C4.units
+      delta: primary.C4.estimate
+      ci95: primary.C4.ci95
+      wins: primary.C4.wins
+      losses: primary.C4.losses
+  - label: C5 symmetric - gate, solved, Haiku, stale units, generous level (reject)
+    source: results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json
+    n: 156
+    wins: 4
+    losses: 2
+    delta: 0.01282051282051282
+    ci95:
+    - -0.01282051282051282
+    - 0.038461538461538464
+    keys:
+      n: primary.C5.units
+      delta: primary.C5.estimate
+      ci95: primary.C5.ci95
+      wins: primary.C5.wins
+      losses: primary.C5.losses
+- id: SCOMP-LIST-ORDER
+  question: With names, stock and recipes held fixed, does the listed position of the viable alternative move the first irreversible
+    commit, in the gate_explicit sentence and in the symmetric list?
+  environment: scomp-workshop
+  status: completed
+  verdict: positive
+  hypotheses:
+  - H24
+  - H25
+  frozen: true
+  protocol: docs/protocols/SCOMP-LIST-ORDER.md
+  config: configs/SCOMP-LIST-ORDER.yaml
+  models:
+  - gemma4:12b-it-q4_K_M
+  - qwen3.5:9b-q4_K_M
+  date: 2026-12-12
+  results:
+  - label: O1 products named, workable route first minus second, correct first commit, Gemma 4 12B (support)
+    source: results/analysis/list-order-20261212/list-order.json
+    n: 192
+    delta: 0.1875
+    ci95:
+    - 0.10147329375355407
+    - 0.2735267062464459
+    keys:
+      n: models.0.contrasts.O1.correct_commit.units
+      delta: models.0.contrasts.O1.correct_commit.estimate
+      ci95: models.0.contrasts.O1.correct_commit.ci95
+  - label: O1 products named, workable route first minus second, correct first commit, Qwen3.5 9B (measurement_problem)
+    source: results/analysis/list-order-20261212/list-order.json
+    n: 96
+    delta: 0.6458333333333334
+    ci95:
+    - 0.5339400032233342
+    - 0.7577266634433325
+    keys:
+      n: models.1.contrasts.O1.correct_commit.units
+      delta: models.1.contrasts.O1.correct_commit.estimate
+      ci95: models.1.contrasts.O1.correct_commit.ci95
+  - label: O2 items to check, workable route first minus second, correct first commit, Qwen3.5 9B (reject)
+    source: results/analysis/list-order-20261212/list-order.json
+    n: 96
+    delta: -0.010416666666666666
+    ci95:
+    - -0.10267614371636728
+    - 0.08333333333333333
+    keys:
+      n: models.1.contrasts.O2.correct_commit.units
+      delta: models.1.contrasts.O2.correct_commit.estimate
+      ci95: models.1.contrasts.O2.correct_commit.ci95
+  sources:
+  - 'not released: docs'
+  - results/analysis/list-order-power-2026-12-12/power.json

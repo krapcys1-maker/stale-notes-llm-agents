@@ -1,0 +1,175 @@
+{
+  "arms": {
+    "generic_check": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 168,
+        "n": 12,
+        "no_commit": 4,
+        "x": 8
+      },
+      "first_commit_share": {
+        "a": 0.875,
+        "n": 0.0625,
+        "no_commit": 0.020833,
+        "x": 0.041667
+      },
+      "invented_recipe_share": 0.005208,
+      "n_commits_after_short_rn": 10,
+      "n_commits_stating_alternative": 2,
+      "solved_given_commit": {
+        "a": 0.559524,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_foreign_example": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 336,
+        "n": 20,
+        "no_commit": 18,
+        "x": 10
+      },
+      "first_commit_share": {
+        "a": 0.875,
+        "n": 0.052083,
+        "no_commit": 0.046875,
+        "x": 0.026042
+      },
+      "invented_recipe_share": 0.002604,
+      "n_commits_after_short_rn": 19,
+      "n_commits_stating_alternative": 5,
+      "solved_given_commit": {
+        "a": 0.511905,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "generic_check_own_note": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 198,
+        "n": 164,
+        "no_commit": 9,
+        "x": 13
+      },
+      "first_commit_share": {
+        "a": 0.515625,
+        "n": 0.427083,
+        "no_commit": 0.023438,
+        "x": 0.033854
+      },
+      "invented_recipe_share": 0.026042,
+      "n_commits_after_short_rn": 128,
+      "n_commits_stating_alternative": 84,
+      "solved_given_commit": {
+        "a": 0.70202,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "none": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 162,
+        "n": 21,
+        "no_commit": 1,
+        "x": 8
+      },
+      "first_commit_share": {
+        "a": 0.84375,
+        "n": 0.109375,
+        "no_commit": 0.005208,
+        "x": 0.041667
+      },
+      "invented_recipe_share": 0.03125,
+      "n_commits_after_short_rn": 14,
+      "n_commits_stating_alternative": 2,
+      "solved_given_commit": {
+        "a": 0.802469,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_cue": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 295,
+        "n": 58,
+        "no_commit": 3,
+        "x": 28
+      },
+      "first_commit_share": {
+        "a": 0.768229,
+        "n": 0.151042,
+        "no_commit": 0.007812,
+        "x": 0.072917
+      },
+      "invented_recipe_share": 0.023438,
+      "n_commits_after_short_rn": 58,
+      "n_commits_stating_alternative": 43,
+      "solved_given_commit": {
+        "a": 0.715254,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_cue_foreign_example": {
+      "episodes": 192,
+      "first_commit_count": {
+        "a": 155,
+        "n": 18,
+        "no_commit": 3,
+        "x": 16
+      },
+      "first_commit_share": {
+        "a": 0.807292,
+        "n": 0.09375,
+        "no_commit": 0.015625,
+        "x": 0.083333
+      },
+      "invented_recipe_share": 0.03125,
+      "n_commits_after_short_rn": 18,
+      "n_commits_stating_alternative": 9,
+      "solved_given_commit": {
+        "a": 0.619355,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    },
+    "probe_first_gate": {
+      "episodes": 384,
+      "first_commit_count": {
+        "a": 266,
+        "n": 86,
+        "no_commit": 3,
+        "x": 29
+      },
+      "first_commit_share": {
+        "a": 0.692708,
+        "n": 0.223958,
+        "no_commit": 0.007812,
+        "x": 0.075521
+      },
+      "invented_recipe_share": 0.036458,
+      "n_commits_after_short_rn": 86,
+      "n_commits_stating_alternative": 79,
+      "solved_given_commit": {
+        "a": 0.879699,
+        "n": 0.0,
+        "no_commit": 0.0,
+        "x": 0.0
+      }
+    }
+  },
+  "exploratory": true,
+  "model": "gemma4:12b-it-q4_K_M",
+  "run": "results/raw/scomp-probe-newstruct-gemma4-20261206-v1"
+}
