@@ -32,7 +32,8 @@ The evidence comes from one synthetic task family and a handful of models.
 | `results/analysis/` | aggregate results: contrasts, intervals, counts |
 | `docs/audits/why-symmetric-2026-12-13/` | exploratory analysis of the failures: scripts and counts |
 | `registry/` | hypotheses, experiments and evidence behind the preprint, including rejected and inconclusive ones |
-| `tests/` | offline tests |
+| `tests/` | offline tests; those that need unreleased files are skipped and listed in `tests/conftest.py` |
+| `check_units.py` | compares the task files with the checksums frozen in the configurations |
 | `claims.json` | the main claims with estimates, status and sources, for programs and language models |
 | `llms.txt` | a short guide to this repository for language models |
 
@@ -55,6 +56,8 @@ The evidence comes from one synthetic task family and a handful of models.
 
 - **Raw episode records** are not included. They contain complete outputs of several providers' models. Without them the analysis scripts cannot be rerun
   on our data; they work on records that you produce with the runners.
+- **The code of earlier experiments** is not included. The task generators read it to avoid names that had been used before. Regenerating tasks from this copy
+  alone therefore gives other names for some experiments. The frozen task files are here, and `check_units.py` confirms that they are the original ones.
 - **The private development history** is not included. `frozen_commit` values and identifiers such as `D-056` refer to it. `D-056` is the decision
   to apply every validity check of the analysis standard when a label is printed; "frozen" labels are those that the original analysis code produced.
 - Protocols and configurations are unchanged records, so they mention budgets, dates and internal names.

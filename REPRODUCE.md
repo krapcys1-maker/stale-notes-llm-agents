@@ -23,12 +23,16 @@ GPU time, from the protocols (RTX 3060 local, RTX 5090 rented): `docs/protocols/
 python -m pytest -q
 ```
 
-The suite takes several minutes. Tests that need our unreleased run directories are left out.
+The suite takes several minutes. Tests that need unreleased files are skipped; `tests/conftest.py` lists them.
 
 ```powershell
-python -m scomp.runners.probe_newstruct units --check
+python check_units.py
+```
+
+This compares all task files with the SHA-256 values frozen in `configs/*.yaml`.
+
+```powershell
 python -m scomp.runners.probe_newstruct verify
-python -m scomp.runners.newstruct_hard units --check
 python -m scomp.runners.newstruct_hard verify
 python -m scomp.runners.newstruct_budget verify
 python -m scomp.runners.newstruct_confirm verify
@@ -36,11 +40,11 @@ python -m scomp.runners.newstruct_confirm_local verify
 python -m scomp.runners.newstruct_confirm_v2 verify
 python -m scomp.runners.list_order verify
 python -m scomp.runners.conditional_reveal verify
-python -m scomp.runners.experience_transfer units --check
 python -m scomp.runners.experience_transfer verify
 ```
 
-`units --check` regenerates the unit files from their seeds and compares them with the frozen files. `verify` replays the reference
+The runners also have `units --check`, which regenerates the task files from their seeds. For several experiments it reports DIFFERS in this copy,
+because the generators avoid names from earlier code that is not released. `verify` replays the reference
 plans, checks note feasibility and compares prompt construction across arms (`docs/protocols/SCOMP-NEWSTRUCT-HARD.md` section 11
 gives about 90 s for the HARD design).
 
