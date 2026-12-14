@@ -5,6 +5,9 @@ Code, frozen protocols, task files, analysis scripts and aggregate results of th
 
 Preprint: [doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782) · [PDF](paper/preprint-2026-12-13/preprint.pdf) · [text in Markdown](PAPER.md)
 
+Related project: [Adaptive Agent Memory Research](https://github.com/krapcys1-maker/adaptive-agent-memory-research), controlled experiments on
+when past examples help LLM agents, with a [plain summary of this study](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/stale-notes-v1/README.md).
+
 ## The question
 
 An agent keeps a note with a solution that worked before. The world has changed since then, and one early action cannot be undone. Does it help to
